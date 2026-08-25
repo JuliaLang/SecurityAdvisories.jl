@@ -1,12 +1,11 @@
 name: Search for upstream advisories
 
 # Search the upstream databases (GHSA, NVD, and EUVD) for advisories and open a pull request
-# per search target with findings. A package search finds the advisories against a Julia
-# package itself; a component search finds those against an upstream project, naming every
-# package that bundles it. The scheduled runs search whatever the changes since the last
-# scheduled run warrant: new package registrations and changed upstream advisories. Manual
-# runs may do the same for a given `since`, or search a haystack: an advisory, an upstream
-# project, or a package or list of packages (optionally along with the upstream projects they bundle).
+# per search with findings. The haystack lists what to consider — advisories, upstream
+# projects, packages, or the changes after a time — and each considered advisory is fleshed
+# out by the search that owns it: a package search for those against a Julia package itself,
+# or a component search for those against an upstream project, naming every package that
+# bundles it. The scheduled runs consider the changes since the last scheduled run.
 
 on:
   schedule:
@@ -16,7 +15,7 @@ on:
   workflow_dispatch:
     inputs:
       haystack:
-        description: 'Advisory ID, package name, list of package names, or upstream project id (like repology.org/project/curl)'
+        description: 'Comma-separated advisory IDs, upstream project ids (like repology.org/project/curl), package names, or times to consider changes after (like 2026-08-01 or 3 days ago)'
         type: string
         default: ''
       filter:
@@ -27,10 +26,6 @@ on:
         description: 'Also search the upstream projects that the named packages bundle'
         type: boolean
         default: true
-      since:
-        description: 'Instead of the haystack, search the packages updated after this UTC datetime'
-        type: string
-        default: ''
 
 permissions:
   contents: read
@@ -43,12 +38,7 @@ concurrency:
 
 jobs:
   search:
-    name: >-
-      ${{
-        github.event_name == 'schedule' && 'Search updates since the last run'
-        || (inputs.since != '' && format('Search updates since {0}', inputs.since))
-        || format('Search {0}', inputs.haystack)
-      }}
+    name: ${{ github.event_name == 'schedule' && 'Search the changes since the last run' || format('Search {0}', inputs.haystack) }}
     runs-on: ubuntu-latest
     steps:
     - name: Checkout repository
@@ -75,7 +65,6 @@ jobs:
         HAYSTACK: ${{ inputs.haystack }}
         FILTER: ${{ inputs.filter }}
         COMPONENTS: ${{ inputs.components }}
-        SINCE: ${{ inputs.since }}
         RESULTS: ${{ runner.temp }}/search-results.json
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -84,13 +73,14 @@ jobs:
         git config user.name 'JLSEC[bot]'
         git config user.email '234068973+jlsec-bot@users.noreply.github.com'
         if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
-          # Since this workflow's last successful scheduled run; GITHUB_WORKFLOW_REF is owner/repo/.github/workflows/file.yml@ref
+          # Consider the changes since this workflow's last successful scheduled run;
+          # GITHUB_WORKFLOW_REF is owner/repo/.github/workflows/file.yml@ref
           WORKFLOW_FILE="${GITHUB_WORKFLOW_REF%%@*}"
           WORKFLOW_FILE="${WORKFLOW_FILE##*/}"
-          SINCE=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$WORKFLOW_FILE/runs?status=success&event=schedule&per_page=1" --jq '.workflow_runs[0].run_started_at // empty')
-          SINCE="${SINCE:-$(date -u -d '3 days ago' '+%Y-%m-%dT%H:%M:%SZ')}"
+          HAYSTACK=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$WORKFLOW_FILE/runs?status=success&event=schedule&per_page=1" --jq '.workflow_runs[0].run_started_at // empty')
+          HAYSTACK="${HAYSTACK:-3 days ago}"
         fi
-        julia --project=. scripts/search_upstream_advisories.jl "$HAYSTACK" "$FILTER" "$COMPONENTS" "$SINCE" "$RESULTS"
+        julia --project=. scripts/search_upstream_advisories.jl "$HAYSTACK" "$FILTER" "$COMPONENTS" "$RESULTS"
         echo "n_branches=$(jq 'length' "$RESULTS")" >> "$GITHUB_OUTPUT"
         echo "recipe_updates=$(jq 'any(.[]; .recipe_updates | length > 0)' "$RESULTS")" >> "$GITHUB_OUTPUT"
 
