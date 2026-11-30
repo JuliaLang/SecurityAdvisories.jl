@@ -130,10 +130,12 @@ end
     function AdvisorySource(id, imported, modified, published, url, html_url, fields, database_specific, affected)
         # Ensure and fields and affecteds are sorted upon construction
         new(id, imported, modified, published, url, html_url, sort(collect(String, fields)), database_specific,
-            OrderedDict{String, Vector{String}}(String(k) => sort!(unique!(collect(String, v)))
-                                                for (k, v) in sort(collect(affected), by=String∘first)))
+            sorted_upstream_affected(affected))
     end
 end
+"Normalize a `\"vendor:product\" => ranges` table, sorting its keys and each list of ranges to avoid churn"
+sorted_upstream_affected(d) = OrderedDict{String, Vector{String}}(String(k) => sort!(unique!(collect(String, v)))
+                                                                  for (k, v) in sort(collect(d), by=String∘first))
 Base.:(==)(a::AdvisorySource, b::AdvisorySource) = to_toml_frontmatter(a) == to_toml_frontmatter(b)
 Base.hash(a::AdvisorySource, h::UInt) = hash(to_toml_frontmatter(a), hash(0xa3a999db00b21f4d, h))
 Base.convert(::Type{AdvisorySource}, d::AbstractDict) = AdvisorySource(; Dict(Symbol(k)=>v for (k,v) in d)...)
@@ -185,7 +187,13 @@ There is just one place where we differ:
     references::Vector{Reference} = Reference[]
     credits::Vector{Credit} = Credit[]
     ## JLSEC database_specific fields:
+    jlsec_overridden_affected::OrderedDict{String, Vector{String}} = OrderedDict{String, Vector{String}}()
     jlsec_sources::Vector{AdvisorySource} = AdvisorySource[]
+    function Advisory(args...)
+        # Normalize before `new` converts the field: an unordered Dict can't convert to an OrderedDict
+        i = Base.fieldindex(Advisory, :jlsec_overridden_affected)
+        return new(ntuple(j -> j == i ? sorted_upstream_affected(args[j]) : args[j], length(args))...)
+    end
 end
 osv_fieldnames(::Type{Advisory}) = filter(!startswith("jlsec_")∘string, fieldnames(Advisory))
 osv_pairs(adv::Advisory) = [string(f)=>getproperty(adv, f) for f in osv_fieldnames(typeof(adv))]
@@ -215,6 +223,7 @@ function Base.:≈(a::Advisory, b::Advisory)
         Set((v.pkg, v.ranges) for v in a.affected) == Set((v.pkg, v.ranges) for v in b.affected) &&
         Set(a.references) == Set(b.references) &&
         Set(a.credits) == Set(b.credits) &&
+        a.jlsec_overridden_affected == b.jlsec_overridden_affected &&
         Set((src.id, src.published, src.url, src.affected) for src in a.jlsec_sources) ==
         Set((src.id, src.published, src.url, src.affected) for src in b.jlsec_sources)
 end
@@ -340,6 +349,25 @@ function is_valid(a::Advisory)
 end
 
 """
+    drop_overridden_affected!(updates::Advisory, overridden)
+
+Remove the entries of `updates.affected` that come only from upstream claims that a human
+reviewed and overrode, as recorded in an existing advisory's `jlsec_overridden_affected`.
+A claim matches when a source of `updates` lists exactly the overridden ranges for that
+`"vendor:product"` component; a changed claim no longer matches and is considered anew.
+"""
+function drop_overridden_affected!(updates::Advisory, overridden)
+    isempty(overridden) && return updates
+    claims = [(vp, Set(ranges)) for src in updates.jlsec_sources for (vp, ranges) in src.affected]
+    is_overridden((vp, ranges)) = haskey(overridden, vp) && Set(overridden[vp]) == ranges
+    filter!(updates.affected) do entry
+        from = filter(((vp, _),) -> entry.pkg in packages_with_upstream_component(vp), claims)
+        isempty(from) || !all(is_overridden, from)
+    end
+    return updates
+end
+
+"""
     update(original::Advisory, updates::Advisory)
 
 Given an `original` advisory and some `updates`, return a new advisory with the original ID
@@ -400,6 +428,8 @@ end
 Take two advisories and combine their information, preferring the first argument when it is unclear which is better
 """
 function combine(a::Advisory, b::Advisory)
+    # Upstream claims that were overridden in `a` shouldn't alter its reviewed ranges
+    isempty(a.jlsec_overridden_affected) || (b = drop_overridden_affected!(deepcopy(b), a.jlsec_overridden_affected))
     known_to_be_upstream = false
     if isempty(intersect(a.aliases, b.aliases)) && isempty(intersect(a.upstream, b.upstream))
         if !isempty(intersect(union(a.aliases, a.upstream), union(b.aliases, b.upstream)))
@@ -462,6 +492,7 @@ function combine(a::Advisory, b::Advisory)
         end,
         references = union(a.references, b.references),
         credits = union(a.credits, b.credits),
+        jlsec_overridden_affected = merge(b.jlsec_overridden_affected, a.jlsec_overridden_affected),
         jlsec_sources = sources,
     )
 end
