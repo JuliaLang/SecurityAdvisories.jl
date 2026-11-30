@@ -829,6 +829,8 @@ function search_package(pkg, filter_results)
         foreach(strip_rejected!, advisories)
         filter!(advisories) do advisory
             existing = find_existing_jlsec(advisory.id, vcat(advisory.upstream, advisory.aliases))
+            # Don't re-propose claims that were already reviewed and overridden
+            isnothing(existing) || drop_overridden_affected!(advisory, existing.jlsec_overridden_affected)
             pkgs = vulnerable_packages(advisory)
             vuln_with_upper_bound(x) = has_upper_bound(x) && is_vulnerable(x)
             return pkg in pkgs && # only consider advisories that actually affect the requested package
