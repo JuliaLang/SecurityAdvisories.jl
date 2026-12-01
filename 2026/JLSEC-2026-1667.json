@@ -1,0 +1,119 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1667",
+    "modified": "2026-12-01T15:35:28.773Z",
+    "published": "2026-12-01T15:35:28.773Z",
+    "upstream": [
+        "CVE-2026-94265",
+        "GHSA-qqmr-6r9w-pmx5",
+        "EUVD-2026-105353"
+    ],
+    "summary": "When processing an HTTP redirect to a URL containing userinfo (a `username:password` component),...",
+    "details": "When processing an HTTP redirect to a URL containing userinfo (a\n`username:password` component), curl might erroneously retain and re-transmit\nthe original host's HTTP Negotiate authentication state. Consequently, a\nmalicious server can trigger a redirect containing arbitrary userinfo to force\ncurl to send a freshly minted Kerberos ticket—generated using the ambient\nidentity of the client process to an untrusted third-party host, effectively\nbypassing the domain-scoping restrictions normally enforced by the absence of\n`--location-trusted`.\n\nOnly builds with HTTP Negotiate support are affected.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "8.21.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "CURL_jll",
+                "purl": "pkg:julia/CURL_jll?uuid=b21e61f3-bafc-59ac-ab14-4c5c62d6588d"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "8.21.0+0"
+                        },
+                        {
+                            "fixed": "8.23.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "LibCURL_jll",
+                "purl": "pkg:julia/LibCURL_jll?uuid=deac9b47-8bc7-5906-a0fe-35ac56dc84c0"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://curl.se/docs/CVE-2026-94265.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://curl.se/docs/CVE-2026-94265.json"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-qqmr-6r9w-pmx5"
+        },
+        {
+            "type": "WEB",
+            "url": "https://hackerone.com/reports/4040551"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94265"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-94265",
+                "imported": "2026-11-21T02:38:08.154Z",
+                "modified": "2026-10-30T17:17:31.783Z",
+                "published": "2026-10-20T21:17:22.183Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-94265",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94265",
+                "database_specific": {
+                    "status": "Awaiting Analysis"
+                }
+            },
+            {
+                "id": "GHSA-qqmr-6r9w-pmx5",
+                "imported": "2026-11-21T02:38:27.412Z",
+                "modified": "2026-10-30T18:32:20Z",
+                "published": "2026-10-20T21:31:09Z",
+                "url": "https://api.github.com/advisories/GHSA-qqmr-6r9w-pmx5",
+                "html_url": "https://github.com/advisories/GHSA-qqmr-6r9w-pmx5"
+            },
+            {
+                "id": "EUVD-2026-105353",
+                "imported": "2026-11-21T02:37:17.043Z",
+                "modified": "2026-10-30T16:19:18Z",
+                "published": "2026-10-20T20:26:18Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-105353",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-105353",
+                "affected": {
+                    "curl:curl": [
+                        "8.21.0 ≤8.21.0",
+                        "8.22.0 ≤8.22.0"
+                    ]
+                }
+            }
+        ]
+    }
+}

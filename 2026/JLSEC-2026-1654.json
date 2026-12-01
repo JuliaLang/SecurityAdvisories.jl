@@ -1,0 +1,119 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1654",
+    "modified": "2026-12-01T15:35:28.773Z",
+    "published": "2026-12-01T15:35:28.773Z",
+    "upstream": [
+        "CVE-2026-86415",
+        "GHSA-4g5c-8qrq-wcmw",
+        "EUVD-2026-105307"
+    ],
+    "summary": "libcurl's connection cache match function never considers the automatic client certificate option...",
+    "details": "libcurl's connection cache match function never considers the automatic client\ncertificate option, so a cached, already authenticated Schannel connection can\nbe handed to a transfer that got redirected to a different origin, even though\nthe code explicitly switched off the auto client cert option for that transfer\nto prevent exactly this.\n\nOnly Windows artifacts are affected: LibCURL_jll builds with Schannel on\nWindows, and the Windows CURL_jll executable uses that library.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "8.21.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "CURL_jll",
+                "purl": "pkg:julia/CURL_jll?uuid=b21e61f3-bafc-59ac-ab14-4c5c62d6588d"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "8.21.0+0"
+                        },
+                        {
+                            "fixed": "8.23.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "LibCURL_jll",
+                "purl": "pkg:julia/LibCURL_jll?uuid=deac9b47-8bc7-5906-a0fe-35ac56dc84c0"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://curl.se/docs/CVE-2026-86415.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://curl.se/docs/CVE-2026-86415.json"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-4g5c-8qrq-wcmw"
+        },
+        {
+            "type": "WEB",
+            "url": "https://hackerone.com/reports/3993870"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-86415"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-86415",
+                "imported": "2026-11-21T02:37:37.467Z",
+                "modified": "2026-10-30T12:16:45.447Z",
+                "published": "2026-10-20T21:17:20.067Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-86415",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-86415",
+                "database_specific": {
+                    "status": "Awaiting Analysis"
+                }
+            },
+            {
+                "id": "GHSA-4g5c-8qrq-wcmw",
+                "imported": "2026-11-21T02:39:07.362Z",
+                "modified": "2026-10-30T12:31:13Z",
+                "published": "2026-10-20T21:31:07Z",
+                "url": "https://api.github.com/advisories/GHSA-4g5c-8qrq-wcmw",
+                "html_url": "https://github.com/advisories/GHSA-4g5c-8qrq-wcmw"
+            },
+            {
+                "id": "EUVD-2026-105307",
+                "imported": "2026-11-21T02:37:19.418Z",
+                "modified": "2026-10-30T11:51:14Z",
+                "published": "2026-10-20T20:08:29Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-105307",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-105307",
+                "affected": {
+                    "curl:curl": [
+                        "8.21.0 ≤8.21.0",
+                        "8.22.0 ≤8.22.0"
+                    ]
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,139 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1644",
+    "modified": "2026-12-01T15:35:28.773Z",
+    "published": "2026-12-01T15:35:28.773Z",
+    "upstream": [
+        "CVE-2026-80229",
+        "GHSA-jrp3-jq4v-w9gc",
+        "EUVD-2026-72167"
+    ],
+    "summary": "When performing transfers via libcurl’s multi interface, pooled TLS connections can outlive their...",
+    "details": "When performing transfers via libcurl’s multi interface, pooled TLS\nconnections can outlive their originating easy handles. In OpenSSL 3 provider\nconfigurations, libcurl attaches an allocated library context to the easy\nhandle's state and passes it to OpenSSL without acquiring an ownership\nreference; destroying the easy handle prematurely frees this context while the\nactive connection retains a dangling pointer, leading to a heap-use-after-free\nupon subsequent I/O or post-handshake operations.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "8.14.1+0"
+                        },
+                        {
+                            "fixed": "8.22.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "CURL_jll",
+                "purl": "pkg:julia/CURL_jll?uuid=b21e61f3-bafc-59ac-ab14-4c5c62d6588d"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "8.14.1+0"
+                        },
+                        {
+                            "fixed": "8.22.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "LibCURL_jll",
+                "purl": "pkg:julia/LibCURL_jll?uuid=deac9b47-8bc7-5906-a0fe-35ac56dc84c0"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://curl.se/docs/CVE-2026-80229.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://curl.se/docs/CVE-2026-80229.json"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-jrp3-jq4v-w9gc"
+        },
+        {
+            "type": "WEB",
+            "url": "https://hackerone.com/reports/3969255"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80229"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-80229",
+                "imported": "2026-11-21T02:37:14.470Z",
+                "modified": "2026-09-15T07:16:30.157Z",
+                "published": "2026-09-06T18:17:22.217Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-80229",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-80229",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "haxx:curl": [
+                        ">= 8.14.0, < 8.22.0"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-jrp3-jq4v-w9gc",
+                "imported": "2026-11-21T02:38:48.555Z",
+                "modified": "2026-09-08T18:32:56Z",
+                "published": "2026-09-06T18:34:39Z",
+                "url": "https://api.github.com/advisories/GHSA-jrp3-jq4v-w9gc",
+                "html_url": "https://github.com/advisories/GHSA-jrp3-jq4v-w9gc"
+            },
+            {
+                "id": "EUVD-2026-72167",
+                "imported": "2026-11-21T02:37:23.155Z",
+                "modified": "2026-09-15T06:03:08Z",
+                "published": "2026-09-06T17:47:59Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-72167",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-72167",
+                "affected": {
+                    "curl:curl": [
+                        "8.14.0",
+                        "8.14.0 <8.14.2",
+                        "8.14.1",
+                        "8.15.0",
+                        "8.15.0 <8.16.1",
+                        "8.16.0",
+                        "8.17.0",
+                        "8.17.0 <8.20.1",
+                        "8.18.0",
+                        "8.19.0",
+                        "8.20.0",
+                        "8.21.0",
+                        "8.21.0 <8.22.0",
+                        "f2ce6c46b9dcc46ced0ce43fa95176ea7599a854 <7ea37abc6ac0120ba5f6d94be8d196f7cf1506bb"
+                    ]
+                }
+            }
+        ]
+    }
+}

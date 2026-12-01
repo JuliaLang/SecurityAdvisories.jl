@@ -1,0 +1,138 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1666",
+    "modified": "2026-12-01T15:35:28.773Z",
+    "published": "2026-12-01T15:35:28.773Z",
+    "upstream": [
+        "CVE-2026-92392",
+        "GHSA-7jvw-75gf-2h34",
+        "EUVD-2026-100915"
+    ],
+    "summary": "During an upload, curl mishandles HTTP/2 `RST_STREAM` received from the server (with reason ...",
+    "details": "During an upload, curl mishandles HTTP/2 `RST_STREAM` received from the server\n(with reason `HTTP_1_1_REQUIRED` or `REFUSED_STREAM`) leading to a use after\nfree of a `struct Curl_easy` object.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "8.13.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "CURL_jll",
+                "purl": "pkg:julia/CURL_jll?uuid=b21e61f3-bafc-59ac-ab14-4c5c62d6588d"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "8.12.0+0"
+                        },
+                        {
+                            "fixed": "8.23.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "LibCURL_jll",
+                "purl": "pkg:julia/LibCURL_jll?uuid=deac9b47-8bc7-5906-a0fe-35ac56dc84c0"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "http://www.openwall.com/lists/oss-security/2026/10/18/5"
+        },
+        {
+            "type": "WEB",
+            "url": "http://www.openwall.com/lists/oss-security/2026/10/18/6"
+        },
+        {
+            "type": "WEB",
+            "url": "https://curl.se/docs/CVE-2026-92392.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://curl.se/docs/CVE-2026-92392.json"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-7jvw-75gf-2h34"
+        },
+        {
+            "type": "WEB",
+            "url": "https://hackerone.com/reports/4030333"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-92392"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-92392",
+                "imported": "2026-11-21T02:39:44.488Z",
+                "modified": "2026-10-18T23:16:57.163Z",
+                "published": "2026-10-14T08:17:05.997Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-92392",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-92392",
+                "database_specific": {
+                    "status": "Awaiting Analysis"
+                }
+            },
+            {
+                "id": "GHSA-7jvw-75gf-2h34",
+                "imported": "2026-11-21T02:38:20.744Z",
+                "modified": "2026-10-19T00:31:26Z",
+                "published": "2026-10-14T09:31:35Z",
+                "url": "https://api.github.com/advisories/GHSA-7jvw-75gf-2h34",
+                "html_url": "https://github.com/advisories/GHSA-7jvw-75gf-2h34"
+            },
+            {
+                "id": "EUVD-2026-100915",
+                "imported": "2026-11-21T02:37:20.761Z",
+                "modified": "2026-10-20T20:25:06Z",
+                "published": "2026-10-14T07:46:15Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-100915",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-100915",
+                "affected": {
+                    "curl:curl": [
+                        "8.12.0 ≤8.12.0",
+                        "8.12.1 ≤8.12.1",
+                        "8.13.0 ≤8.13.0",
+                        "8.14.0 ≤8.14.0",
+                        "8.14.1 ≤8.14.1",
+                        "8.15.0 ≤8.15.0",
+                        "8.16.0 ≤8.16.0",
+                        "8.17.0 ≤8.17.0",
+                        "8.18.0 ≤8.18.0",
+                        "8.19.0 ≤8.19.0",
+                        "8.20.0 ≤8.20.0",
+                        "8.21.0 ≤8.21.0",
+                        "8.22.0 ≤8.22.0"
+                    ]
+                }
+            }
+        ]
+    }
+}
