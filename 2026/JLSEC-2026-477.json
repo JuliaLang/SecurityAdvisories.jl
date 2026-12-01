@@ -1,7 +1,7 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-477",
-    "modified": "2026-07-17T23:50:43.660Z",
+    "modified": "2026-12-01T15:50:06.474Z",
     "published": "2026-05-07T17:36:47.122Z",
     "upstream": [
         "CVE-2018-25032"
@@ -27,6 +27,9 @@
                     "events": [
                         {
                             "introduced": "0"
+                        },
+                        {
+                            "fixed": "14.2.0"
                         }
                     ]
                 }
@@ -55,26 +58,6 @@
                 "ecosystem": "Julia",
                 "name": "Openresty_jll",
                 "purl": "pkg:julia/Openresty_jll?uuid=87da34d4-7b1b-5a94-8376-8cb65bf3132c"
-            }
-        },
-        {
-            "ranges": [
-                {
-                    "type": "SEMVER",
-                    "events": [
-                        {
-                            "introduced": "0"
-                        },
-                        {
-                            "fixed": "3.10.14+0"
-                        }
-                    ]
-                }
-            ],
-            "package": {
-                "ecosystem": "Julia",
-                "name": "Python_jll",
-                "purl": "pkg:julia/Python_jll?uuid=93d3a430-8e7c-50da-8e8d-3dfcfb3baf05"
             }
         },
         {
@@ -245,13 +228,24 @@
         "sources": [
             {
                 "id": "CVE-2018-25032",
-                "imported": "2026-07-17T21:58:28.225Z",
-                "modified": "2026-07-14T12:16:46.733Z",
+                "imported": "2026-12-01T15:11:41.974Z",
+                "modified": "2026-10-14T07:16:44.293Z",
                 "published": "2022-03-25T09:15:08.187Z",
                 "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2018-25032",
                 "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2018-25032",
                 "database_specific": {
                     "status": "Modified"
+                },
+                "affected": {
+                    "python:python": [
+                        ">= 3.10.0, < 3.10.5",
+                        ">= 3.7.0, < 3.7.14",
+                        ">= 3.8.0, < 3.8.14",
+                        ">= 3.9.0, < 3.9.13"
+                    ],
+                    "zlib:zlib": [
+                        ">= 1.2.2.2, < 1.2.12"
+                    ]
                 }
             }
         ]
