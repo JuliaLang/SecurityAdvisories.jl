@@ -1,7 +1,7 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-1566",
-    "modified": "2026-11-30T16:38:10.856Z",
+    "modified": "2026-12-01T14:24:53.627Z",
     "published": "2026-11-30T16:38:10.856Z",
     "upstream": [
         "CVE-2026-18508"
@@ -69,6 +69,11 @@
     ],
     "database_specific": {
         "license": "CC-BY-4.0",
+        "overridden_affected": {
+            "gnu:tar": [
+                "= 1.35"
+            ]
+        },
         "sources": [
             {
                 "id": "CVE-2026-18508",
