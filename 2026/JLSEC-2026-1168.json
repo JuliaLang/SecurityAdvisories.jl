@@ -1,7 +1,7 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-1168",
-    "modified": "2026-11-24T18:35:00.826Z",
+    "modified": "2026-12-01T20:06:52.546Z",
     "published": "2026-08-05T21:11:23.872Z",
     "upstream": [
         "CVE-2021-43618"
@@ -30,7 +30,7 @@
                             "introduced": "0"
                         },
                         {
-                            "fixed": "6.3.0+0"
+                            "fixed": "6.2.1+2"
                         }
                     ]
                 }
@@ -85,7 +85,7 @@
         "sources": [
             {
                 "id": "CVE-2021-43618",
-                "imported": "2026-11-21T06:44:03.981Z",
+                "imported": "2026-11-28T05:06:49.521Z",
                 "modified": "2026-10-14T12:17:16.350Z",
                 "published": "2021-11-15T04:15:06.873Z",
                 "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2021-43618",
