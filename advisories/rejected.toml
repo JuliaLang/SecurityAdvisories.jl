@@ -3,14 +3,113 @@
 # id, with optional `aliases`, `packages`, and `reason` fields; a rejection only
 # applies to the packages it lists. See CONTRIBUTING.md for details.
 
+[CVE-2018-20671]
+packages = ["GCCBootstrap_jll"]
+reason = "The Binutils 2.29.1 objdump delegates debug section allocation to BFD and does not use the section-size-plus-one allocation implicated in PR24005. The other artifacts ship Binutils 2.38, which includes the fix. Reviewed in #456."
+
+[CVE-2021-37322]
+packages = ["GCCBootstrap_jll"]
+reason = "Upstream bug 99188 confirms the c++filt issue was fixed in Binutils 2.27. The artifacts ship Binutils 2.29.1 or 2.38. Reviewed in #456."
+
+[CVE-2021-43618]
+packages = ["GCCBootstrap_jll", "LibStdCxx_jll", "GCCBootstrapManual_jll", "GCCToolchain_jll"]
+reason = "Affects 32-bit GMP builds. All GCCBootstrap_jll archives ship x86_64 host compilers, even those with 32-bit targets. LibStdCxx_jll ships only x86_64 C++ runtime artifacts, not GMP. Reviewed in #456. GCCBootstrapManual_jll and GCCToolchain_jll build GMP in-tree as a static library and ship no libgmp; nothing in GCC, MPFR, MPC or ISL calls mpz_inp_raw, so the vulnerable code is not linked into the compilers (GCCBootstrapManual_jll hosts are also x86_64 only). Reviewed in #732."
+
+[CVE-2020-21490]
+packages = ["GCCBootstrap_jll"]
+reason = "Affects the MicroBlaze disassembler; the Binutils 2.38 artifacts are fixed, and the older 2.29.1 AArch64 artifact does not support that backend. Reviewed in #456."
+
+[CVE-2020-35342]
+packages = ["GCCBootstrap_jll"]
+reason = "Affects the TI C4x disassembler; the Binutils 2.38 artifacts are fixed, and the older 2.29.1 AArch64 artifact does not support that backend. Reviewed in #456."
+
+[CVE-2020-35494]
+packages = ["GCCBootstrap_jll"]
+reason = "Affects the TI C4x disassembler; the Binutils 2.38 artifacts are fixed, and the older 2.29.1 AArch64 artifact does not support that backend. Reviewed in #456."
+
+[CVE-2020-35493]
+packages = ["GCCBootstrap_jll"]
+reason = "Affects the PEF object format; the Binutils 2.38 artifacts are fixed, and the older 2.29.1 AArch64 artifact does not support that backend. Reviewed in #456."
+
+[CVE-2020-35495]
+packages = ["GCCBootstrap_jll"]
+reason = "Affects the PEF object format; the Binutils 2.38 artifacts are fixed, and the older 2.29.1 AArch64 artifact does not support that backend. Reviewed in #456."
+
+[CVE-2020-35496]
+packages = ["GCCBootstrap_jll"]
+reason = "Affects the PEF object format; the Binutils 2.38 artifacts are fixed, and the older 2.29.1 AArch64 artifact does not support that backend. Reviewed in #456."
+
+[CVE-2020-35507]
+packages = ["GCCBootstrap_jll"]
+reason = "Affects the PEF object format; the Binutils 2.38 artifacts are fixed, and the older 2.29.1 AArch64 artifact does not support that backend. Reviewed in #456."
+
+[CVE-2022-4415]
+packages = ["systemd_jll"]
+reason = "Affects systemd-coredump, which systemd_jll does not ship. Reviewed in #475."
+
+[CVE-2025-4598]
+packages = ["LinuxKernelHeaders_jll", "systemd_jll"]
+reason = "LinuxKernelHeaders_jll does not ship a running kernel, and systemd_jll does not ship systemd-coredump. Reviewed in #475."
+
+[CVE-2026-29111]
+aliases = ["GHSA-gx6q-6f99-m764"]
+packages = ["systemd_jll"]
+reason = "Affects the systemd service manager, which systemd_jll does not ship. Reviewed in #475."
+
+[CVE-2026-40225]
+aliases = ["GHSA-vpfq-8p5f-jcqx"]
+packages = ["systemd_jll"]
+reason = "Affects the udev daemon, which systemd_jll does not ship. The JLL ships libudev. Reviewed in #475."
+
+[CVE-2026-40226]
+aliases = ["GHSA-9mj4-rrc3-gjcx"]
+packages = ["systemd_jll"]
+reason = "Affects systemd-nspawn, which systemd_jll does not ship. Reviewed in #475."
+
 [CVE-2010-0207]
 aliases = ["GHSA-3274-8h4c-g6q9", "EUVD-2010-0238"]
 packages = ["Poppler_jll"]
 reason = "This 2010-era xpdf infinite loop was fixed long before any Poppler_jll build existed; NVD only lists an unmappable distribution-style version (0.26.5-2), producing a spurious unbounded match. Reviewed in #353."
 
+[CVE-2020-15523]
+packages = ["Python_jll"]
+reason = "Windows embedded CPython DLL loading only; no Windows artifact. Reviewed in #686."
+
+[CVE-2020-15801]
+packages = ["Python_jll"]
+reason = "Affects Windows DLL-relative path initialization; Python_jll does not ship Windows artifacts. Reviewed in #686."
+
+[CVE-2020-8315]
+packages = ["Python_jll"]
+reason = "Windows 7 DLL loading only; no Windows artifact. Reviewed in #686."
+
+[CVE-2022-26488]
+packages = ["Python_jll"]
+reason = "Affects the upstream Windows installer and repair flow, neither of which is shipped. Reviewed in #686."
+
+[CVE-2026-3087]
+packages = ["Python_jll"]
+reason = "PSF explicitly limits this issue to Windows, which Python_jll does not ship. Reviewed in #686."
+
+[CVE-2018-25032]
+packages = ["Python_jll"]
+reason = "Python_jll does not ship the Windows build that bundles zlib. It links to Zlib_jll, which is tracked separately in JLSEC-2026-477. Reviewed in #740."
+
 [CVE-2018-20217]
 packages = ["Kerberos_krb5_jll"]
 reason = "Fixed in krb5 1.17, predating the earliest krb5 packaged as Kerberos_krb5_jll (1.19.3). It only matched because NVD folds the '5' of krb5 into its version numbers, preventing a bounded mapping. Reviewed in #354."
+
+[CVE-2022-33064]
+packages = ["libsndfile_jll"]
+reason = "The reported cue accesses are within the dynamically allocated array. Upstream fixed fixed-size-array indexing that triggered UBSan, not the claimed write past the allocation (https://github.com/libsndfile/libsndfile/pull/1168). Reviewed in #534."
+
+[CVE-2024-50613]
+packages = ["libsndfile_jll"]
+reason = "The released artifacts do not ship the optional MPEG encoder implicated in this advisory. Reviewed in #534."
+
+[CVE-2025-56226]
+packages = ["libsndfile_jll"]
+reason = "The released artifacts do not ship the optional MPEG encoder implicated in this advisory. Reviewed in #534."
 
 [CVE-2018-5709]
 packages = ["Kerberos_krb5_jll"]
@@ -19,6 +118,30 @@ reason = "Affects krb5 through 1.16, predating the earliest krb5 packaged as Ker
 [CVE-2018-5710]
 packages = ["Kerberos_krb5_jll"]
 reason = "Affects krb5 through 1.16, predating the earliest krb5 packaged as Kerberos_krb5_jll (1.19.3). It only matched because NVD folds the '5' of krb5 into its version numbers, preventing a bounded mapping. Reviewed in #354."
+
+[CVE-2023-0809]
+aliases = ["GHSA-v9xr-r3xx-x9gc", "EUVD-2023-12814"]
+packages = ["mosquitto_client_jll"]
+reason = "Affects the Mosquitto broker; mosquitto_client_jll builds with WITH_BROKER=OFF and does not ship the broker. Reviewed in #527."
+
+[CVE-2023-28366]
+packages = ["mosquitto_client_jll"]
+reason = "Affects the Mosquitto broker; mosquitto_client_jll builds with WITH_BROKER=OFF and does not ship the broker. Reviewed in #527."
+
+[CVE-2023-3592]
+aliases = ["GHSA-p7q8-377q-px25", "EUVD-2023-44242"]
+packages = ["mosquitto_client_jll"]
+reason = "Affects the Mosquitto broker; mosquitto_client_jll builds with WITH_BROKER=OFF and does not ship the broker. Reviewed in #527."
+
+[CVE-2024-3935]
+aliases = ["GHSA-r5mw-c5jc-r788", "EUVD-2024-32502"]
+packages = ["mosquitto_client_jll"]
+reason = "Affects the Mosquitto broker; mosquitto_client_jll builds with WITH_BROKER=OFF and does not ship the broker. Reviewed in #527."
+
+[CVE-2024-8376]
+aliases = ["GHSA-72qw-2vp3-gvg9", "EUVD-2024-49133"]
+packages = ["mosquitto_client_jll"]
+reason = "Affects the Mosquitto broker; mosquitto_client_jll builds with WITH_BROKER=OFF and does not ship the broker. Reviewed in #527."
 
 [CVE-2021-4048]
 packages = ["SLICOT_jll", "ReferenceBLAS32_jll", "ReferenceBLAS_jll"]
@@ -29,9 +152,31 @@ aliases = ["GHSA-gmrp-x952-3m66"]
 packages = ["OpenImageIO_jll"]
 reason = "Affects the HEIF input plugin; the OpenImageIO_jll recipes do not provide libheif and do not build the HEIF plugin. Reviewed in #516."
 
+[CVE-2025-6141]
+aliases = ["GHSA-wfwf-ggr2-rpjf", "EUVD-2025-18429"]
+packages = ["GCCBootstrap_jll"]
+reason = "GCCBootstrap_jll does not ship the affected ncurses components (the ncurses library or tools); ncurses is a build input. Reviewed in #456 and #713."
+
+[CVE-2025-69720]
+aliases = ["GHSA-9952-mrqj-h4jh", "EUVD-2025-208879"]
+packages = ["GCCBootstrap_jll"]
+reason = "GCCBootstrap_jll does not ship the affected ncurses components (including infocmp); ncurses is a build input. Reviewed in #456 and #713."
+
+[CVE-2019-1010204]
+packages = ["GCCBootstrap_jll"]
+reason = "Affects GNU gold, which none of the released GCCBootstrap_jll archives ship. Reviewed in #456."
+
 [CVE-2023-52353]
 packages = ["MbedTLS_jll"]
 reason = "Only applies when TLS 1.3 is enabled, per the Debian security team; MbedTLS_jll ships the 2.x series, which does not support TLS 1.3. Reviewed in #202 and #465."
+
+[CVE-2024-50614]
+packages = ["TinyXML_jll"]
+reason = "Affects TinyXML2; TinyXML_jll builds the original TinyXML, a separate project. Reviewed in #502."
+
+[CVE-2024-50615]
+packages = ["TinyXML_jll"]
+reason = "Affects TinyXML2; TinyXML_jll builds the original TinyXML, a separate project. Reviewed in #502."
 
 [CVE-2025-25468]
 packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
@@ -1498,3 +1643,228 @@ reason = "Affects TensorFlow Serving, a separate product that shares no code wit
 aliases = ["GHSA-9xmv-j327-gw5g", "EUVD-2026-7768"]
 packages = ["XLA_Tools_jll"]
 reason = "Affects Keras HDF5 model loading in the Python layer, which is not shipped with the six standalone XLA tools that XLA_Tools_jll builds from TensorFlow 2.2.1 (XLA core plus the interpreter backend only). Reviewed in #615."
+
+# curl advisories rejected for builds that do not enable the affected features.
+
+[CVE-2026-107928]
+aliases = ["GHSA-4c9f-c4pg-phw4", "EUVD-2026-105357"]
+packages = ["CURL_jll", "LibCURL_jll"]
+reason = "Requires the GnuTLS backend, which neither JLL builds or redistributes."
+
+[CVE-2026-13608]
+aliases = ["GHSA-3968-82gf-vhpr", "EUVD-2026-72164"]
+packages = ["CURL_jll", "LibCURL_jll"]
+reason = "Requires the OpenLDAP backend; the Yggdrasil builds disable LDAP and LDAPS."
+
+[CVE-2026-82208]
+aliases = ["GHSA-8rq8-f59m-9cjg", "EUVD-2026-72152"]
+packages = ["CURL_jll", "LibCURL_jll"]
+reason = "Requires the wolfSSL backend, which neither JLL builds or redistributes."
+
+[CVE-2026-82209]
+aliases = ["GHSA-3hpw-4mfr-9f85", "EUVD-2026-72153"]
+packages = ["CURL_jll", "LibCURL_jll"]
+reason = "Requires libpsl support, which neither JLL enables."
+
+[CVE-2026-87866]
+aliases = ["GHSA-wq9f-qmpx-2cc8", "EUVD-2026-105314"]
+packages = ["CURL_jll", "LibCURL_jll"]
+reason = "Requires the wolfSSL backend, which neither JLL builds or redistributes."
+
+[CVE-2026-14670]
+packages = ["LibPQ_jll"]
+reason = "LibPQ_jll does not build or ship PostgreSQL's PL/Perl extension."
+
+[CVE-2026-14677]
+packages = ["LibPQ_jll"]
+reason = "LibPQ_jll does not build or ship PostgreSQL's PL/Perl or PL/Tcl extensions."
+
+[CVE-2026-16238]
+packages = ["LibPQ_jll"]
+reason = "The PostgreSQL vendor advisory limits affected versions to PostgreSQL 18 before 18.6. LibPQ_jll does not ship PostgreSQL 18."
+
+[CVE-2026-35093]
+packages = ["libinput_jll"]
+reason = "Affects libinput's Lua plugin system, which first appears in the libinput 1.30 series (`lua-plugins` meson option); libinput_jll's releases (1.18.0, 1.28.1) predate it and are built without Lua. Reviewed in #434."
+
+[CVE-2026-28500]
+aliases = ["GHSA-hqmj-h5c6-369m"]
+packages = ["ONNX_jll", "ONNX_static_jll"]
+reason = "Affects the onnx.hub.load Python API, which neither JLL ships. Reviewed in #360."
+
+[CVE-2026-34445]
+aliases = ["GHSA-538c-55jv-c5g9"]
+packages = ["ONNX_jll", "ONNX_static_jll"]
+reason = "Affects the Python ExternalDataInfo class, which neither JLL ships. Reviewed in #360."
+
+[CVE-2026-34446]
+aliases = ["GHSA-cmw6-hcpp-c6jp"]
+packages = ["ONNX_jll", "ONNX_static_jll"]
+reason = "Affects external-data reads through the Python onnx.load API, which neither JLL ships. Reviewed in #360."
+
+[CVE-2026-49114]
+aliases = ["GHSA-q56x-g2fj-4rj6"]
+packages = ["ONNX_jll", "ONNX_static_jll"]
+reason = "Affects writes through the Python save_external_data helper, which neither JLL ships. Reviewed in #360."
+
+[CVE-2024-27318]
+aliases = ["GHSA-whh8-fjgc-qp73"]
+packages = ["ONNX_jll", "ONNX_static_jll"]
+reason = "Bypasses external-data path validation introduced in ONNX 1.13.0. The shipped 1.10.2 and 1.11.0 C++ builds predate that validation and do not ship the Python loader. The original checker issue is tracked separately as CVE-2022-25882. Reviewed in #360."
+
+[CVE-2026-27489]
+aliases = ["GHSA-3r9x-f23j-gc73"]
+packages = ["ONNX_jll", "ONNX_static_jll"]
+reason = "Affects later external-data path resolution and loading. The shipped 1.10.2 and 1.11.0 C++ builds lack the resolver and do not load external tensor contents. Reviewed in #360."
+
+[CVE-2026-34447]
+aliases = ["GHSA-p433-9wv8-28xj"]
+packages = ["ONNX_jll", "ONNX_static_jll"]
+reason = "Affects resolve_external_data_location as used by the Python external-data loader. The shipped 1.10.2 and 1.11.0 C++ builds lack the resolver and do not load external tensor contents. Reviewed in #360."
+
+[CVE-2022-39028]
+packages = ["telnet_jll"]
+reason = "Affects telnetd; every telnet_jll build is configured with --disable-servers --disable-clients --enable-telnet and ships only the telnet client. Reviewed in #358."
+
+[CVE-2026-24061]
+aliases = ["GHSA-pf97-p8ff-fj35", "EUVD-2026-3688"]
+packages = ["telnet_jll"]
+reason = "Affects telnetd; every telnet_jll build is configured with --disable-servers --disable-clients --enable-telnet and ships only the telnet client. Reviewed in #358."
+
+[CVE-2026-28372]
+aliases = ["GHSA-j682-47rx-fxrp", "EUVD-2026-9000"]
+packages = ["telnet_jll"]
+reason = "Affects telnetd; every telnet_jll build is configured with --disable-servers --disable-clients --enable-telnet and ships only the telnet client. Reviewed in #358."
+
+[CVE-2026-32746]
+aliases = ["EUVD-2026-12065"]
+packages = ["telnet_jll"]
+reason = "Affects telnetd; every telnet_jll build is configured with --disable-servers --disable-clients --enable-telnet and ships only the telnet client. Reviewed in #358."
+
+[CVE-2023-40303]
+packages = ["telnet_jll"]
+reason = "Affects ftpd, rcp, rlogin, rsh, rshd and uucpd; every telnet_jll build is configured with --disable-servers --disable-clients --enable-telnet and ships only the telnet client. Reviewed in #358."
+
+[CVE-2026-6069]
+packages = ["NASM_jll"]
+reason = "The upstream report (netwide-assembler/nasm#217) does not apply to the shipped ndisasm executable. In every registered build, ndisasm is the only disasm() caller and provides a buffer large enough for its output; the reported case used a custom caller. The JLL does not ship a callable disassembler library. Reviewed in #720."
+
+[CVE-2025-15569]
+aliases = ["GHSA-8qc5-j3h9-pmjh", "EUVD-2025-207353"]
+packages = ["MuPDF_jll"]
+reason = "Affects the standalone Windows viewer, which MuPDF_jll does not build or ship; its only executable is mutool. Reviewed in #726."
+
+[CVE-2026-92413]
+aliases = ["GHSA-pxvr-c538-2crq", "EUVD-2026-80896"]
+packages = ["MuPDF_jll"]
+reason = "Affects external PDF stream handling on the upstream development branch. The sole registered MuPDF_jll build (1.28.6+0) uses the upstream 1.28.6 release, whose pdf_open_filter does not contain that code path. Reviewed in #726."
+
+[CVE-2025-9231]
+aliases = ["EUVD-2025-31728", "GHSA-9mrx-mqmg-gwj9"]
+packages = ["Openresty_jll"]
+reason = "Older Openresty builds embed an OpenSSL version outside the affected branches or before the affected patch release; the 3.5.5 build includes the fix."
+
+[CVE-2025-9232]
+aliases = ["EUVD-2025-31727", "GHSA-76r2-c3cg-f5r9"]
+packages = ["Openresty_jll"]
+reason = "Older Openresty builds embed an OpenSSL version outside the affected branches or before the affected patch release; the 3.5.5 build includes the fix."
+
+[CVE-2026-107494]
+aliases = ["EUVD-2026-128601", "GHSA-9x26-7724-x23j"]
+packages = ["AppBundler", "Openresty_jll"]
+reason = "The affected OpenSSL code is QUIC-only; Openresty does not enable HTTP/3 in the embedded build and AppBundler uses its pinned CLI only for MSIX certificate operations."
+
+[CVE-2026-107496]
+aliases = ["EUVD-2026-121711", "GHSA-vv67-6crp-mvmp"]
+packages = ["Openresty_jll"]
+reason = "The published binaries do not link the affected CMS encryption entry points CMS_encrypt or CMS_encrypt_ex, and the artifacts do not ship a separate OpenSSL library or CLI."
+
+[CVE-2026-124709]
+aliases = ["EUVD-2026-126928", "GHSA-v2xh-2vwr-xq7g"]
+packages = ["AppBundler", "Openresty_jll"]
+reason = "The affected OpenSSL code is QUIC-only; Openresty does not enable HTTP/3 in the embedded build and AppBundler uses its pinned CLI only for MSIX certificate operations."
+
+[CVE-2026-14456]
+aliases = ["EUVD-2026-57919", "GHSA-9x89-v382-mjh7"]
+packages = ["AppBundler", "Openresty_jll"]
+reason = "The affected OpenSSL code is QUIC-only; Openresty does not enable HTTP/3 in the embedded build and AppBundler uses its pinned CLI only for MSIX certificate operations."
+
+[CVE-2026-18798]
+aliases = ["EUVD-2026-65480", "GHSA-3j55-qf57-hqc2"]
+packages = ["AppBundler", "Openresty_jll"]
+reason = "The affected OpenSSL code is QUIC-only; Openresty does not enable HTTP/3 in the embedded build and AppBundler uses its pinned CLI only for MSIX certificate operations."
+
+[CVE-2026-35191]
+aliases = ["EUVD-2026-89002", "GHSA-5p85-47cf-3663"]
+packages = ["AppBundler", "Openresty_jll"]
+reason = "The affected OpenSSL code is QUIC-only; Openresty does not enable HTTP/3 in the embedded build and AppBundler uses its pinned CLI only for MSIX certificate operations."
+
+[CVE-2026-42772]
+aliases = ["EUVD-2026-89003", "GHSA-5r49-x3jp-qp9h"]
+packages = ["AppBundler", "Openresty_jll"]
+reason = "The affected OpenSSL code is QUIC-only; Openresty does not enable HTTP/3 in the embedded build and AppBundler uses its pinned CLI only for MSIX certificate operations."
+
+[CVE-2026-54873]
+aliases = ["EUVD-2026-89005", "GHSA-8jj8-6qjx-8659"]
+packages = ["AppBundler", "Openresty_jll"]
+reason = "The affected OpenSSL code is QUIC-only; Openresty does not enable HTTP/3 in the embedded build and AppBundler uses its pinned CLI only for MSIX certificate operations."
+
+[CVE-2026-54875]
+aliases = ["EUVD-2026-89006", "GHSA-q4gq-r6f8-q6q9"]
+packages = ["Openresty_jll"]
+reason = "The package does not ship the affected OpenSSL version on an affected architecture."
+
+[CVE-2026-63073]
+aliases = ["GHSA-826x-qg76-xqjx", "EUVD-2026-65483"]
+packages = ["Openresty_jll"]
+reason = "The affected CMP implementation (ossl_cmp_msg_check_update) is not linked into the published GNU or musl binaries; the CMP logging helpers that are linked do not include it. Reviewed in #685."
+
+[CVE-2026-63074]
+aliases = ["GHSA-2q27-mpm9-44m4", "EUVD-2026-65484"]
+packages = ["Openresty_jll"]
+reason = "Neither affected release links the affected CMP function (ossl_cmp_msg_check_update) or ships a separate OpenSSL library. Reviewed in #685."
+
+[CVE-2026-63075]
+aliases = ["EUVD-2026-65485", "GHSA-cj75-r57j-r5v8"]
+packages = ["AppBundler", "Openresty_jll"]
+reason = "The affected OpenSSL code is QUIC-only; Openresty does not enable HTTP/3 in the embedded build and AppBundler uses its pinned CLI only for MSIX certificate operations."
+
+[CVE-2026-63076]
+aliases = ["GHSA-r3hf-pf7x-wgqg", "EUVD-2026-65487"]
+packages = ["Openresty_jll"]
+reason = "The affected CMP implementation (ossl_cmp_calc_protection) is not linked into either release’s GNU or musl binaries. Reviewed in #685."
+
+[CVE-2026-75804]
+aliases = ["EUVD-2026-89009", "GHSA-gjmh-wx93-r4pw"]
+packages = ["AppBundler", "Openresty_jll"]
+reason = "The affected OpenSSL code is QUIC-only; Openresty does not enable HTTP/3 in the embedded build and AppBundler uses its pinned CLI only for MSIX certificate operations."
+
+[CVE-2026-75805]
+aliases = ["GHSA-gpg3-m652-f2vc", "EUVD-2026-89010"]
+packages = ["Openresty_jll"]
+reason = "The affected CMP client revocation API (OSSL_CMP_exec_RR_ses) is not linked into either release’s GNU or musl binaries. Reviewed in #685."
+
+[CVE-2026-84784]
+aliases = ["EUVD-2026-89015", "GHSA-4fx9-95x6-pq4q"]
+packages = ["AppBundler", "Openresty_jll"]
+reason = "The affected OpenSSL code is QUIC-only; Openresty does not enable HTTP/3 in the embedded build and AppBundler uses its pinned CLI only for MSIX certificate operations."
+
+[CVE-2026-84785]
+aliases = ["EUVD-2026-133833", "GHSA-p7pj-vwgw-498c"]
+packages = ["AppBundler", "Openresty_jll"]
+reason = "The affected OpenSSL code is QUIC-only; Openresty does not enable HTTP/3 in the embedded build and AppBundler uses its pinned CLI only for MSIX certificate operations."
+
+[CVE-2026-88822]
+aliases = ["EUVD-2026-121591", "GHSA-m2vh-6qf5-47p9"]
+packages = ["AppBundler", "Openresty_jll"]
+reason = "The affected OpenSSL code is QUIC-only; Openresty does not enable HTTP/3 in the embedded build and AppBundler uses its pinned CLI only for MSIX certificate operations."
+
+[CVE-2026-95691]
+aliases = ["EUVD-2026-121636", "GHSA-q8c3-jq6j-fc5f"]
+packages = ["AppBundler", "Openresty_jll"]
+reason = "The affected OpenSSL code is QUIC-only; Openresty does not enable HTTP/3 in the embedded build and AppBundler uses its pinned CLI only for MSIX certificate operations."
+
+[CVE-2026-120666]
+aliases = ["EUVD-2026-140417"]
+packages = ["AppBundler"]
+reason = "AppBundler uses its pinned OpenSSL CLI only for MSIX certificate operations, which do not use the affected AES-SIV API."
