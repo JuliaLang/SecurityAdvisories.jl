@@ -1,0 +1,107 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1672",
+    "modified": "2026-12-01T16:52:16.388Z",
+    "published": "2026-12-01T16:52:16.388Z",
+    "upstream": [
+        "CVE-2026-116187",
+        "GHSA-8qg9-895h-w83f",
+        "EUVD-2026-109445"
+    ],
+    "summary": "Rclone from v1.68.0 before v1.75.2 contains an authorization bypass vulnerability in serve s3 -...",
+    "details": "Rclone from v1.68.0 before v1.75.2 contains an authorization bypass vulnerability in serve s3 --auth-proxy that allows authenticated tenants to manipulate other tenants' multipart uploads by referencing their upload IDs. Attackers who learn a victim's bucket, object, and upload ID can inject parts, complete, or abort in-flight uploads and view upload and object metadata across tenants.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:L/I:L/A:L",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:H/VI:L/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "1.68.0+0"
+                        },
+                        {
+                            "fixed": "1.75.2+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Rclone_jll",
+                "purl": "pkg:julia/Rclone_jll?uuid=d3707c4a-c138-5086-90bb-c65de4e50315"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-8qg9-895h-w83f"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/rclone/rclone/security/advisories/GHSA-35g6-9fjv-rmx5"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-116187"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/rclone-1.68.0-before-1.75.2-authorization-bypass-in-serve-s3-multipart-uploads"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-116187",
+                "imported": "2026-11-21T05:04:15.682Z",
+                "modified": "2026-10-28T15:39:44.080Z",
+                "published": "2026-10-25T14:16:58.817Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-116187",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-116187",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "rclone:rclone": [
+                        ">= 1.68.0, < 1.75.2"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-8qg9-895h-w83f",
+                "imported": "2026-11-21T05:05:14.007Z",
+                "modified": "2026-10-25T15:32:31Z",
+                "published": "2026-10-25T15:32:20Z",
+                "url": "https://api.github.com/advisories/GHSA-8qg9-895h-w83f",
+                "html_url": "https://github.com/advisories/GHSA-8qg9-895h-w83f"
+            },
+            {
+                "id": "EUVD-2026-109445",
+                "imported": "2026-11-21T05:04:16.588Z",
+                "modified": "2026-10-26T16:42:27Z",
+                "published": "2026-10-25T13:20:23Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-109445",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-109445",
+                "affected": {
+                    "rclone:rclone": [
+                        "1.68.0 <1.75.2"
+                    ]
+                }
+            }
+        ]
+    }
+}

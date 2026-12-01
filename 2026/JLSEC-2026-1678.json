@@ -1,0 +1,107 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1678",
+    "modified": "2026-12-01T16:52:16.388Z",
+    "published": "2026-12-01T16:52:16.388Z",
+    "upstream": [
+        "CVE-2026-116193",
+        "GHSA-rw84-9qf5-6h67",
+        "EUVD-2026-109451"
+    ],
+    "summary": "Rclone from 1.64.0 before 1.75.2 contains an authentication bypass vulnerability in serve webdav...",
+    "details": "Rclone from 1.64.0 before 1.75.2 contains an authentication bypass vulnerability in serve webdav that lets unauthenticated attackers skip authentication by sending OPTIONS requests. Attackers can probe arbitrary paths and compare Allow header values to determine whether files or collections exist, enabling namespace enumeration.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "1.65.2+0"
+                        },
+                        {
+                            "fixed": "1.75.2+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Rclone_jll",
+                "purl": "pkg:julia/Rclone_jll?uuid=d3707c4a-c138-5086-90bb-c65de4e50315"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-rw84-9qf5-6h67"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/rclone/rclone/security/advisories/GHSA-gj73-fh6v-92fj"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-116193"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/rclone-1.64.0-before-1.75.2-serve-webdav-authentication-bypass-via-options-requests"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-116193",
+                "imported": "2026-11-21T05:04:15.684Z",
+                "modified": "2026-10-29T20:17:28.763Z",
+                "published": "2026-10-25T14:16:59.703Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-116193",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-116193",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "rclone:rclone": [
+                        ">= 1.64.0, < 1.75.2"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-rw84-9qf5-6h67",
+                "imported": "2026-11-21T05:04:23.282Z",
+                "modified": "2026-10-25T15:32:31Z",
+                "published": "2026-10-25T15:32:21Z",
+                "url": "https://api.github.com/advisories/GHSA-rw84-9qf5-6h67",
+                "html_url": "https://github.com/advisories/GHSA-rw84-9qf5-6h67"
+            },
+            {
+                "id": "EUVD-2026-109451",
+                "imported": "2026-11-21T05:04:16.587Z",
+                "modified": "2026-10-29T20:00:59Z",
+                "published": "2026-10-25T13:20:27Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-109451",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-109451",
+                "affected": {
+                    "rclone:rclone": [
+                        "1.64.0 <1.75.2"
+                    ]
+                }
+            }
+        ]
+    }
+}
