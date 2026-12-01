@@ -147,6 +147,11 @@ reason = "Affects the Mosquitto broker; mosquitto_client_jll builds with WITH_BR
 packages = ["SLICOT_jll", "ReferenceBLAS32_jll", "ReferenceBLAS_jll"]
 reason = "These packages do not build or redistribute the vulnerable `*ARRV` family. Ref https://github.com/JuliaPackaging/Yggdrasil/blob/31d7ae44c2fc697b3d53d08dd6b02c69d46b69bd/S/SLICOT/build_tarballs.jl#L30-L31 and https://github.com/JuliaPackaging/Yggdrasil/blob/fc9bcdfd56ec869e741bc4c7e1866c287bfbfd01/R/ReferenceBLAS/common.jl#L48-52"
 
+[CVE-2026-43906]
+aliases = ["GHSA-gmrp-x952-3m66"]
+packages = ["OpenImageIO_jll"]
+reason = "Affects the HEIF input plugin; the OpenImageIO_jll recipes do not provide libheif and do not build the HEIF plugin. Reviewed in #516."
+
 [CVE-2025-6141]
 aliases = ["GHSA-wfwf-ggr2-rpjf", "EUVD-2025-18429"]
 packages = ["GCCBootstrap_jll"]
