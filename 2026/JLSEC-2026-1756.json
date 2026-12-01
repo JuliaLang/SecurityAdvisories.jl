@@ -1,0 +1,107 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1756",
+    "modified": "2026-12-01T23:02:50.836Z",
+    "published": "2026-12-01T23:02:50.836Z",
+    "upstream": [
+        "CVE-2026-124709",
+        "GHSA-v2xh-2vwr-xq7g",
+        "EUVD-2026-126928"
+    ],
+    "summary": "Issue summary: A QUIC server that rejects a stream opened by the peer may retain that stream's...",
+    "details": "Issue summary: A QUIC server that rejects a stream opened by the peer may\nretain that stream's state for the lifetime of the connection if the peer\nresets the stream before the rejection is signalled, even though the peer's\nstream credit is returned.\n\nImpact summary: A remote client that completes a QUIC handshake can repeatedly\nopen and reset streams, causing server memory to grow without bound until the\nprocess runs out of memory and every connection on it is lost. This is a\nDenial of Service.\n\nCWE: CWE-401: Missing Release of Memory after Effective Lifetime\n\nDescription: QUIC servers track each stream the peer opens. When the incoming\nstream policy rejects a stream, OpenSSL schedules a `STOP_SENDING` frame, marks\nthe stream deleted and returns the peer's stream credit. A deleted stream is\ncollected only once its receive part is fully drained, which for a rejected\nstream means the `STOP_SENDING` has been acknowledged. If the peer sends\n`RESET_STREAM` first, the reset cancels the pending `STOP_SENDING`, so it is never\nsent or acknowledged and the stream is never collected.\n\nThe default configuration reaches this path. Once a connection has a default\nstream, meaning the application has read from or written to the connection as\nthe tutorial server does, the effective incoming stream policy rejects streams\nthe application does not accept. Applications that set the REJECT policy\nexplicitly are affected too.\n\nEach retained stream costs about 300 bytes, and the peer's stream credit\nwindow paces how quickly they accumulate. A client that keeps the connection\nopen and keeps opening and resetting streams grows server memory without\nbound. The severity is Low because growth is slow, needs a long-lived\nconnection, and causes no memory corruption or disclosure.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "3.5.0+0"
+                        },
+                        {
+                            "fixed": "3.5.10+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "OpenSSL_jll",
+                "purl": "pkg:julia/OpenSSL_jll?uuid=458c3c95-2e84-50aa-8efc-19380b2a3a95"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-v2xh-2vwr-xq7g"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/22291a6af12f158fbb13bfbd572a33dbdbf290d2"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/ead311df1037e7994a6d86c7e862d71ad59c52c7"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/f3acb0a3328046741479482c51cec815839e1b05"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124709"
+        },
+        {
+            "type": "WEB",
+            "url": "https://openssl-library.org/news/secadv/20261117.txt"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-124709",
+                "imported": "2026-12-01T22:40:29.351Z",
+                "modified": "2026-11-17T22:17:22.377Z",
+                "published": "2026-11-17T09:17:27.227Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-124709",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-124709",
+                "database_specific": {
+                    "status": "Awaiting Analysis"
+                }
+            },
+            {
+                "id": "GHSA-v2xh-2vwr-xq7g",
+                "imported": "2026-12-01T22:42:36.673Z",
+                "modified": "2026-11-17T18:31:39Z",
+                "published": "2026-11-17T09:31:45Z",
+                "url": "https://api.github.com/advisories/GHSA-v2xh-2vwr-xq7g",
+                "html_url": "https://github.com/advisories/GHSA-v2xh-2vwr-xq7g"
+            },
+            {
+                "id": "EUVD-2026-126928",
+                "imported": "2026-12-01T22:40:05.986Z",
+                "modified": "2026-11-17T16:50:38Z",
+                "published": "2026-11-17T08:14:35Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-126928",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-126928",
+                "affected": {
+                    "OpenSSL:OpenSSL": [
+                        "3.5.0 <3.5.10",
+                        "4.0.0 <4.0.4",
+                        "4.1.0 <4.1.1"
+                    ]
+                }
+            }
+        ]
+    }
+}

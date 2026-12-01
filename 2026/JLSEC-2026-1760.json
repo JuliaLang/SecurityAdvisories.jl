@@ -1,0 +1,167 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1760",
+    "modified": "2026-12-01T23:02:50.836Z",
+    "published": "2026-12-01T23:02:50.836Z",
+    "upstream": [
+        "CVE-2026-35189",
+        "GHSA-3r46-fh9h-qv77",
+        "EUVD-2026-89001"
+    ],
+    "summary": "Issue summary: A certificate with many nameRelativeToCRLIssuer CRL distribution points causes...",
+    "details": "Issue summary: A certificate with many nameRelativeToCRLIssuer CRL\ndistribution points causes disproportionate heap growth when OpenSSL caches\nX.509 extensions.\n\nImpact summary: Receiving a crafted certificate from a malicious peer can lead\nto significant memory pressure and possible Denial of Service in clients or\nin servers that solicit client certificates.\n\nCWE: CWE-770: Allocation of Resources Without Limits or Throttling\n\nDescription: A certificate or a set of certificates that fits under the limit for\nsize of certificates accepted from the peer (~100 KiB) can result in allocation\nof several hundred MiB of resident memory on the receiving side\nduring a normal TLS handshake.  This may be enough to crash the client or\nserver, if multiple concurrent connections lead to similarly large memory\nallocations.\n\nThe fix postpones processing of the CRL distribution points extensions in\ncertificates to the time when the processed value is required for CRL processing.\nThis avoids keeping large memory allocations for a long time when such\ncertificates are received.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "1.0.0"
+                        },
+                        {
+                            "fixed": "1.0.1"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "AppBundler",
+                "purl": "pkg:julia/AppBundler?uuid=40eb83ae-c93a-480c-8f39-f018b568f472"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "3.5.9+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "OpenSSL_jll",
+                "purl": "pkg:julia/OpenSSL_jll?uuid=458c3c95-2e84-50aa-8efc-19380b2a3a95"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Openresty_jll",
+                "purl": "pkg:julia/Openresty_jll?uuid=87da34d4-7b1b-5a94-8376-8cb65bf3132c"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://cert-portal.siemens.com/productcert/html/ssa-457936.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-3r46-fh9h-qv77"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/2b93c73b2c70ddc4c61c5e4bfaaa6bd71379eb84"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/3842516cc15e8b2cf55747011045e77547e71d89"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/8e0efc7549b7ff8246d40e585e3fd604f728473f"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/c72ae182cac17a82e4246c6ecd4e9c4ec3586ec9"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-35189"
+        },
+        {
+            "type": "WEB",
+            "url": "https://openssl-library.org/news/secadv/20260929.txt"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-35189",
+                "imported": "2026-12-01T22:40:04.873Z",
+                "modified": "2026-11-10T13:19:05.717Z",
+                "published": "2026-09-29T16:17:07.330Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-35189",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-35189",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "openssl:openssl": [
+                        ">= 1.0.2, < 1.0.2zs",
+                        ">= 1.1.1, < 1.1.1zj",
+                        ">= 3.0.0, < 3.0.23",
+                        ">= 3.4.0, < 3.4.8",
+                        ">= 3.5.0, < 3.5.9",
+                        ">= 3.6.0, < 3.6.5",
+                        ">= 4.0.0, < 4.0.3"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-3r46-fh9h-qv77",
+                "imported": "2026-12-01T22:41:42.844Z",
+                "modified": "2026-11-10T15:33:58Z",
+                "published": "2026-09-29T18:31:44Z",
+                "url": "https://api.github.com/advisories/GHSA-3r46-fh9h-qv77",
+                "html_url": "https://github.com/advisories/GHSA-3r46-fh9h-qv77"
+            },
+            {
+                "id": "EUVD-2026-89001",
+                "imported": "2026-12-01T22:40:06.055Z",
+                "modified": "2026-11-10T12:45:50Z",
+                "published": "2026-09-29T15:32:11Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-89001",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-89001",
+                "affected": {
+                    "OpenSSL:OpenSSL": [
+                        "1.0.2 <1.0.2zs",
+                        "1.1.1 <1.1.1zj",
+                        "3.0.0 <3.0.23",
+                        "3.4.0 <3.4.8",
+                        "3.5.0 <3.5.9",
+                        "3.6.0 <3.6.5",
+                        "4.0.0 <4.0.3"
+                    ]
+                }
+            }
+        ]
+    }
+}

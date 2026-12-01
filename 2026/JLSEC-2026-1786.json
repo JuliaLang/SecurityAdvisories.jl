@@ -1,0 +1,107 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1786",
+    "modified": "2026-12-01T23:02:50.836Z",
+    "published": "2026-12-01T23:02:50.836Z",
+    "upstream": [
+        "CVE-2026-95691",
+        "GHSA-q8c3-jq6j-fc5f",
+        "EUVD-2026-121636"
+    ],
+    "summary": "Issue summary: A retransmitted QUIC CRYPTO frame can release packet storage while the TLS record...",
+    "details": "Issue summary: A retransmitted QUIC CRYPTO frame can release packet storage\nwhile the TLS record layer retains a direct pointer into that storage causing\nuse after free.\n\nImpact summary: A malicious QUIC server can cause a heap-use-after-free read\nin the OpenSSL QUIC client. The server can also identify one allocator-adjacent\nbyte through the client's protected Handshake response.\n\nCWE: CWE-416: Use After Free\n\nDescription: During CRYPTO stream processing, a pointer into the first frame's\nmemory on the stream is lent to the TLS handshake processing. The memory\nmust remain stable until it is processed and released. However the processing\nof retransmitted CRYPTO frames could release the memory if the retransmitted\nframe fully overlapped the existing frame. This then causes use-after-free read\nwhen the TLS handshake processing continues.\n\nThe use-after-free read can lead to a Denial-of-Service of the client\napplication or a minor leak of information about the heap memory contents\nthat might be overwritten with other data, subsequently allocated by\nthe application, to the peer.\n\nFIPS impact: no\nThe FIPS module is not affected as the QUIC implementation is outside of\nthe OpenSSL FIPS module boundary.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:A/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:H",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "3.5.0+0"
+                        },
+                        {
+                            "fixed": "3.5.10+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "OpenSSL_jll",
+                "purl": "pkg:julia/OpenSSL_jll?uuid=458c3c95-2e84-50aa-8efc-19380b2a3a95"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-q8c3-jq6j-fc5f"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/dd90ceb99a3c2ddba336bb4a00be9ebabd84c2a1"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/ec9d4de9d03989b29db5a3d7efdb4c285deaf386"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/f6244675833e097c2429a40d1b206d95385bd42f"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-95691"
+        },
+        {
+            "type": "WEB",
+            "url": "https://openssl-library.org/news/secadv/20261110.txt"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-95691",
+                "imported": "2026-12-01T22:41:41.407Z",
+                "modified": "2026-11-16T20:19:19.430Z",
+                "published": "2026-11-10T19:21:39.377Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-95691",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-95691",
+                "database_specific": {
+                    "status": "Awaiting Analysis"
+                }
+            },
+            {
+                "id": "GHSA-q8c3-jq6j-fc5f",
+                "imported": "2026-12-01T22:42:52.735Z",
+                "modified": "2026-11-16T21:32:21Z",
+                "published": "2026-11-10T21:34:03Z",
+                "url": "https://api.github.com/advisories/GHSA-q8c3-jq6j-fc5f",
+                "html_url": "https://github.com/advisories/GHSA-q8c3-jq6j-fc5f"
+            },
+            {
+                "id": "EUVD-2026-121636",
+                "imported": "2026-12-01T22:40:05.995Z",
+                "modified": "2026-11-16T19:17:17Z",
+                "published": "2026-11-10T18:16:03Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-121636",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-121636",
+                "affected": {
+                    "OpenSSL:OpenSSL": [
+                        "3.5.0 <3.5.10",
+                        "4.0.0 <4.0.4",
+                        "4.1.0 <4.1.1"
+                    ]
+                }
+            }
+        ]
+    }
+}

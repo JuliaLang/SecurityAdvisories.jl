@@ -1,0 +1,118 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1757",
+    "modified": "2026-12-01T23:02:50.836Z",
+    "published": "2026-12-01T23:02:50.836Z",
+    "upstream": [
+        "CVE-2026-14456",
+        "GHSA-9x89-v382-mjh7",
+        "EUVD-2026-57919"
+    ],
+    "summary": "Issue summary: When an OpenSSL QUIC server (Listener SSL object) processes valid QUIC Initial...",
+    "details": "Issue summary: When an OpenSSL QUIC server (Listener SSL object) processes\nvalid QUIC Initial packets for unknown destination connection IDs, it\ncan allocate and queue new incoming channels without enforcing any limit.\n\nImpact summary: A remote peer that can make many Initial packets reach the\nserver listener faster than the application accepts connections, can cause the\nmemory allocated to store the per-channel state to grow without any limits,\npotentially making the QUIC listener unavailable and causing Denial of Service.\n\nCWE: CWE-770: Allocation of Resources Without Limits or Throttling\n\nDescription: The function that handles inbound QUIC packets uses\nConnection-Id from the packet header to find an existing connection\n(QUIC channel). If no existing connection is found and the packet\ntype is INITIAL, the function treats the packet as a new connection. It\nallocates a new channel object and inserts it into a queue where it\nwaits to be accepted by the local application with `SSL_accept`(3ossl).\nThe memory occupied by these initial channel objects may grow\nwithout bounds if the application is not able to call `SSL_accept()`\nfrequently enough to serve these inbound connection requests.\n\nThe issue is present since OpenSSL 3.5 when the QUIC server implementation\nwas added.\n\nThe fix introduces a limit for pending connections. The default limit is set\nto 256 pending connections (waiting to be accepted by the local application).\nApplications may change the default by calling `SSL_set_value_uint`(3ossl).\n\nFIPS impact: no\nThe FIPS module is not affected as the QUIC implementation is outside of\nthe OpenSSL FIPS module boundary.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "3.5.0+0"
+                        },
+                        {
+                            "fixed": "3.5.8+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "OpenSSL_jll",
+                "purl": "pkg:julia/OpenSSL_jll?uuid=458c3c95-2e84-50aa-8efc-19380b2a3a95"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "http://www.openwall.com/lists/oss-security/2026/08/13/4"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-9x89-v382-mjh7"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/08e7756c3900bcfd77a720e7b74e27d6e4ed01a9"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/4084152e040329ca0194c4c1750b9b46d00a5b6b"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/f2f1465f2d2e5c61dfeac4d20fd093797d821139"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-14456"
+        },
+        {
+            "type": "WEB",
+            "url": "https://openssl-library.org/news/secadv/20260813.txt"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-14456",
+                "imported": "2026-12-01T22:40:04.824Z",
+                "modified": "2026-11-06T20:26:36.040Z",
+                "published": "2026-08-13T15:19:31.820Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-14456",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-14456",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "openssl:openssl": [
+                        ">= 3.5.0, < 3.5.8",
+                        ">= 3.6.0, < 3.6.4",
+                        ">= 4.0.0, < 4.0.2"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-9x89-v382-mjh7",
+                "imported": "2026-12-01T22:40:09.760Z",
+                "modified": "2026-08-13T18:31:32Z",
+                "published": "2026-08-13T15:34:42Z",
+                "url": "https://api.github.com/advisories/GHSA-9x89-v382-mjh7",
+                "html_url": "https://github.com/advisories/GHSA-9x89-v382-mjh7"
+            },
+            {
+                "id": "EUVD-2026-57919",
+                "imported": "2026-12-01T22:40:06.551Z",
+                "modified": "2026-08-13T17:41:29Z",
+                "published": "2026-08-13T13:55:52Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-57919",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-57919",
+                "affected": {
+                    "OpenSSL:OpenSSL": [
+                        "3.5.0 <3.5.8",
+                        "3.6.0 <3.6.4",
+                        "4.0.0 <4.0.2"
+                    ]
+                }
+            }
+        ]
+    }
+}

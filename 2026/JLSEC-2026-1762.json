@@ -1,0 +1,114 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1762",
+    "modified": "2026-12-01T23:02:50.836Z",
+    "published": "2026-12-01T23:02:50.836Z",
+    "upstream": [
+        "CVE-2026-35191",
+        "GHSA-5p85-47cf-3663",
+        "EUVD-2026-89002"
+    ],
+    "summary": "Issue summary: The OpenSSL QUIC server, when configured to not preform address validation, can be...",
+    "details": "Issue summary: The OpenSSL QUIC server, when configured to not preform address\nvalidation, can be forced to count incoming packets multiple times in its\nunvalidated credit computation, leading to a violation of the RFC 9000\nunvalidated connection amplification limit of 3 times the amount of data\nreceived.\n\nImpact summary: A remote attacker able to spoof packets to a server using the\nOpenSSL QUIC implementation might use the server for an amplification of\na DDoS attack.\n\nCWE: CWE-440: Expected Behavior Violation\n\nDescription: OpenSSL's QUIC stack, when operating as a server, enforces client\naddress validation (RFC 9000, Section 8), to confirm the peer address is not\nused for a traffic amplification attack.  If this feature is disabled on the\nserver, the QUIC stack limits the amount of server data that can be sent to 3\ntimes the amount of data received from the peer address, until such time as the\nTLS handshake is completed.\n\nThe OpenSSL QUIC server, when operating in non-validation mode, adds the\nlength of the whole datagram received to the unvalidated credit limit when\nprocessing each QUIC packet in the datagram. A remote peer may,\nafter establishing a connection with an initial client hello frame, send a\nsubsequent datagram containing multiple QUIC packets, leading the server to\naccount the entire datagram length for each packet in the datagram, resulting\nin the server believing that the peer has sent more data than it actually has,\nthereby violating the 3x amplification limit mandated by the RFC.\n\nFIPS impact: no\nAs the QUIC stack lives outside the FIPS module boundary, no FIPS modules\nare affected by this CVE.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "3.5.0+0"
+                        },
+                        {
+                            "fixed": "3.5.9+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "OpenSSL_jll",
+                "purl": "pkg:julia/OpenSSL_jll?uuid=458c3c95-2e84-50aa-8efc-19380b2a3a95"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-5p85-47cf-3663"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/0fe4442d4f8ea3af8a174046dae176e0d4717239"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/2de4c35fb13fc58f43fd8dc1d261700472ce72e5"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/e44292e58b090014232ef75bd400393851b24d1a"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-35191"
+        },
+        {
+            "type": "WEB",
+            "url": "https://openssl-library.org/news/secadv/20260929.txt"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-35191",
+                "imported": "2026-12-01T22:40:04.876Z",
+                "modified": "2026-10-08T01:02:06.293Z",
+                "published": "2026-09-29T16:17:07.490Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-35191",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-35191",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "openssl:openssl": [
+                        ">= 3.5.0, < 3.5.9",
+                        ">= 3.6.0, < 3.6.5",
+                        ">= 4.0.0, < 4.0.3"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-5p85-47cf-3663",
+                "imported": "2026-12-01T22:42:55.692Z",
+                "modified": "2026-09-30T21:31:59Z",
+                "published": "2026-09-29T18:31:44Z",
+                "url": "https://api.github.com/advisories/GHSA-5p85-47cf-3663",
+                "html_url": "https://github.com/advisories/GHSA-5p85-47cf-3663"
+            },
+            {
+                "id": "EUVD-2026-89002",
+                "imported": "2026-12-01T22:40:06.466Z",
+                "modified": "2026-09-30T20:11:09Z",
+                "published": "2026-09-29T15:32:12Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-89002",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-89002",
+                "affected": {
+                    "OpenSSL:OpenSSL": [
+                        "3.5.0 <3.5.9",
+                        "3.6.0 <3.6.5",
+                        "4.0.0 <4.0.3"
+                    ]
+                }
+            }
+        ]
+    }
+}

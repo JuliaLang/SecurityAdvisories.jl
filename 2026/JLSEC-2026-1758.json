@@ -1,0 +1,157 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1758",
+    "modified": "2026-12-01T23:02:50.836Z",
+    "published": "2026-12-01T23:02:50.836Z",
+    "upstream": [
+        "CVE-2026-14457",
+        "GHSA-6m2h-7hrp-6jw8",
+        "EUVD-2026-65479"
+    ],
+    "summary": "Issue summary: In a server or client configuration with RFC7250 Raw Public Keys (RPKs) enabled,...",
+    "details": "Issue summary: In a server or client configuration with RFC7250 Raw Public Keys (RPKs)\nenabled, and only the private key (with no associated certificate) configured locally,\na NULL pointer dereference may occur when the remote peer solicits raw public keys and\nalso sends the typically omitted \"`signature_algorithms_cert`\" TLS extension.\n\nImpact summary: The impact is limited to a possible Denial of Service as a result of\nan application abort, no data disclosure or remote command execution are possible.\n\nCWE: CWE-476: NULL Pointer Dereference\n\nDescription: While a passing comment in sample code in the documentation suggests\nthat key-only RPK configurations are supported, the best-practice RPK configuration\nis to always configure a corresponding certificate (possibly self-signed or\nsigned by any convenient CA).\n\nWhen the private key is configured along with a matching certificate, the\n\"`signature_algorithms_cert`\" extension is handled reliably even without the\nfix, and peer clients or servers that don't support raw public keys may be\nable to complete a TLS connection by pinning or verifying the corresponding\ncertificate or its public key.\n\nDeployments that prefer to configure just a private key with no certificate\nneed to upgrade to an updated release as noted below.\n\nFIPS impact: no\n\nNo FIPS modules are affected by this issue, as the SSL protocol implementation\nis outside the OpenSSL FIPS module boundary.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "1.0.0"
+                        },
+                        {
+                            "fixed": "1.0.1"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "AppBundler",
+                "purl": "pkg:julia/AppBundler?uuid=40eb83ae-c93a-480c-8f39-f018b568f472"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "3.5.0+0"
+                        },
+                        {
+                            "fixed": "3.5.8+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "OpenSSL_jll",
+                "purl": "pkg:julia/OpenSSL_jll?uuid=458c3c95-2e84-50aa-8efc-19380b2a3a95"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "1.29.203+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Openresty_jll",
+                "purl": "pkg:julia/Openresty_jll?uuid=87da34d4-7b1b-5a94-8376-8cb65bf3132c"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-6m2h-7hrp-6jw8"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/1e8c398db67404babd3e5af999bb6bd86f720c76"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/581aaa0f0a35d214740f0fe1f5283ec41f1212e1"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/d0af20478688a6aa2f59d61caa3f82136b181d7f"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/dad836b071da6579510c968615848ba03cac593b"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-14457"
+        },
+        {
+            "type": "WEB",
+            "url": "https://openssl-library.org/news/secadv/20260825.txt"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-14457",
+                "imported": "2026-12-01T22:40:04.828Z",
+                "modified": "2026-09-11T21:14:35.873Z",
+                "published": "2026-08-25T13:17:49.533Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-14457",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-14457",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "openssl:openssl": [
+                        ">= 3.4.0, < 3.4.7",
+                        ">= 3.5.0, < 3.5.8",
+                        ">= 3.6.0, < 3.6.4",
+                        ">= 4.0.0, < 4.0.2"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-6m2h-7hrp-6jw8",
+                "imported": "2026-12-01T22:42:30.434Z",
+                "modified": "2026-08-25T15:33:06Z",
+                "published": "2026-08-25T15:32:58Z",
+                "url": "https://api.github.com/advisories/GHSA-6m2h-7hrp-6jw8",
+                "html_url": "https://github.com/advisories/GHSA-6m2h-7hrp-6jw8"
+            },
+            {
+                "id": "EUVD-2026-65479",
+                "imported": "2026-12-01T22:40:06.546Z",
+                "modified": "2026-08-25T14:13:27Z",
+                "published": "2026-08-25T12:58:29Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-65479",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-65479",
+                "affected": {
+                    "OpenSSL:OpenSSL": [
+                        "3.4.0 <3.4.7",
+                        "3.5.0 <3.5.8",
+                        "3.6.0 <3.6.4",
+                        "4.0.0 <4.0.2"
+                    ]
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,157 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1773",
+    "modified": "2026-12-01T23:02:50.836Z",
+    "published": "2026-12-01T23:02:50.836Z",
+    "upstream": [
+        "CVE-2026-72897",
+        "GHSA-x8gv-f6w5-h79g",
+        "EUVD-2026-89008"
+    ],
+    "summary": "Issue summary: A TLS server that calls SSL_set_SSL_CTX() to switch a connection to a different...",
+    "details": "Issue summary: A TLS server that calls `SSL_set_SSL_CTX()` to switch a\nconnection to a different `SSL_CTX` part way through a handshake may access\nmemory beyond the end of an internal array if the replacement context knows\nabout more provider signature algorithms than the context the connection was\ncreated from. Applications which never call `SSL_set_SSL_CTX()` are not\naffected.\n\nImpact summary: A remote peer may be able to cause a small out-of-bounds\nread, and in some circumstances a fixed-value out-of-bounds write, on the\nserver heap. This may lead to a Denial of Service.\n\nCWE: CWE-787: Out-of-bounds Write\n\nDescription: A TLS connection records how many certificate slots it has\nwhen it is created, taken from the `SSL_CTX` that created it: the built-in\ncertificate types plus one slot for each provider TLS-SIGALG entry that\ncontext was aware of. That count sizes an internal array of per-slot\ncertificate validity flags.\n\nAn application may replace a connection's `SSL_CTX` part way through the\nhandshake by calling `SSL_set_SSL_CTX()`, most commonly from a servername\ncallback in order to serve a different virtual host. Doing so did not\nrefresh the recorded count. A provider signature algorithm's slot index is\nits position in the list of whichever context resolves it, so if the\nreplacement context is aware of more of them than the original, an\nalgorithm offered by the peer can resolve to an index beyond the end of the\narray. Processing the peer's signature algorithms then reads one four byte\nword past the end for each such algorithm and, where the word read is zero,\nwrites a fixed value over it. A peer offering many of them can corrupt heap\nmetadata and abort the process.\n\nOnly provider signature algorithms which occupy one of the excess slots,\nand which the server also has configured, have this effect. Codepoints the\nreplacement context does not recognise are discarded without being resolved\nto a slot, and provider signature algorithms are usable only from TLS 1.3.\n\nThe two contexts must therefore be aware of different numbers of provider\nsignature algorithms, which requires separate library contexts, a provider\nloaded between the two being created, or providers which differ in what\nthey advertise - in 4.0, for example, the default provider advertises SM2\nwhere the FIPS provider does not. A deployment meeting the condition is\nalso unable to negotiate the affected algorithms with legitimate clients,\nsince the same stale count hides the corresponding certificates, so the\nmisconfiguration is likely to be noticed. For that reason, and because the\nconfiguration is not the default, this issue has been assessed as Low\nseverity.\n\nFIPS impact: no\nNo FIPS modules are affected by this issue as the affected code is outside\nthe OpenSSL FIPS module boundary.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "1.0.0"
+                        },
+                        {
+                            "fixed": "1.0.1"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "AppBundler",
+                "purl": "pkg:julia/AppBundler?uuid=40eb83ae-c93a-480c-8f39-f018b568f472"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "3.5.0+0"
+                        },
+                        {
+                            "fixed": "3.5.9+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "OpenSSL_jll",
+                "purl": "pkg:julia/OpenSSL_jll?uuid=458c3c95-2e84-50aa-8efc-19380b2a3a95"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "1.29.203+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Openresty_jll",
+                "purl": "pkg:julia/Openresty_jll?uuid=87da34d4-7b1b-5a94-8376-8cb65bf3132c"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-x8gv-f6w5-h79g"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/00646e5085a0d12d29e0d2f9b9bc5f7111a50922"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/4135f553c9d3ba4a09fe752f5d30af2a6a092b2e"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/9c54d209486f6b1ad79fe2179c40f13200fa4f61"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/e87ed26b298a74d8ba61a53e9c7bcd1acac6b814"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-72897"
+        },
+        {
+            "type": "WEB",
+            "url": "https://openssl-library.org/news/secadv/20260929.txt"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-72897",
+                "imported": "2026-12-01T22:40:04.909Z",
+                "modified": "2026-10-08T01:19:41.567Z",
+                "published": "2026-09-29T16:17:09.903Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-72897",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-72897",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "openssl:openssl": [
+                        ">= 3.4.0, < 3.4.8",
+                        ">= 3.5.0, < 3.5.9",
+                        ">= 3.6.0, < 3.6.5",
+                        ">= 4.0.0, < 4.0.3"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-x8gv-f6w5-h79g",
+                "imported": "2026-12-01T22:42:34.449Z",
+                "modified": "2026-09-29T18:31:49Z",
+                "published": "2026-09-29T18:31:44Z",
+                "url": "https://api.github.com/advisories/GHSA-x8gv-f6w5-h79g",
+                "html_url": "https://github.com/advisories/GHSA-x8gv-f6w5-h79g"
+            },
+            {
+                "id": "EUVD-2026-89008",
+                "imported": "2026-12-01T22:40:06.474Z",
+                "modified": "2026-09-29T17:16:38Z",
+                "published": "2026-09-29T15:32:18Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-89008",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-89008",
+                "affected": {
+                    "OpenSSL:OpenSSL": [
+                        "3.4.0 <3.4.8",
+                        "3.5.0 <3.5.9",
+                        "3.6.0 <3.6.5",
+                        "4.0.0 <4.0.3"
+                    ]
+                }
+            }
+        ]
+    }
+}

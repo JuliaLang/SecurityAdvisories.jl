@@ -1,0 +1,120 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1763",
+    "modified": "2026-12-01T23:02:50.836Z",
+    "published": "2026-12-01T23:02:50.836Z",
+    "upstream": [
+        "CVE-2026-42772",
+        "GHSA-5r49-x3jp-qp9h",
+        "EUVD-2026-89003"
+    ],
+    "summary": "Issue summary: The QUIC stream reassembly algorithm performance deteriorates progressively as...",
+    "details": "Issue summary: The QUIC stream reassembly algorithm performance deteriorates\nprogressively as packets are arriving out of order. The worst case has\na quadratic complexity proportional to the number of stream frames kept in\nthe buffer for the received stream data.\n\nImpact summary: A remote QUIC peer that completes the handshake can create\na connection-scoped CPU pressure and potentially a Denial of Service using\ncompliant STREAM frames inside the advertised receive window, with low\nattacker bandwidth.\n\nCWE: CWE-407: Inefficient Algorithmic Complexity\n\nDescription: OpenSSL manages received QUIC stream fragments using a\ndoubly-linked list. While it optimizes for append operations (at the end of\nthe list), it falls back to a head-to-tail linear search for any fragment\nthat does not immediately follow the current `tail`.\n\nBy manipulating the sequence of offsets, an attacker can force the server\nto perform O(n^2) operations, consuming excessive CPU time for the\nQUIC process.\n\nFIPS impact: no\nThe FIPS module is not affected as the QUIC implementation is outside of\nthe OpenSSL FIPS module boundary.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "3.5.0+0"
+                        },
+                        {
+                            "fixed": "3.5.9+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "OpenSSL_jll",
+                "purl": "pkg:julia/OpenSSL_jll?uuid=458c3c95-2e84-50aa-8efc-19380b2a3a95"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-5r49-x3jp-qp9h"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/32d0ed8afe1b8c3e7ece725b44663da3d7087a09"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/ca8402e273af4de5b3f04fa61a0f0c02ce3ae20e"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/eb2becc0a4baea7f3050a247834d0e5c2ebe1773"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/f42ae513bbda513b3c121d54834040ee4a0eae1a"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42772"
+        },
+        {
+            "type": "WEB",
+            "url": "https://openssl-library.org/news/secadv/20260929.txt"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-42772",
+                "imported": "2026-12-01T22:40:04.882Z",
+                "modified": "2026-10-08T01:18:57.547Z",
+                "published": "2026-09-29T16:17:07.640Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-42772",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-42772",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "openssl:openssl": [
+                        ">= 3.4.0, < 3.4.8",
+                        ">= 3.5.0, < 3.5.9",
+                        ">= 3.6.0, < 3.6.5",
+                        ">= 4.0.0, < 4.0.3"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-5r49-x3jp-qp9h",
+                "imported": "2026-12-01T22:42:25.619Z",
+                "modified": "2026-09-30T21:31:59Z",
+                "published": "2026-09-29T18:31:44Z",
+                "url": "https://api.github.com/advisories/GHSA-5r49-x3jp-qp9h",
+                "html_url": "https://github.com/advisories/GHSA-5r49-x3jp-qp9h"
+            },
+            {
+                "id": "EUVD-2026-89003",
+                "imported": "2026-12-01T22:40:06.463Z",
+                "modified": "2026-09-30T20:11:09Z",
+                "published": "2026-09-29T15:32:14Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-89003",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-89003",
+                "affected": {
+                    "OpenSSL:OpenSSL": [
+                        "3.4.0 <3.4.8",
+                        "3.5.0 <3.5.9",
+                        "3.6.0 <3.6.5",
+                        "4.0.0 <4.0.3"
+                    ]
+                }
+            }
+        ]
+    }
+}

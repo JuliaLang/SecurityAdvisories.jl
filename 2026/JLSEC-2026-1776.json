@@ -1,0 +1,146 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1776",
+    "modified": "2026-12-01T23:02:50.836Z",
+    "published": "2026-12-01T23:02:50.836Z",
+    "upstream": [
+        "CVE-2026-75805",
+        "GHSA-gpg3-m652-f2vc",
+        "EUVD-2026-89010"
+    ],
+    "summary": "Issue summary: A CMP client that requests certificate revocation on the basis of a PKCS#10 CSR...",
+    "details": "Issue summary: A CMP client that requests certificate revocation on the basis\nof a PKCS#10 CSR may dereference a NULL pointer and terminate abnormally when\nprocessing a crafted revocation response.\n\nImpact summary: The NULL pointer dereference happens on a read which\nleads to a crash and a Denial of Service for the affected client application.\n\nCWE: CWE-476: NULL-pointer dereference\n\nDescription: A CMP client revoking a certificate has to tell the server which\ncertificate to revoke, and may do so by supplying a PKCS#10 CSR instead of the\ncertificate itself or its issuer name and serial number. This is\n'openssl cmp -cmd rr -csr <file>' on the command line, or\n`OSSL_CMP_exec_RR_ses()` with the certificate supplied via\n`OSSL_CMP_CTX_set1_p10CSR()` through the API.\n\nA CSR does not contain the issuer name and serial number of the certificate,\nso the client does not send them. A server may optionally name the\ncertificate it revoked in its response, and the client then compares that\nname against what it sent. Having sent neither an issuer name nor a serial\nnumber, it has nothing to compare against, and a server returning a specially\ncrafted name causes the client to read from a NULL pointer and crash.\n\nThe revocation response is checked for valid message protection before\nthe affected code is reached, so an attacker must be a malicious or\ncompromised CMP server, or a man-in-the-middle in possession of the\nsecret used for message protection. Clients that identify the certificate\nto be revoked by a certificate or by issuer and serial number rather\nthan by a PKCS#10 CSR are not affected.\n\nFIPS impact: no\nNo FIPS modules are affected by this issue, as the CMP protocol\nimplementation is outside the OpenSSL FIPS module boundary.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "1.0.0"
+                        },
+                        {
+                            "fixed": "1.0.1"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "AppBundler",
+                "purl": "pkg:julia/AppBundler?uuid=40eb83ae-c93a-480c-8f39-f018b568f472"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "3.0.8+0"
+                        },
+                        {
+                            "fixed": "3.5.9+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "OpenSSL_jll",
+                "purl": "pkg:julia/OpenSSL_jll?uuid=458c3c95-2e84-50aa-8efc-19380b2a3a95"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://cert-portal.siemens.com/productcert/html/ssa-457936.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-gpg3-m652-f2vc"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/7588db7fef14209c3caa3a101d11a02006b19166"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/7ca0ccb5172a577e9b87267d77bfe21e5481a5e7"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/9eb2a8a9b86136cdb39d6d7d50644dd66941cdc3"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/abf02872a4b71767ecc72293424420f5b009190f"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-75805"
+        },
+        {
+            "type": "WEB",
+            "url": "https://openssl-library.org/news/secadv/20260929.txt"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-75805",
+                "imported": "2026-12-01T22:40:04.968Z",
+                "modified": "2026-11-10T13:19:39.220Z",
+                "published": "2026-09-29T16:17:11.063Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-75805",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-75805",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "openssl:openssl": [
+                        ">= 3.0.0, < 3.0.23",
+                        ">= 3.4.0, < 3.4.8",
+                        ">= 3.5.0, < 3.5.9",
+                        ">= 3.6.0, < 3.6.5",
+                        ">= 4.0.0, < 4.0.3"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-gpg3-m652-f2vc",
+                "imported": "2026-12-01T22:42:33.311Z",
+                "modified": "2026-11-10T15:33:59Z",
+                "published": "2026-09-29T18:31:44Z",
+                "url": "https://api.github.com/advisories/GHSA-gpg3-m652-f2vc",
+                "html_url": "https://github.com/advisories/GHSA-gpg3-m652-f2vc"
+            },
+            {
+                "id": "EUVD-2026-89010",
+                "imported": "2026-12-01T22:40:06.039Z",
+                "modified": "2026-11-10T12:49:43Z",
+                "published": "2026-09-29T15:32:20Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-89010",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-89010",
+                "affected": {
+                    "OpenSSL:OpenSSL": [
+                        "3.0.0 <3.0.23",
+                        "3.4.0 <3.4.8",
+                        "3.5.0 <3.5.9",
+                        "3.6.0 <3.6.5",
+                        "4.0.0 <4.0.3"
+                    ]
+                }
+            }
+        ]
+    }
+}

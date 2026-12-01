@@ -1,0 +1,107 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1781",
+    "modified": "2026-12-01T23:02:50.836Z",
+    "published": "2026-12-01T23:02:50.836Z",
+    "upstream": [
+        "CVE-2026-84785",
+        "GHSA-p7pj-vwgw-498c",
+        "EUVD-2026-133833"
+    ],
+    "summary": "Issue summary: A QUIC peer that sends many small out-of-order STREAM fragments while withholding...",
+    "details": "Issue summary: A QUIC peer that sends many small out-of-order STREAM fragments\nwhile withholding the first byte of the stream may cause OpenSSL to buffer\na large number of reassembly nodes occupying much larger memory than\nthe actual data sent.\n\nImpact summary: A remote peer can pin large amounts of memory on a server that\naccepts incoming QUIC streams, potentially exhausting memory and causing\nDenial of Service.\n\nCWE: CWE-770: Allocation of Resources Without Limits or Throttling\n\nDescription: QUIC receive flow control limits the highest byte offset a peer\nmay reach on a stream. It does not limit how many out-of-order fragments the\nreceiver buffers. OpenSSL allocates a reassembly node for each non-adjacent\nSTREAM fragment and never caps the count. A peer that opens a stream and sends\nmany one-byte fragments at increasing offsets, while withholding the first\nbyte, makes the receiver retain one node per fragment without delivering any\ndata.\n\nOnly applications that accept incoming streams are exposed. With the default\npolicy, which rejects peer-initiated streams, the stream is torn down before\nstate accumulates. Because the read side never advances past the missing\nprefix, the flow control window never slides and the nodes stay pinned for the\nlife of the connection.\n\nThe per-stream window bounds the highest offset, so the memory one stream can\npin is finite, but it can reach tens of megabytes and, across many streams and\nconnections, drive memory pressure and Denial of Service. The severity is\nlimited because the exhaustion is bounded by flow control and requires a\nnon-default configuration.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "3.5.0+0"
+                        },
+                        {
+                            "fixed": "3.5.10+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "OpenSSL_jll",
+                "purl": "pkg:julia/OpenSSL_jll?uuid=458c3c95-2e84-50aa-8efc-19380b2a3a95"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-p7pj-vwgw-498c"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/05bfccf68184665b989dc7001fc5f1f885f84194"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/7a14b6e410c881365881596231ea6f88e7d27c6e"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/fead004f52d6e5efffa62019ea451218c0aa79e9"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-84785"
+        },
+        {
+            "type": "WEB",
+            "url": "https://openssl-library.org/news/secadv/20261124.txt"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-84785",
+                "imported": "2026-12-01T22:42:42.556Z",
+                "modified": "2026-11-30T17:18:57.517Z",
+                "published": "2026-11-24T12:17:25.983Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-84785",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-84785",
+                "database_specific": {
+                    "status": "Awaiting Analysis"
+                }
+            },
+            {
+                "id": "GHSA-p7pj-vwgw-498c",
+                "imported": "2026-12-01T22:42:56.271Z",
+                "modified": "2026-11-30T18:33:11Z",
+                "published": "2026-11-24T12:32:06Z",
+                "url": "https://api.github.com/advisories/GHSA-p7pj-vwgw-498c",
+                "html_url": "https://github.com/advisories/GHSA-p7pj-vwgw-498c"
+            },
+            {
+                "id": "EUVD-2026-133833",
+                "imported": "2026-12-01T22:40:05.963Z",
+                "modified": "2026-11-30T17:06:24Z",
+                "published": "2026-11-24T11:30:07Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-133833",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-133833",
+                "affected": {
+                    "OpenSSL:OpenSSL": [
+                        "3.5.0 <3.5.10",
+                        "4.0.0 <4.0.4",
+                        "4.1.0 <4.1.1"
+                    ]
+                }
+            }
+        ]
+    }
+}

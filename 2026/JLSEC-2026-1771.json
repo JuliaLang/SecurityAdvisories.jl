@@ -1,0 +1,120 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1771",
+    "modified": "2026-12-01T23:02:50.836Z",
+    "published": "2026-12-01T23:02:50.836Z",
+    "upstream": [
+        "CVE-2026-63075",
+        "GHSA-cj75-r57j-r5v8",
+        "EUVD-2026-65485"
+    ],
+    "summary": "Issue summary: When OpenSSL processes QUIC traffic from a peer that repeatedly sends ack...",
+    "details": "Issue summary: When OpenSSL processes QUIC traffic from a peer that repeatedly\nsends ack-eliciting packets while not acknowledging ACK-only responses, the\nQUIC stack can retain ACK-only packet metadata for the lifetime of the\nconnection.\n\nImpact summary: A remote peer that can complete a QUIC handshake can\ncause connection-scoped memory growth which may lead to Denial of Service\nthrough memory exhaustion, especially with sustained traffic or many concurrent\nQUIC connections.\n\nCWE: CWE-770: Allocation of Resources Without Limits or Throttling\n\nDescription: When the OpenSSL QUIC stack sends an ACK-only packet,\nthere is no requirement by the QUIC protocol that the peer will acknowledge\nthat ACK-only packet (i.e. it is itself not ack-eliciting). However, the OpenSSL\nimplementation stores the metadata about the ACK frames regardless.\nIn and of itself that's ok, but if a malicious peer establishes a connection, and\nthen drives the connection such that ACK-only packets are forced from the\nOpenSSL implementation peer (i.e., by sending numerous PING frames),\nand then withholding any subsequent acks for ack-eliciting data, like\nlegitimate data, said malicious peer can force inappropriate memory growth\non the OpenSSL peer, potentially leading to a Denial of Service.\n\nThe fix is to ensure that we account for the transmission of the ACK-only\npacket in the packet histories high and low watermark without actually storing\nthe ACK-only packet metadata itself.\n\nFIPS impact: no\nThe OpenSSL FIPS module is not affected as the QUIC code is\noutside the FIPS module boundary.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "3.5.0+0"
+                        },
+                        {
+                            "fixed": "3.5.8+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "OpenSSL_jll",
+                "purl": "pkg:julia/OpenSSL_jll?uuid=458c3c95-2e84-50aa-8efc-19380b2a3a95"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-cj75-r57j-r5v8"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/7308946576b12e64b8be53bcf0a120354b2b42bc"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/7c98d79738549df92868e7dd9be4bbf061eed709"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/bf84721c2548351176e367e6de505792f0118dc6"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/c902e5f16d6a9e130e96d3ca6d8f64d71652e393"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-63075"
+        },
+        {
+            "type": "WEB",
+            "url": "https://openssl-library.org/news/secadv/20260825.txt"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-63075",
+                "imported": "2026-12-01T22:40:04.856Z",
+                "modified": "2026-09-11T21:17:05.403Z",
+                "published": "2026-08-25T13:19:26.413Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-63075",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-63075",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "openssl:openssl": [
+                        ">= 3.4.0, < 3.4.7",
+                        ">= 3.5.0, < 3.5.8",
+                        ">= 3.6.0, < 3.6.4",
+                        ">= 4.0.0, < 4.0.2"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-cj75-r57j-r5v8",
+                "imported": "2026-12-01T22:42:53.346Z",
+                "modified": "2026-08-25T15:33:06Z",
+                "published": "2026-08-25T15:32:58Z",
+                "url": "https://api.github.com/advisories/GHSA-cj75-r57j-r5v8",
+                "html_url": "https://github.com/advisories/GHSA-cj75-r57j-r5v8"
+            },
+            {
+                "id": "EUVD-2026-65485",
+                "imported": "2026-12-01T22:40:06.509Z",
+                "modified": "2026-08-25T14:36:51Z",
+                "published": "2026-08-25T13:00:04Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-65485",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-65485",
+                "affected": {
+                    "OpenSSL:OpenSSL": [
+                        "3.4.0 <3.4.7",
+                        "3.5.0 <3.5.8",
+                        "3.6.0 <3.6.4",
+                        "4.0.0 <4.0.2"
+                    ]
+                }
+            }
+        ]
+    }
+}

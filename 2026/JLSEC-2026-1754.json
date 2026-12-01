@@ -1,0 +1,118 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1754",
+    "modified": "2026-12-01T23:02:50.836Z",
+    "published": "2026-12-01T23:02:50.836Z",
+    "upstream": [
+        "CVE-2026-120666",
+        "GHSA-jmxr-64pp-4vfg",
+        "EUVD-2026-140417"
+    ],
+    "summary": "Issue summary: An application that passes additional authenticated data to EVP_EncryptUpdate() or...",
+    "details": "Issue summary: An application that passes additional authenticated data to\n`EVP_EncryptUpdate()` or `EVP_DecryptUpdate()` after the plaintext when using\nAES-SIV may have that data excluded from authentication, while the call still\nreports success.\n\nImpact summary: Data an application intended to authenticate within a message\nis silently left unauthenticated. An attacker can forge the AAD in messages\nsent or received by such an application.\n\nCWE: CWE-345: Insufficient Verification of Data Authenticity\n\nDescription: AES-SIV in the default provider is an AEAD mode, and\n`EVP_EncryptUpdate()` and `EVP_DecryptUpdate()` are expected to fold every piece\nof additional authenticated data (AAD) into the S2V state before the tag is\ncomputed. When an application supplies AAD after the plaintext,\n`aes_siv_cipher()` still hands it to `ossl_siv128_aad()`, but the tag has already\nbeen computed and that state is never read again. The call returns success and\nleaves nothing on the error queue.\n\nOnly applications that use AES-SIV through the default provider and pass AAD\nin that order are exposed. The usual sequence, setting the tag and supplying\nAAD before the ciphertext, is unaffected, and OpenSSL's own TLS, QUIC and CMS\nimplementations do not use AES-SIV this way. Other AEAD ciphers either reject\nlate AAD or authenticate it.\n\nA signer that supplies AAD after the plaintext produces a tag covering only\nthe AAD sent before it, so an attacker can drop the later AAD and the message\nstill verifies. The severity is Low because the flaw depends on an unusual\ncall order chosen by the application.\n\nFIPS impact: no\nThe AES-SIV algorithms are not FIPS validated.",
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "3.0.8+0"
+                        },
+                        {
+                            "fixed": "3.5.10+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "OpenSSL_jll",
+                "purl": "pkg:julia/OpenSSL_jll?uuid=458c3c95-2e84-50aa-8efc-19380b2a3a95"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "1.27.1+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Openresty_jll",
+                "purl": "pkg:julia/Openresty_jll?uuid=87da34d4-7b1b-5a94-8376-8cb65bf3132c"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-jmxr-64pp-4vfg"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/429ed93eed02e337ac260d45a583353edab40070"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/a35cd3a5625b83643e4896115683cc12f39a8df6"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/d48c5f13ade12430eb6ada25224ba04261310c41"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120666"
+        },
+        {
+            "type": "WEB",
+            "url": "https://openssl-library.org/news/secadv/20261201.txt"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-120666",
+                "imported": "2026-12-01T22:40:17.016Z",
+                "modified": "2026-12-01T17:17:20.363Z",
+                "published": "2026-12-01T17:17:20.363Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-120666",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120666",
+                "database_specific": {
+                    "status": "Received"
+                }
+            },
+            {
+                "id": "GHSA-jmxr-64pp-4vfg",
+                "imported": "2026-12-01T22:41:31.671Z",
+                "modified": "2026-12-01T18:31:58Z",
+                "published": "2026-12-01T18:31:49Z",
+                "url": "https://api.github.com/advisories/GHSA-jmxr-64pp-4vfg",
+                "html_url": "https://github.com/advisories/GHSA-jmxr-64pp-4vfg"
+            },
+            {
+                "id": "EUVD-2026-140417",
+                "imported": "2026-12-01T22:40:05.957Z",
+                "modified": "2026-12-01T16:35:12Z",
+                "published": "2026-12-01T16:35:12Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-140417",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-140417",
+                "affected": {
+                    "OpenSSL:OpenSSL": [
+                        "3.0.0 <3.0.24",
+                        "3.5.0 <3.5.10",
+                        "4.0.0 <4.0.4",
+                        "4.1.0 <4.1.1"
+                    ]
+                }
+            }
+        ]
+    }
+}

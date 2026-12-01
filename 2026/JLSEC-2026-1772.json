@@ -1,0 +1,146 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1772",
+    "modified": "2026-12-01T23:02:50.836Z",
+    "published": "2026-12-01T23:02:50.836Z",
+    "upstream": [
+        "CVE-2026-63076",
+        "GHSA-r3hf-pf7x-wgqg",
+        "EUVD-2026-65487"
+    ],
+    "summary": "Issue summary: OpenSSL CMP password based protection verification only checks whether the...",
+    "details": "Issue summary: OpenSSL CMP password based protection verification only\nchecks whether the protectionAlg parameter was not NULL and not its\nASN.1 type, before treating it as a PBMParameter. A crafted message can\ncontain a parameter of a different type, which is then dereferenced as an\ninvalid pointer.\n\nImpact summary: A remote, unauthenticated attacker can crash an application\nacting as a CMP server that accepts PBM-protected messages, or a CMP client\ntalking to a malicious or intercepted CMP server, resulting in a Denial of\nService.\n\nCWE: CWE-476: NULL Pointer Dereference\n\nDescription: When verifying the password-based MAC protection of a CMP\nmessage, OpenSSL library reads the protectionAlg algorithm parameter with\n`X509_ALGOR_get0()`, which returns both the parameter type and its value\npointer. The value is then cast to an `ASN1_STRING` and treated as the\nexpected PBMParameter after only checking that pointer is not NULL. The\nparameter type returned by `X509_ALGOR_get0()` was never consulted.\n\nThis happens during protection verification, before any MAC is computed, so\nno knowledge of the PBM shared secret is required; the only precondition is\nthat PBM verification is reachable. On the server side this is reached from\n`OSSL_CMP_SRV_process_request()` for any application that stands up a CMP\nserver accepting PBM-protected messages, and on the client side from CMP\nresponse validation against a malicious or on-path (MITM) server. The\nreliable consequence is a denial of service; there is no memory disclosure,\nno controlled memory write, and no path to code execution. CMP is a\nspecialized feature that an application must explicitly enable.\n\nFIPS impact: no\nAs the CMP code lives outside the FIPS module boundary, no FIPS modules\nare affected by this CVE.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "1.0.0"
+                        },
+                        {
+                            "fixed": "1.0.1"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "AppBundler",
+                "purl": "pkg:julia/AppBundler?uuid=40eb83ae-c93a-480c-8f39-f018b568f472"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "3.0.8+0"
+                        },
+                        {
+                            "fixed": "3.5.8+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "OpenSSL_jll",
+                "purl": "pkg:julia/OpenSSL_jll?uuid=458c3c95-2e84-50aa-8efc-19380b2a3a95"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-r3hf-pf7x-wgqg"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/37882aa2e0256e1072442a8f62f7db45b995c45b"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/a17cc8d612ecff6d94a9b7ca8b5283ddf5ff570e"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/a1f348ccb328c3afbd4ba6883f9b7c813c043259"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/a7af46a92d0ce19a90e669ef56d2576a07924226"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/cdacfff557389abfa9e4615abded2ec984517d6c"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-63076"
+        },
+        {
+            "type": "WEB",
+            "url": "https://openssl-library.org/news/secadv/20260825.txt"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-63076",
+                "imported": "2026-12-01T22:40:04.860Z",
+                "modified": "2026-09-11T21:17:12.460Z",
+                "published": "2026-08-25T13:19:26.543Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-63076",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-63076",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "openssl:openssl": [
+                        ">= 3.0.0, < 3.0.22",
+                        ">= 3.4.0, < 3.4.7",
+                        ">= 3.5.0, < 3.5.8",
+                        ">= 3.6.0, < 3.6.4",
+                        ">= 4.0.0, < 4.0.2"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-r3hf-pf7x-wgqg",
+                "imported": "2026-12-01T22:41:01.380Z",
+                "modified": "2026-08-25T15:33:06Z",
+                "published": "2026-08-25T15:32:58Z",
+                "url": "https://api.github.com/advisories/GHSA-r3hf-pf7x-wgqg",
+                "html_url": "https://github.com/advisories/GHSA-r3hf-pf7x-wgqg"
+            },
+            {
+                "id": "EUVD-2026-65487",
+                "imported": "2026-12-01T22:40:06.504Z",
+                "modified": "2026-08-25T14:37:32Z",
+                "published": "2026-08-25T13:00:11Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-65487",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-65487",
+                "affected": {
+                    "OpenSSL:OpenSSL": [
+                        "3.0.0 <3.0.22",
+                        "3.4.0 <3.4.7",
+                        "3.5.0 <3.5.8",
+                        "3.6.0 <3.6.4",
+                        "4.0.0 <4.0.2"
+                    ]
+                }
+            }
+        ]
+    }
+}

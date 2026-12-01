@@ -1,0 +1,148 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1755",
+    "modified": "2026-12-01T23:02:50.836Z",
+    "published": "2026-12-01T23:02:50.836Z",
+    "upstream": [
+        "CVE-2026-121482",
+        "GHSA-frqh-hqg8-j36v",
+        "EUVD-2026-128603"
+    ],
+    "summary": "Verifying a maliciously crafted CMS or PKCS#7 SignedData message with CRL checking enabled may...",
+    "details": "Issue summary: Verifying a maliciously crafted CMS or PKCS#7 SignedData\nmessage with CRL checking enabled may consume excessive CPU time, growing with\nthe square of the message size.\n\nImpact summary: An attacker who can submit a CMS or PKCS#7 SignedData message\nto an application that verifies it with CRL checking enabled can occupy a CPU\ncore for seconds to minutes, causing Denial of Service. Applications that\nleave CRL checking disabled are not affected.\n\nCWE: CWE-407: Inefficient Algorithmic Complexity\n\nDescription: With CRL checking enabled, OpenSSL compares each CRL distribution\npoint of a certificate against the issuing distribution point of every\ncandidate CRL. For a nameRelativeToCRLIssuer distribution point, the full name\nis the CRL issuer name with the relative name appended. Since the change that\ndeferred this computation, `crl_crldp_check()` rebuilds that full name for each\ncandidate CRL and frees it again.\n\n`CMS_verify()` and `PKCS7_verify()` take both the distribution points and the\ncandidate CRLs from the message, and this scoring runs before any signature is\nchecked. An application is exposed only if it sets `X509_V_FLAG_CRL_CHECK` on\nthe store and does not pass `CMS_NOCRL` or `PKCS7_NOCRL`; CRL checking is off by\ndefault. In TLS the CRLs come from the local store, so a peer controls only\nthe distribution point count.\n\nThe cost grows with the product of the distribution point count, the CRL count\nand the issuer name length, all chosen by the message author; a few hundred\nkilobytes can occupy a CPU core for tens of seconds. Verification still fails\nas it should, with no crash, no incorrect result and no memory growth.\nRequiring CRL checking is what limits the severity.\n\nFIPS impact: no\nThe affected code is outside the FIPS module boundary.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "1.0.0"
+                        },
+                        {
+                            "fixed": "1.0.1"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "AppBundler",
+                "purl": "pkg:julia/AppBundler?uuid=40eb83ae-c93a-480c-8f39-f018b568f472"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "3.5.0+0"
+                        },
+                        {
+                            "fixed": "3.5.10+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "OpenSSL_jll",
+                "purl": "pkg:julia/OpenSSL_jll?uuid=458c3c95-2e84-50aa-8efc-19380b2a3a95"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "1.29.203+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Openresty_jll",
+                "purl": "pkg:julia/Openresty_jll?uuid=87da34d4-7b1b-5a94-8376-8cb65bf3132c"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-frqh-hqg8-j36v"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/14a9f9ad6e8a17437fb75545f33e4fc56e9d41f6"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/468c287cf451a834b370b69ab321b8ffdfac23aa"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/c37874e29c43e86f5ed94d02275f1c31cf68afb3"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/pull/33546"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121482"
+        },
+        {
+            "type": "WEB",
+            "url": "https://openssl-library.org/news/secadv/20261124.txt"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-121482",
+                "imported": "2026-12-01T22:41:00.196Z",
+                "modified": "2026-11-24T12:17:17.953Z",
+                "published": "2026-11-18T12:17:04.423Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-121482",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121482",
+                "database_specific": {
+                    "status": "Awaiting Analysis"
+                }
+            },
+            {
+                "id": "GHSA-frqh-hqg8-j36v",
+                "imported": "2026-12-01T22:42:54.287Z",
+                "modified": "2026-11-24T12:32:53Z",
+                "published": "2026-11-18T12:31:24Z",
+                "url": "https://api.github.com/advisories/GHSA-frqh-hqg8-j36v",
+                "html_url": "https://github.com/advisories/GHSA-frqh-hqg8-j36v"
+            },
+            {
+                "id": "EUVD-2026-128603",
+                "imported": "2026-12-01T22:40:05.966Z",
+                "modified": "2026-11-24T11:29:55Z",
+                "published": "2026-11-18T11:43:42Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-128603",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-128603",
+                "affected": {
+                    "OpenSSL:OpenSSL": [
+                        "3.5.0 <3.5.10",
+                        "4.0.0 <4.0.4",
+                        "4.1.0 <4.1.1"
+                    ]
+                }
+            }
+        ]
+    }
+}

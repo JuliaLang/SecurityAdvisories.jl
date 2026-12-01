@@ -1,0 +1,114 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1759",
+    "modified": "2026-12-01T23:02:50.836Z",
+    "published": "2026-12-01T23:02:50.836Z",
+    "upstream": [
+        "CVE-2026-18798",
+        "GHSA-3j55-qf57-hqc2",
+        "EUVD-2026-65480"
+    ],
+    "summary": "Issue summary: QUIC server may double free QRX (QUIC record layer RX) object when channel...",
+    "details": "Issue summary: QUIC server may double free QRX (QUIC record layer RX) object\nwhen channel creation fails for initial packet.\n\nImpact summary: Double free leads to heap corruption, which typically results in\ntermination of QUIC server process, leading to Denial of Service. There is so\nfar no evidence that this double free is exploitable for remote code execution,\nthus it is considered highly improbable.\n\nCWE: CWE-415: Double Free\n\nDescription: In order to validate initial packet, OpenSSL QUIC stack default\npacket handler (`port_default_packet_handler()`) creates a so-called QRX object.\nIf the initial packet validates successfully with QRX object, the default packet\nhandler proceeds to channel (connection object) creation. The QRX object used\nfor packet validation is passed to `port_bind_channel()`, so it becomes part of\nthe newly created connection. If `port_bind_channel()` fails, then it also frees\nthe QRX object. Once `port_bind_channel()` returns, the `port_default_packet_handler()`\ndetects the failure and proceeds to the error branch, where the same QRX object is\nfreed for the second time.\n\nThe failure in `port_bind_channel()` function can be induced with a relatively\nlow effort by a malformed (non RFC 9000 compliant) INITIAL packet. If the packet\ncarries DCID (destination connection ID) which is shorter than 8 bytes, then\n`port_bind_channel()` jumps to the error path after `ossl_quic_lcidm_enrol_odcid()`\ndetects that the DCID has invalid length.\n\nFIPS impact: no\nThe FIPS module is not affected, as the QUIC implementation is outside of\nthe OpenSSL FIPS module boundary.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "3.5.0+0"
+                        },
+                        {
+                            "fixed": "3.5.8+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "OpenSSL_jll",
+                "purl": "pkg:julia/OpenSSL_jll?uuid=458c3c95-2e84-50aa-8efc-19380b2a3a95"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-3j55-qf57-hqc2"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/70cebd74d3592f5272945501b58a60374c4e13af"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/967582d5037f01a26b6d19beae19af62a1b15c3c"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/openssl/openssl/commit/a14a1deac403522fbeafabcb198503cf6caa7dc4"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-18798"
+        },
+        {
+            "type": "WEB",
+            "url": "https://openssl-library.org/news/secadv/20260825.txt"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-18798",
+                "imported": "2026-12-01T22:40:04.831Z",
+                "modified": "2026-09-23T16:07:09.323Z",
+                "published": "2026-08-25T13:17:49.813Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-18798",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-18798",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "openssl:openssl": [
+                        ">= 3.5.0, < 3.5.8",
+                        ">= 3.6.0, < 3.6.4",
+                        ">= 4.0.0, < 4.0.2"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-3j55-qf57-hqc2",
+                "imported": "2026-12-01T22:40:09.166Z",
+                "modified": "2026-08-25T15:33:06Z",
+                "published": "2026-08-25T15:32:58Z",
+                "url": "https://api.github.com/advisories/GHSA-3j55-qf57-hqc2",
+                "html_url": "https://github.com/advisories/GHSA-3j55-qf57-hqc2"
+            },
+            {
+                "id": "EUVD-2026-65480",
+                "imported": "2026-12-01T22:40:06.541Z",
+                "modified": "2026-08-25T14:15:04Z",
+                "published": "2026-08-25T12:59:04Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-65480",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-65480",
+                "affected": {
+                    "OpenSSL:OpenSSL": [
+                        "3.5.0 <3.5.8",
+                        "3.6.0 <3.6.4",
+                        "4.0.0 <4.0.2"
+                    ]
+                }
+            }
+        ]
+    }
+}
