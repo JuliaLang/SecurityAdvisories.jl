@@ -1632,8 +1632,9 @@ packages = ["FFplay_jll"]
 reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
 
 [CVE-2026-120210]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+aliases = ["GHSA-437x-xcvf-w98c", "EUVD-2026-114731"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The IMF demuxer requires libxml2, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
 
 [CVE-2026-120243]
 packages = ["FFplay_jll"]
