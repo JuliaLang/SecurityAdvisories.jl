@@ -1,0 +1,99 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1574",
+    "modified": "2026-12-01T14:32:39.787Z",
+    "published": "2026-12-01T14:32:39.787Z",
+    "upstream": [
+        "CVE-2021-27836"
+    ],
+    "details": "An issue was discoverered in in function `xls_getWorkSheet` in xls.c in libxls 1.6.2, allows attackers to cause a denial of service, via a crafted XLS file.",
+    "severity": [
+        {
+            "type": "CVSS_V2",
+            "score": "AV:N/AC:M/Au:N/C:N/I:N/A:P",
+            "source": "NVD"
+        },
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "1.6.2+0"
+                        },
+                        {
+                            "fixed": "1.6.3+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "libxls_jll",
+                "purl": "pkg:julia/libxls_jll?uuid=86717fa1-76ed-5f2d-aba0-009d7207923f"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/libxls/libxls/issues/94"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/libxls/libxls/issues/94"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/5D7XXCVFYRRMI4ENXYSD3MZEBS6SMI7E/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/5D7XXCVFYRRMI4ENXYSD3MZEBS6SMI7E/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/SFOE4Z6T46LA47VXWUVET4ELXRZQ3BWB/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/SFOE4Z6T46LA47VXWUVET4ELXRZQ3BWB/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/Y6XOTFEOCHYKZAFCB6H3KNIIFJ3UFV7V/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/Y6XOTFEOCHYKZAFCB6H3KNIIFJ3UFV7V/"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2021-27836",
+                "imported": "2026-11-21T02:59:44.748Z",
+                "modified": "2026-06-17T03:45:30.320Z",
+                "published": "2021-11-03T17:15:08.337Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2021-27836",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2021-27836",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "libxls_project:libxls": [
+                        "= 1.6.2-"
+                    ]
+                }
+            }
+        ]
+    }
+}

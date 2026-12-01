@@ -1,0 +1,70 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1596",
+    "modified": "2026-12-01T14:32:39.787Z",
+    "published": "2026-12-01T14:32:39.787Z",
+    "upstream": [
+        "CVE-2026-6469"
+    ],
+    "details": "Incorrect ownership assignment in PostgreSQL ALTER TABLE ALTER TYPE command reassigns ownership of dependent statistics objects to the current user.  This wrongly allows the table owner to run DROP STATISTICS and ALTER STATISTICS via this improper ownership.  It wrongly denies those commands to the prior statistics object owner.  DROP TABLE remains able to remove statistics objects, so this exploit achieves nothing in many ownership arrangements.  Versions before PostgreSQL 18.6, 17.11, 16.15, 15.19, and 14.24 are affected.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:L/A:L",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "16.0.0+0"
+                        },
+                        {
+                            "last_affected": "16.14.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "LibPQ_jll",
+                "purl": "pkg:julia/LibPQ_jll?uuid=08be9ffa-1c94-5ee5-a977-46a84ec9b350"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://www.postgresql.org/support/security/CVE-2026-6469/"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-6469",
+                "imported": "2026-11-21T04:27:54.404Z",
+                "modified": "2026-08-29T23:17:22.153Z",
+                "published": "2026-08-13T13:19:16.470Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-6469",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-6469",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "postgresql:postgresql": [
+                        ">= 14.0, < 14.24",
+                        ">= 15.0, < 15.19",
+                        ">= 16.0, < 16.15",
+                        ">= 17.0, < 17.11",
+                        ">= 18.0, < 18.5"
+                    ]
+                }
+            }
+        ]
+    }
+}

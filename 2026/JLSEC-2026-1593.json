@@ -1,0 +1,70 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1593",
+    "modified": "2026-12-01T14:32:39.787Z",
+    "published": "2026-12-01T14:32:39.787Z",
+    "upstream": [
+        "CVE-2026-19385"
+    ],
+    "details": "Heap buffer overflow in PostgreSQL `pg_dump` of long function transform lists allows an object creator to execute arbitrary code as the operating system user running `pg_dump`, via a crafted transform list.  Versions before PostgreSQL 18.6, 17.11, 16.15, 15.19, and 14.24 are affected.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "16.0.0+0"
+                        },
+                        {
+                            "last_affected": "16.14.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "LibPQ_jll",
+                "purl": "pkg:julia/LibPQ_jll?uuid=08be9ffa-1c94-5ee5-a977-46a84ec9b350"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://www.postgresql.org/support/security/CVE-2026-19385/"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-19385",
+                "imported": "2026-11-21T04:27:54.401Z",
+                "modified": "2026-08-29T23:17:21.280Z",
+                "published": "2026-08-13T13:17:48.740Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-19385",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-19385",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "postgresql:postgresql": [
+                        ">= 14.0, < 14.24",
+                        ">= 15.0, < 15.19",
+                        ">= 16.0, < 16.15",
+                        ">= 17.0, < 17.11",
+                        ">= 18.0, < 18.5"
+                    ]
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,79 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1594",
+    "modified": "2026-12-01T14:32:39.787Z",
+    "published": "2026-12-01T14:32:39.787Z",
+    "upstream": [
+        "CVE-2026-26825"
+    ],
+    "details": "A use-of-uninitialized memory vulnerability exists in libxls 1.6.3 when parsing malformed XLS files. The issue is reachable via `xls_parseWorkBook()` and is triggered by uninitialized heap memory originating from the OLE layer (`ole2_read`). The flaw is detectable with MemorySanitizer (MSAN) and can lead to undefined behavior, incorrect parsing logic, or potential information disclosure.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "1.6.4+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "libxls_jll",
+                "purl": "pkg:julia/libxls_jll?uuid=86717fa1-76ed-5f2d-aba0-009d7207923f"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/libxls/libxls/commit/9adf88f4e3b304e397f70ac189e70776edb6d5a3"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/libxls/libxls/issues/153"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/libxls/libxls/issues/156"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "overridden_affected": {
+            "libxls_project:libxls": [
+                "= 1.6.3"
+            ]
+        },
+        "sources": [
+            {
+                "id": "CVE-2026-26825",
+                "imported": "2026-11-21T02:59:44.749Z",
+                "modified": "2026-09-23T16:16:42.607Z",
+                "published": "2026-06-03T20:16:18.797Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-26825",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-26825",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "libxls_project:libxls": [
+                        "= 1.6.3"
+                    ]
+                }
+            }
+        ]
+    }
+}
