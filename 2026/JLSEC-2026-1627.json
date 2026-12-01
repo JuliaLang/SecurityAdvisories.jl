@@ -1,0 +1,120 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1627",
+    "modified": "2026-12-01T15:11:45.475Z",
+    "published": "2026-12-01T15:11:45.475Z",
+    "upstream": [
+        "CVE-2024-9287"
+    ],
+    "details": "A vulnerability has been found in the CPython `venv` module and CLI where path names provided when creating a virtual environment were not quoted properly, allowing the creator to inject commands into virtual environment \"activation\" scripts (ie \"source venv/bin/activate\"). This means that attacker-controlled virtual environments are able to run commands when the virtual environment is activated. Virtual environments which are not created by an attacker or which aren't activated before being used (ie \"./venv/bin/python\") are not affected.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "source": "NVD"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:P/PR:H/UI:A/VC:H/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:Green",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "3.10.16+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Python_jll",
+                "purl": "pkg:julia/Python_jll?uuid=93d3a430-8e7c-50da-8e8d-3dfcfb3baf05"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/python/cpython/commit/633555735a023d3e4d92ba31da35b1205f9ecbd7"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/python/cpython/commit/8450b2482586857d689b6658f08de9c8179af7db"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/python/cpython/commit/9286ab3a107ea41bd3f3c3682ce2512692bdded8"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/python/cpython/commit/ae961ae94bf19c8f8c7fbea3d1c25cc55ce8ae97"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/python/cpython/commit/d48cc82ed25e26b02eb97c6263d95dcaa1e9111b"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/python/cpython/commit/e52095a0c1005a87eed2276af7a1f2f66e2b6483"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/python/cpython/issues/124651"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/python/cpython/pull/124712"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.debian.org/debian-lts-announce/2024/11/msg00024.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.debian.org/debian-lts-announce/2024/12/msg00000.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://mail.python.org/archives/list/security-announce@python.org/thread/RSPJ2B5JL22FG3TKUJ7D7DQ4N5JRRBZL/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20250425-0006/"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2024-9287",
+                "imported": "2026-11-21T03:10:13.867Z",
+                "modified": "2026-10-30T11:17:30.110Z",
+                "published": "2024-10-22T17:15:06.697Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2024-9287",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2024-9287",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "python:python": [
+                        "< 3.9.21",
+                        "= 3.14.0-alpha1",
+                        ">= 3.10.0, < 3.10.16",
+                        ">= 3.11.0, < 3.11.11",
+                        ">= 3.12.0, < 3.12.8",
+                        ">= 3.13.0, < 3.13.1"
+                    ]
+                }
+            }
+        ]
+    }
+}

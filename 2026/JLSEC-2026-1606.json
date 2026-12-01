@@ -1,0 +1,203 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1606",
+    "modified": "2026-12-01T15:11:45.475Z",
+    "published": "2026-12-01T15:11:45.475Z",
+    "upstream": [
+        "CVE-2020-8492"
+    ],
+    "details": "Python 2.7 through 2.7.17, 3.5 through 3.5.9, 3.6 through 3.6.10, 3.7 through 3.7.6, and 3.8 through 3.8.1 allows an HTTP server to conduct Regular Expression Denial of Service (ReDoS) attacks against a client because of urllib.request.AbstractBasicAuthHandler catastrophic backtracking.",
+    "severity": [
+        {
+            "type": "CVSS_V2",
+            "score": "AV:N/AC:M/Au:N/C:N/I:N/A:C",
+            "source": "NVD"
+        },
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "3.8.8+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Python_jll",
+                "purl": "pkg:julia/Python_jll?uuid=93d3a430-8e7c-50da-8e8d-3dfcfb3baf05"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "http://lists.opensuse.org/opensuse-security-announce/2020-03/msg00003.html"
+        },
+        {
+            "type": "WEB",
+            "url": "http://lists.opensuse.org/opensuse-security-announce/2020-03/msg00003.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://bugs.python.org/issue39503"
+        },
+        {
+            "type": "WEB",
+            "url": "https://bugs.python.org/issue39503"
+        },
+        {
+            "type": "WEB",
+            "url": "https://cert-portal.siemens.com/productcert/html/ssa-398330.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/python/cpython/pull/18284"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/python/cpython/pull/18284"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.apache.org/thread.html/rdb31a608dd6758c6093fd645aea3fbf022dd25b37109b6aaea5bc0b5%40%3Ccommits.cassandra.apache.org%3E"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.apache.org/thread.html/rdb31a608dd6758c6093fd645aea3fbf022dd25b37109b6aaea5bc0b5%40%3Ccommits.cassandra.apache.org%3E"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.apache.org/thread.html/rfec113c733162b39633fd86a2d0f34bf42ac35f711b3ec1835c774da%40%3Ccommits.cassandra.apache.org%3E"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.apache.org/thread.html/rfec113c733162b39633fd86a2d0f34bf42ac35f711b3ec1835c774da%40%3Ccommits.cassandra.apache.org%3E"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.debian.org/debian-lts-announce/2020/07/msg00011.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.debian.org/debian-lts-announce/2020/07/msg00011.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.debian.org/debian-lts-announce/2023/05/msg00024.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.debian.org/debian-lts-announce/2023/05/msg00024.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/7WOKDEXLYW5UQ4S7PA7E37IITOC7C56J/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/7WOKDEXLYW5UQ4S7PA7E37IITOC7C56J/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/A5NSAX4SC3V64PGZUPH7PRDLSON34Q5A/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/A5NSAX4SC3V64PGZUPH7PRDLSON34Q5A/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/APGWEMYZIY5VHLCSZ3HD67PA5Z2UQFGH/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/APGWEMYZIY5VHLCSZ3HD67PA5Z2UQFGH/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/UESGYI5XDAHJBATEZN3MHNDUBDH47AS6/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/UESGYI5XDAHJBATEZN3MHNDUBDH47AS6/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://python-security.readthedocs.io/vuln/urllib-basic-auth-regex.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://python-security.readthedocs.io/vuln/urllib-basic-auth-regex.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.gentoo.org/glsa/202005-09"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.gentoo.org/glsa/202005-09"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20200221-0001/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20200221-0001/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://usn.ubuntu.com/4333-1/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://usn.ubuntu.com/4333-1/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://usn.ubuntu.com/4333-2/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://usn.ubuntu.com/4333-2/"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2020-8492",
+                "imported": "2026-11-21T03:10:13.479Z",
+                "modified": "2026-10-14T09:17:21.473Z",
+                "published": "2020-01-30T19:15:12.103Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2020-8492",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2020-8492",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "python:python": [
+                        ">= 2.7.0, <= 2.7.17",
+                        ">= 3.5.0, <= 3.5.9",
+                        ">= 3.6.0, <= 3.6.10",
+                        ">= 3.7.0, <= 3.7.6",
+                        ">= 3.8.0, <= 3.8.1"
+                    ]
+                }
+            }
+        ]
+    }
+}
