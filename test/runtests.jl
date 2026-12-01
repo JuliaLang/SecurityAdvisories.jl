@@ -1,5 +1,9 @@
 using SecurityAdvisories, Test, TOML
 
+module WebsiteUtils
+include(joinpath(@__DIR__, "..", "web", "utils.jl"))
+end
+
 using SecurityAdvisories.VersionStrings: VersionString as V
 @testset "VersionString comparisons" begin
     @test V("1.0.3") < V("1.0.10")
@@ -389,6 +393,48 @@ function with_component_maps(f; projects, packages)
         ups[], pwp[] = old
     end
 end
+@testset "overridden upstream claims" begin
+    using SecurityAdvisories: combine, update
+    nasm, other = "nasm:netwide_assembler", "example:other"
+    bad_claim = ["= 3.02-rc5"]
+    bad_range = PackageVulnerability("NASM_jll", [VR{VersionNumber}(">= 3.1.0+0, < 3.2.0+0")])
+    reviewed = PackageVulnerability("NASM_jll", [VR{VersionNumber}("*")])
+    existing = Advisory(id="JLSEC-2026-0001", upstream=["CVE-2025-99999"], affected=[reviewed],
+                        jlsec_overridden_affected=Dict(nasm => bad_claim),
+                        jlsec_sources=[test_source(affected=Dict(nasm => bad_claim))])
+    fetched(claims, affected...) = Advisory(upstream=["CVE-2025-99999"], affected=collect(affected),
+        jlsec_sources=[test_source(imported=DateTime(2026,2,1), affected=claims)])
+
+    @test tryparse(Advisory, sprint(print, existing)) == existing
+    @test occursin("[jlsec_overridden_affected]", sprint(print, existing))
+    # Kept sorted, so hand-edited orderings don't cause churn
+    unsorted = Advisory(jlsec_overridden_affected=Dict("b:b" => ["< 2", "= 1", "< 2"], "a:a" => ["= 3"]))
+    @test collect(unsorted.jlsec_overridden_affected) == ["a:a" => ["= 3"], "b:b" => ["< 2", "= 1"]]
+    @test sprint(print, tryparse(Advisory, sprint(print, unsorted))) == sprint(print, unsorted)
+    @test SecurityAdvisories.to_osv_dict(existing)["database_specific"]["overridden_affected"] == Dict(nasm => bad_claim)
+
+    with_component_maps(projects=Dict(("nasm", "netwide_assembler") => ["nasm"], ("example", "other") => ["other"]),
+                        packages=Dict("nasm" => ["NASM_jll", "NASM2_jll"], "other" => ["Other_jll"])) do
+        # The same bad claim can't narrow the reviewed range, nor add packages
+        same = fetched(Dict(nasm => bad_claim), bad_range, PackageVulnerability("NASM2_jll", bad_range.ranges))
+        @test update(existing, same) === existing
+        @test combine(existing, same).affected == [reviewed]
+        @test length(same.affected) == 2 # the updates themselves aren't modified
+
+        # Claims about other components are still used
+        other_entry = PackageVulnerability("Other_jll", [VR{VersionNumber}("< 2.0.0+0")])
+        both = fetched(Dict(nasm => bad_claim, other => ["< 2.0"]), bad_range, other_entry)
+        @test Set(update(existing, both).affected) == Set([reviewed, other_entry])
+
+        # A changed claim is considered anew
+        revised = fetched(Dict(nasm => ["< 3.03"]), bad_range)
+        updated = update(existing, revised)
+        @test updated.affected == [bad_range]
+        @test only(updated.jlsec_sources).affected == Dict(nasm => ["< 3.03"])
+        @test updated.jlsec_overridden_affected == existing.jlsec_overridden_affected
+    end
+end
+
 @testset "recipe update candidates" begin
     unbounded = [VR{VersionNumber}(">= 1.0.0")]
     bounded = [VR{VersionNumber}(">= 1.0.0, < 2.0.0")]
@@ -658,6 +704,17 @@ end
     end
 end
 
+@testset "published overridden claims are current" begin
+    # An overridden claim that no source makes anymore is stale and should be removed
+    for (root, _, files) in walkdir(joinpath(@__DIR__, "..", "advisories", "published")), file in files
+        SecurityAdvisories.is_jlsec_advisory_path(joinpath(root, file)) || continue
+        adv = SecurityAdvisories.parsefile(joinpath(root, file))
+        for (vp, ranges) in adv.jlsec_overridden_affected
+            @test any(src -> Set(get(src.affected, vp, String[])) == Set(ranges), adv.jlsec_sources)
+        end
+    end
+end
+
 @testset "git diff revision specs" begin
     mktempdir() do dir
         run(Cmd(`git init -q -b main`; dir))
@@ -685,4 +742,22 @@ end
     out = sprint(print_body, hostile)
     @test startswith(out, "body<<BODY_EOF_\n") && endswith(out, "\nBODY_EOF_\n")
     @test contains(sprint(print_body, "BODY_EOF\nBODY_EOF_\n"), "body<<BODY_EOF__\n")
+end
+
+@testset "Website advisory Markdown" begin
+    html = WebsiteUtils._advisory_details_html(raw"""
+        Stream `:Zone.Identifier:$DATA` and text $NAME with marker [1].
+
+        ```sh
+        echo $(example) \( \) \[ \] [0] [1]
+        ```
+
+        *Emphasis* and [link](https://example.com), not a raw <tag>.
+        """)
+    @test occursin(raw"<code>:Zone.Identifier:$DATA</code>", html)
+    @test occursin(raw"text $NAME with marker [1]", html)
+    @test occursin(raw"echo $(example) \( \) \[ \] [0] [1]", html)
+    @test occursin("<em>Emphasis</em>", html)
+    @test occursin("<a href=\"https://example.com\">link</a>", html)
+    @test occursin("&lt;tag&gt;", html)
 end
