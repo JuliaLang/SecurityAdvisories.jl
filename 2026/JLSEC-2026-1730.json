@@ -1,0 +1,147 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1730",
+    "modified": "2026-12-01T19:32:22.680Z",
+    "published": "2026-12-01T19:32:22.680Z",
+    "upstream": [
+        "CVE-2025-26519",
+        "GHSA-xpv5-92cc-8f65",
+        "EUVD-2025-4206"
+    ],
+    "summary": "musl libc 0.9.13 through 1.2.5 before 1.2.6 has an out-of-bounds write vulnerability when an...",
+    "details": "musl libc 0.9.13 through 1.2.5 before 1.2.6 has an out-of-bounds write vulnerability when an attacker can trigger iconv conversion of untrusted EUC-KR text to UTF-8.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "GCCBootstrap_jll",
+                "purl": "pkg:julia/GCCBootstrap_jll?uuid=7627cfbf-f290-59f7-b5e8-595c7b62b918"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "1.2.6"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Musl_jll",
+                "purl": "pkg:julia/Musl_jll?uuid=3490aa6f-05e0-5d3a-9648-5b0c647c155f"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "http://www.openwall.com/lists/oss-security/2025/02/13/2"
+        },
+        {
+            "type": "WEB",
+            "url": "http://www.openwall.com/lists/oss-security/2025/02/13/3"
+        },
+        {
+            "type": "WEB",
+            "url": "http://www.openwall.com/lists/oss-security/2025/02/13/4"
+        },
+        {
+            "type": "WEB",
+            "url": "http://www.openwall.com/lists/oss-security/2025/02/13/5"
+        },
+        {
+            "type": "WEB",
+            "url": "http://www.openwall.com/lists/oss-security/2025/02/14/5"
+        },
+        {
+            "type": "WEB",
+            "url": "http://www.openwall.com/lists/oss-security/2025/02/14/6"
+        },
+        {
+            "type": "WEB",
+            "url": "https://git.musl-libc.org/cgit/musl/commit/?id=c47ad25ea3b484e10326f933e927c0bc8cded3da"
+        },
+        {
+            "type": "WEB",
+            "url": "https://git.musl-libc.org/cgit/musl/commit/?id=e5adcd97b5196e29991b524237381a0202a60659"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-xpv5-92cc-8f65"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-26519"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.openwall.com/lists/oss-security/2025/02/13/2"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2025-26519",
+                "imported": "2026-12-01T17:29:34.115Z",
+                "modified": "2026-06-17T09:01:57.260Z",
+                "published": "2025-02-14T04:15:09.050Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2025-26519",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-26519",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "musl-libc:musl": [
+                        ">= 0.9.13, < 1.2.6"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-xpv5-92cc-8f65",
+                "imported": "2026-12-01T17:29:36.551Z",
+                "modified": "2025-02-14T18:30:51Z",
+                "published": "2025-02-14T06:30:36Z",
+                "url": "https://api.github.com/advisories/GHSA-xpv5-92cc-8f65",
+                "html_url": "https://github.com/advisories/GHSA-xpv5-92cc-8f65"
+            },
+            {
+                "id": "EUVD-2025-4206",
+                "imported": "2026-12-01T17:29:35.198Z",
+                "modified": "2025-02-14T17:02:39Z",
+                "published": "2025-02-14T00:00:00Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2025-4206",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-4206",
+                "affected": {
+                    "musl-libc:musl": [
+                        "0.9.13 <1.2.6"
+                    ]
+                }
+            }
+        ]
+    }
+}
