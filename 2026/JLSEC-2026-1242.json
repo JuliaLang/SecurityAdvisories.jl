@@ -1,7 +1,7 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-1242",
-    "modified": "2026-08-10T20:25:33.558Z",
+    "modified": "2026-12-01T16:22:40.735Z",
     "published": "2026-08-10T20:25:33.558Z",
     "upstream": [
         "CVE-2025-69720",
@@ -90,7 +90,7 @@
         "sources": [
             {
                 "id": "CVE-2025-69720",
-                "imported": "2026-08-09T03:43:47.272Z",
+                "imported": "2026-11-22T05:08:34.387Z",
                 "modified": "2026-06-17T10:00:50.423Z",
                 "published": "2026-03-19T15:16:21.293Z",
                 "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2025-69720",
@@ -101,7 +101,7 @@
             },
             {
                 "id": "GHSA-9952-mrqj-h4jh",
-                "imported": "2026-08-09T03:43:47.513Z",
+                "imported": "2026-11-22T05:08:33.838Z",
                 "modified": "2026-06-02T15:33:01Z",
                 "published": "2026-03-19T15:31:21Z",
                 "url": "https://api.github.com/advisories/GHSA-9952-mrqj-h4jh",
@@ -109,11 +109,16 @@
             },
             {
                 "id": "EUVD-2025-208879",
-                "imported": "2026-08-09T03:43:47.152Z",
+                "imported": "2026-11-22T05:08:33.502Z",
                 "modified": "2026-06-02T13:00:33Z",
                 "published": "2026-03-19T00:00:00Z",
                 "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2025-208879",
-                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-208879"
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-208879",
+                "affected": {
+                    "GNU:ncurses": [
+                        "0 <6.5-20251213"
+                    ]
+                }
             }
         ]
     }
