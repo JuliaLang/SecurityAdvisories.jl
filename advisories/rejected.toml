@@ -3,6 +3,271 @@
 # id, with optional `aliases`, `packages`, and `reason` fields; a rejection only
 # applies to the packages it lists. See CONTRIBUTING.md for details.
 
+[CVE-2025-71475]
+aliases = ["GHSA-jv46-q485-cvp4", "EUVD-2025-211377"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2025-71476]
+aliases = ["GHSA-r956-xxr7-xr8c", "EUVD-2025-211376"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135703]
+aliases = ["GHSA-29g7-xh8h-qwj6", "EUVD-2026-133646"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135704]
+aliases = ["GHSA-7c98-rcvh-jjmh", "EUVD-2026-133645"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135705]
+aliases = ["GHSA-qrx8-4cxm-2wqw", "EUVD-2026-133644"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135706]
+aliases = ["GHSA-5gx5-7mpg-28m5", "EUVD-2026-133643"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The ModPlug demuxer requires libmodplug, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135707]
+aliases = ["GHSA-ggc6-jhhv-84qh", "EUVD-2026-133642"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135708]
+aliases = ["GHSA-qpr5-c4fj-wmgp", "EUVD-2026-133641"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135709]
+aliases = ["GHSA-8q7x-399m-x4rm", "EUVD-2026-133640"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135710]
+aliases = ["GHSA-rjxv-7q78-x39r", "EUVD-2026-133639"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135711]
+aliases = ["GHSA-3hqc-r3wp-5g4x", "EUVD-2026-133638"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135712]
+aliases = ["GHSA-rw2g-gjp9-8mpr", "EUVD-2026-133637"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135713]
+aliases = ["GHSA-v6pf-mr5g-v5p8", "EUVD-2026-133636"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135714]
+aliases = ["GHSA-fjf2-3gr9-j348", "EUVD-2026-133635"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135715]
+aliases = ["GHSA-h52r-ghcg-gx4v", "EUVD-2026-133634"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135716]
+aliases = ["GHSA-xr55-r994-qgh4", "EUVD-2026-133633"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135717]
+aliases = ["GHSA-g4fw-9v5j-jx25", "EUVD-2026-133632"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135718]
+aliases = ["GHSA-r7xh-f87c-m4m8", "EUVD-2026-133631"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The DVD-Video demuxer requires libdvdnav and libdvdread, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135719]
+aliases = ["GHSA-59gj-ghp5-x6r2", "EUVD-2026-133630"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135720]
+aliases = ["GHSA-hf67-vjv7-g5rj", "EUVD-2026-133629"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The DASH demuxer requires libxml2, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135721]
+aliases = ["GHSA-m253-frqm-5cwf", "EUVD-2026-133628"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135722]
+aliases = ["GHSA-6g37-r68h-8wh2", "EUVD-2026-133627"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135723]
+aliases = ["GHSA-qm6w-jhc3-94g4", "EUVD-2026-133626"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The IMF demuxer requires libxml2, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135724]
+aliases = ["GHSA-9hxv-xfh8-w694", "EUVD-2026-133625"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135725]
+aliases = ["GHSA-crqc-2c84-mx98", "EUVD-2026-133624"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135726]
+aliases = ["GHSA-j777-rq4x-whvq", "EUVD-2026-133623"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135727]
+aliases = ["GHSA-g576-99g2-f9cp", "EUVD-2026-133622"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135728]
+aliases = ["GHSA-6jhh-p4hg-4xf9", "EUVD-2026-133621"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The affected DASH demuxer requires libxml2, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135729]
+aliases = ["GHSA-85g7-rfmm-8wgh", "EUVD-2026-133620"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135730]
+aliases = ["GHSA-fxjf-4qmw-88m5", "EUVD-2026-133619"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135731]
+aliases = ["GHSA-v786-rfcc-26w8", "EUVD-2026-133618"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135732]
+aliases = ["GHSA-v6xg-8962-66xm", "EUVD-2026-133617"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135733]
+aliases = ["GHSA-599h-324j-wf7p", "EUVD-2026-133616"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The zmq and azmq filters require libzmq, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135734]
+aliases = ["GHSA-cqcq-2765-gxmf", "EUVD-2026-133615"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135735]
+aliases = ["GHSA-g728-395q-5hgm", "EUVD-2026-133614"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135736]
+aliases = ["GHSA-ww54-63h3-j24w", "EUVD-2026-133613"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135737]
+aliases = ["GHSA-mm4j-8862-hxxv", "EUVD-2026-133612"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135738]
+aliases = ["GHSA-vc3g-9689-99g4", "EUVD-2026-133611"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135739]
+aliases = ["GHSA-r425-gp28-77j5", "EUVD-2026-133610"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135740]
+aliases = ["GHSA-mrgq-3vwh-575j", "EUVD-2026-133609"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135741]
+aliases = ["GHSA-p526-743r-58j3", "EUVD-2026-133608"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135742]
+aliases = ["GHSA-25vr-c4hm-7mch", "EUVD-2026-133607"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The zmq and azmq filters require libzmq, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135743]
+aliases = ["GHSA-h3g4-39w6-fgf2", "EUVD-2026-133606"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135744]
+aliases = ["GHSA-99h9-m7h4-57ph", "EUVD-2026-133605"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135745]
+aliases = ["GHSA-jc5r-75p4-jgvq", "EUVD-2026-133604"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-137076]
+aliases = ["GHSA-c49g-x5g9-vx2m", "EUVD-2026-135770"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-137905]
+aliases = ["GHSA-fp5x-5fvq-6gpw", "EUVD-2026-137200"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The IMF demuxer requires libxml2, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-137906]
+aliases = ["GHSA-gvfc-qj66-2vfq", "EUVD-2026-137201"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The IMF demuxer requires libxml2, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-137907]
+aliases = ["GHSA-523v-x426-g267", "EUVD-2026-137202"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-137908]
+aliases = ["GHSA-84vh-6w94-rcqw", "EUVD-2026-137203"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The SVT-AV1 encoder requires libsvtav1, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-137909]
+aliases = ["GHSA-47wp-p33q-xrxm", "EUVD-2026-137204"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-137910]
+aliases = ["GHSA-3wrg-xc52-xf53", "EUVD-2026-137205"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-137911]
+aliases = ["GHSA-xgxc-wj9p-wmwj", "EUVD-2026-137206"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
 [CVE-2018-20671]
 packages = ["GCCBootstrap_jll"]
 reason = "The Binutils 2.29.1 objdump delegates debug section allocation to BFD and does not use the section-size-plus-one allocation implicated in PR24005. The other artifacts ship Binutils 2.38, which includes the fix. Reviewed in #456."
