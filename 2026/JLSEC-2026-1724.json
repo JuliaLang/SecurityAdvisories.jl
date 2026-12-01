@@ -1,0 +1,107 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1724",
+    "modified": "2026-12-01T19:05:37.988Z",
+    "published": "2026-12-01T19:05:37.988Z",
+    "upstream": [
+        "CVE-2026-134350",
+        "GHSA-xgjm-v43c-95j6",
+        "EUVD-2026-132274"
+    ],
+    "summary": "rclone 1.67.0 before 1.76.0 contains a credential leak vulnerability in the Ulozto backend that...",
+    "details": "rclone 1.67.0 before 1.76.0 contains a credential leak vulnerability in the Ulozto backend that sends X-Auth-Token and X-User-Token headers to unintended hosts on HTTP redirect because downloads use the authenticated f.rest client instead of f.cdn. Attackers who can observe or redirect CDN download traffic can capture the long-lived API key and session token to gain persistent access to the victim's Ulozto storage.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:L/A:N",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "1.67.0+0"
+                        },
+                        {
+                            "fixed": "1.76.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Rclone_jll",
+                "purl": "pkg:julia/Rclone_jll?uuid=d3707c4a-c138-5086-90bb-c65de4e50315"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-xgjm-v43c-95j6"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/rclone/rclone/security/advisories/GHSA-3xpx-hjg2-vrjh"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134350"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/rclone-1.67.0-before-1.76.0-auth-token-leak-via-ulozto-backend-redirect"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-134350",
+                "imported": "2026-12-01T17:20:46.089Z",
+                "modified": "2026-11-24T16:17:23.187Z",
+                "published": "2026-11-21T17:16:55.860Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-134350",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134350",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "rclone:rclone": [
+                        ">= 1.67.0, < 1.76.0"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-xgjm-v43c-95j6",
+                "imported": "2026-12-01T17:20:51.141Z",
+                "modified": "2026-11-21T18:30:33Z",
+                "published": "2026-11-21T18:30:26Z",
+                "url": "https://api.github.com/advisories/GHSA-xgjm-v43c-95j6",
+                "html_url": "https://github.com/advisories/GHSA-xgjm-v43c-95j6"
+            },
+            {
+                "id": "EUVD-2026-132274",
+                "imported": "2026-12-01T17:20:47.372Z",
+                "modified": "2026-11-23T16:03:52Z",
+                "published": "2026-11-21T16:34:30Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-132274",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-132274",
+                "affected": {
+                    "rclone:rclone": [
+                        "1.67.0 <1.76.0"
+                    ]
+                }
+            }
+        ]
+    }
+}

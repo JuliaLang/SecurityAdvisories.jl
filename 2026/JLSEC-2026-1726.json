@@ -1,0 +1,107 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1726",
+    "modified": "2026-12-01T19:05:37.988Z",
+    "published": "2026-12-01T19:05:37.988Z",
+    "upstream": [
+        "CVE-2026-134352",
+        "GHSA-8f63-3gq3-vj4r",
+        "EUVD-2026-132276"
+    ],
+    "summary": "Rclone from 1.51.0 before 1.76.0 contains an authentication bypass vulnerability in serve sftp -...",
+    "details": "Rclone from 1.51.0 before 1.76.0 contains an authentication bypass vulnerability in serve sftp --auth-proxy because the generateCacheKey cache key omits the authentication method. Attackers knowing a victim's base64 public key can submit it as a password from the same client IP to reuse the cached entry and gain read-write VFS access.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "1.76.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Rclone_jll",
+                "purl": "pkg:julia/Rclone_jll?uuid=d3707c4a-c138-5086-90bb-c65de4e50315"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-8f63-3gq3-vj4r"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/rclone/rclone/security/advisories/GHSA-66qv-66mg-9h74"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134352"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/rclone-1.51.0-before-1.76.0-authentication-bypass-via-serve-sftp-auth-proxy-cache"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-134352",
+                "imported": "2026-12-01T17:20:46.090Z",
+                "modified": "2026-11-24T16:17:51.817Z",
+                "published": "2026-11-21T17:16:56.200Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-134352",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134352",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "rclone:rclone": [
+                        ">= 1.51.0, < 1.76.0"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-8f63-3gq3-vj4r",
+                "imported": "2026-12-01T17:20:53.973Z",
+                "modified": "2026-11-21T18:30:27Z",
+                "published": "2026-11-21T18:30:27Z",
+                "url": "https://api.github.com/advisories/GHSA-8f63-3gq3-vj4r",
+                "html_url": "https://github.com/advisories/GHSA-8f63-3gq3-vj4r"
+            },
+            {
+                "id": "EUVD-2026-132276",
+                "imported": "2026-12-01T17:20:47.371Z",
+                "modified": "2026-11-23T16:59:15Z",
+                "published": "2026-11-21T16:34:28Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-132276",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-132276",
+                "affected": {
+                    "rclone:rclone": [
+                        "1.51.0 <1.76.0"
+                    ]
+                }
+            }
+        ]
+    }
+}
