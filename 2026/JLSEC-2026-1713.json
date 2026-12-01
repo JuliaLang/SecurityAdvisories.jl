@@ -1,0 +1,99 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1713",
+    "modified": "2026-12-01T17:29:43.953Z",
+    "published": "2026-12-01T17:29:43.953Z",
+    "upstream": [
+        "CVE-2018-19432"
+    ],
+    "details": "An issue was discovered in libsndfile 1.0.28. There is a NULL pointer dereference in the function `sf_write_int` in sndfile.c, which will lead to a denial of service.",
+    "severity": [
+        {
+            "type": "CVSS_V2",
+            "score": "AV:N/AC:M/Au:N/C:N/I:N/A:P",
+            "source": "NVD"
+        },
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "1.0.31+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "libsndfile_jll",
+                "purl": "pkg:julia/libsndfile_jll?uuid=5bf562c0-5a39-5b4f-b979-f64ac885830c"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "http://www.securityfocus.com/bid/105996"
+        },
+        {
+            "type": "WEB",
+            "url": "http://www.securityfocus.com/bid/105996"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/erikd/libsndfile/issues/427"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/erikd/libsndfile/issues/427"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.debian.org/debian-lts-announce/2018/12/msg00016.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.debian.org/debian-lts-announce/2018/12/msg00016.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://usn.ubuntu.com/4013-1/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://usn.ubuntu.com/4013-1/"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2018-19432",
+                "imported": "2026-11-21T05:39:43.431Z",
+                "modified": "2026-06-17T01:49:17.350Z",
+                "published": "2018-11-22T05:29:00.717Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2018-19432",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2018-19432",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "libsndfile_project:libsndfile": [
+                        "= 1.0.28"
+                    ]
+                }
+            }
+        ]
+    }
+}
