@@ -91,6 +91,10 @@ reason = "Affects the upstream Windows installer and repair flow, neither of whi
 packages = ["Python_jll"]
 reason = "PSF explicitly limits this issue to Windows, which Python_jll does not ship. Reviewed in #686."
 
+[CVE-2018-25032]
+packages = ["Python_jll"]
+reason = "Python_jll does not ship the Windows build that bundles zlib. It links to Zlib_jll, which is tracked separately in JLSEC-2026-477. Reviewed in #740."
+
 [CVE-2018-20217]
 packages = ["Kerberos_krb5_jll"]
 reason = "Fixed in krb5 1.17, predating the earliest krb5 packaged as Kerberos_krb5_jll (1.19.3). It only matched because NVD folds the '5' of krb5 into its version numbers, preventing a bounded mapping. Reviewed in #354."
