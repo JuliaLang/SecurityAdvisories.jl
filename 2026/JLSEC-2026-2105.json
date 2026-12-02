@@ -1,0 +1,139 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2105",
+    "modified": "2026-12-02T21:05:33.549Z",
+    "published": "2026-12-02T21:05:33.549Z",
+    "upstream": [
+        "CVE-2026-125180",
+        "GHSA-hgc4-q7h6-33wq",
+        "EUVD-2026-120269"
+    ],
+    "summary": "FFmpeg 8.1 through 9.0.2 contains a memory exhaustion vulnerability in the libavcodec/exif.c...",
+    "details": "FFmpeg 8.1 through 9.0.2 contains a memory exhaustion vulnerability in the `libavcodec/exif.c` parser that allows attackers to amplify allocations by pointing many IFD entries at overlapping payloads. Attackers can embed a small crafted EXIF block in TIFF, JPEG, PNG or WebP images to trigger quadratic memory allocation, causing denial of service in decoding applications.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "8.1.0+0"
+                        },
+                        {
+                            "fixed": "9.1.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_jll",
+                "purl": "pkg:julia/FFMPEG_jll?uuid=b22a6f82-2f65-5046-a5b2-351ab43fb4e5"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "8.1.0+0"
+                        },
+                        {
+                            "fixed": "9.1.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_nogpl_jll",
+                "purl": "pkg:julia/FFMPEG_nogpl_jll?uuid=a6892c6b-5768-548c-b024-ff8dabf482c5"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/25408"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/blob/n9.0.2/libavcodec/exif.c#L274"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/commit/30fff47764e59f02ac7868bb832ed51a88f949fd"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-hgc4-q7h6-33wq"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125180"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/ffmpeg-8.1-through-9.0.2-exif-parser-memory-exhaustion-via-overlapping-tags"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-125180",
+                "imported": "2026-12-02T20:13:53.387Z",
+                "modified": "2026-11-25T15:02:52.850Z",
+                "published": "2026-11-09T19:16:53.287Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-125180",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125180",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "ffmpeg:ffmpeg": [
+                        ">= 8.1, <= 9.0.2"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-hgc4-q7h6-33wq",
+                "imported": "2026-12-02T20:14:20.392Z",
+                "modified": "2026-11-09T21:32:00Z",
+                "published": "2026-11-09T21:31:53Z",
+                "url": "https://api.github.com/advisories/GHSA-hgc4-q7h6-33wq",
+                "html_url": "https://github.com/advisories/GHSA-hgc4-q7h6-33wq"
+            },
+            {
+                "id": "EUVD-2026-120269",
+                "imported": "2026-12-02T20:13:54.912Z",
+                "modified": "2026-11-09T21:06:58Z",
+                "published": "2026-11-09T19:11:06Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-120269",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-120269",
+                "affected": {
+                    "FFMPEG:FFmpeg": [
+                        "8.1 ≤9.0.2"
+                    ]
+                }
+            }
+        ]
+    }
+}

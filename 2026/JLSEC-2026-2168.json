@@ -1,0 +1,139 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2168",
+    "modified": "2026-12-02T21:05:33.549Z",
+    "published": "2026-12-02T21:05:33.549Z",
+    "upstream": [
+        "CVE-2026-125255",
+        "GHSA-phr3-qwpx-974c",
+        "EUVD-2026-120205"
+    ],
+    "summary": "FFmpeg through 9.0.2 contains a use after free vulnerability in libavcodec/mjpegdec.c that allows...",
+    "details": "FFmpeg through 9.0.2 contains a use after free vulnerability in `libavcodec/mjpegdec.c` that allows attackers to trigger freed buffer reads by sending a SOF marker without a preceding SOI. Attackers can supply crafted MJPEG streams causing `ff_mjpeg_decode_sof()` to pass a stale `raw_image_buffer` pointer to hwaccel decoders like NVDEC, crashing applications or leaking heap contents.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:H",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.1.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_jll",
+                "purl": "pkg:julia/FFMPEG_jll?uuid=b22a6f82-2f65-5046-a5b2-351ab43fb4e5"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.1.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_nogpl_jll",
+                "purl": "pkg:julia/FFMPEG_nogpl_jll?uuid=a6892c6b-5768-548c-b024-ff8dabf482c5"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/25231"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/blob/n9.0.2/libavcodec/mjpegdec.c#L831"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/commit/f58a6776546567367baf5223df9ffbfd289299f8"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-phr3-qwpx-974c"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125255"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/ffmpeg-through-9.0.2-use-after-free-in-mjpeg-hardware-accelerated-decoding"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-125255",
+                "imported": "2026-12-02T20:13:53.530Z",
+                "modified": "2026-11-30T16:21:09.863Z",
+                "published": "2026-11-09T20:18:11.633Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-125255",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125255",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "ffmpeg:ffmpeg": [
+                        "<= 9.0.2"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-phr3-qwpx-974c",
+                "imported": "2026-12-02T20:16:10.510Z",
+                "modified": "2026-11-09T21:32:05Z",
+                "published": "2026-11-09T21:32:04Z",
+                "url": "https://api.github.com/advisories/GHSA-phr3-qwpx-974c",
+                "html_url": "https://github.com/advisories/GHSA-phr3-qwpx-974c"
+            },
+            {
+                "id": "EUVD-2026-120205",
+                "imported": "2026-12-02T20:13:54.807Z",
+                "modified": "2026-11-10T19:08:26Z",
+                "published": "2026-11-09T19:11:59Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-120205",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-120205",
+                "affected": {
+                    "FFMPEG:FFmpeg": [
+                        "0 ≤9.0.2"
+                    ]
+                }
+            }
+        ]
+    }
+}

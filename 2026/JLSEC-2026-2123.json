@@ -1,0 +1,119 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2123",
+    "modified": "2026-12-02T21:05:33.549Z",
+    "published": "2026-12-02T21:05:33.549Z",
+    "upstream": [
+        "CVE-2026-125200",
+        "GHSA-9mj7-c5fq-6cm5",
+        "EUVD-2026-120289"
+    ],
+    "summary": "FFmpeg through 9.0.2 contains a memory leak vulnerability in libavcodec/libx265.c because...",
+    "details": "FFmpeg through 9.0.2 contains a memory leak vulnerability in `libavcodec/libx265.c` because `libx265_encode_frame()` never frees the rpu.payload allocated by `ff_dovi_rpu_generate()`. Attackers can supply crafted Dolby Vision HEVC or AV1 files that leak one RPU allocation per encoded frame during libx265 transcoding, causing unbounded memory growth and denial of service.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "7.1.0+0"
+                        },
+                        {
+                            "fixed": "9.1.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_jll",
+                "purl": "pkg:julia/FFMPEG_jll?uuid=b22a6f82-2f65-5046-a5b2-351ab43fb4e5"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/25416"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/blob/n9.0.2/libavcodec/libx265.c#L880"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/commit/8dc4af2bbbd0d650e299a3d327bd48c775120e11"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-9mj7-c5fq-6cm5"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125200"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/ffmpeg-through-9.0.2-memory-leak-via-libx265-dolby-vision-rpu-payloads"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-125200",
+                "imported": "2026-12-02T20:13:53.407Z",
+                "modified": "2026-11-30T14:44:27.917Z",
+                "published": "2026-11-09T19:16:56.277Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-125200",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125200",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "ffmpeg:ffmpeg": [
+                        "<= 9.0.2"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-9mj7-c5fq-6cm5",
+                "imported": "2026-12-02T20:13:59.286Z",
+                "modified": "2026-11-09T21:32:01Z",
+                "published": "2026-11-09T21:31:56Z",
+                "url": "https://api.github.com/advisories/GHSA-9mj7-c5fq-6cm5",
+                "html_url": "https://github.com/advisories/GHSA-9mj7-c5fq-6cm5"
+            },
+            {
+                "id": "EUVD-2026-120289",
+                "imported": "2026-12-02T20:13:54.927Z",
+                "modified": "2026-11-09T21:06:56Z",
+                "published": "2026-11-09T19:11:20Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-120289",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-120289",
+                "affected": {
+                    "FFMPEG:FFmpeg": [
+                        "7.1 ≤9.0.2"
+                    ]
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,139 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2128",
+    "modified": "2026-12-02T21:05:33.549Z",
+    "published": "2026-12-02T21:05:33.549Z",
+    "upstream": [
+        "CVE-2026-125207",
+        "GHSA-6pcm-vpgw-h833",
+        "EUVD-2026-120296"
+    ],
+    "summary": "FFmpeg through 9.0.2 contains an uncontrolled memory allocation vulnerability in the Interplay...",
+    "details": "FFmpeg through 9.0.2 contains an uncontrolled memory allocation vulnerability in the Interplay ACM decoder that allows attackers to exhaust memory via an attacker-controlled block size. Attackers can supply a crafted ACM file with maximum level and row count in extradata, making `decode_init()` allocate nearly a gigabyte and deny service.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.1.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_jll",
+                "purl": "pkg:julia/FFMPEG_jll?uuid=b22a6f82-2f65-5046-a5b2-351ab43fb4e5"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.1.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_nogpl_jll",
+                "purl": "pkg:julia/FFMPEG_nogpl_jll?uuid=a6892c6b-5768-548c-b024-ff8dabf482c5"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/25703"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/blob/n9.0.2/libavcodec/interplayacm.c#L101"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/commit/6ecaddb9c1d59cf7f5de16017122fecb2fa0c67c"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-6pcm-vpgw-h833"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125207"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/ffmpeg-through-9.0.2-excessive-memory-allocation-via-interplay-acm-decoder"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-125207",
+                "imported": "2026-12-02T20:13:53.414Z",
+                "modified": "2026-11-30T16:11:51.440Z",
+                "published": "2026-11-09T19:16:57.343Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-125207",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125207",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "ffmpeg:ffmpeg": [
+                        "<= 9.0.2"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-6pcm-vpgw-h833",
+                "imported": "2026-12-02T20:15:42.041Z",
+                "modified": "2026-11-09T21:31:57Z",
+                "published": "2026-11-09T21:31:56Z",
+                "url": "https://api.github.com/advisories/GHSA-6pcm-vpgw-h833",
+                "html_url": "https://github.com/advisories/GHSA-6pcm-vpgw-h833"
+            },
+            {
+                "id": "EUVD-2026-120296",
+                "imported": "2026-12-02T20:13:54.925Z",
+                "modified": "2026-11-09T21:06:56Z",
+                "published": "2026-11-09T19:11:25Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-120296",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-120296",
+                "affected": {
+                    "FFMPEG:FFmpeg": [
+                        "0 ≤9.0.2"
+                    ]
+                }
+            }
+        ]
+    }
+}

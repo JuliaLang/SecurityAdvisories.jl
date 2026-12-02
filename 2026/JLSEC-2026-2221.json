@@ -1,0 +1,131 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2221",
+    "modified": "2026-12-02T21:05:33.549Z",
+    "published": "2026-12-02T21:05:33.549Z",
+    "upstream": [
+        "CVE-2026-137909",
+        "GHSA-47wp-p33q-xrxm",
+        "EUVD-2026-137204"
+    ],
+    "summary": "FFmpeg before 9.1 contains a NULL pointer dereference vulnerability in xsub_encode() in...",
+    "details": "FFmpeg before 9.1 contains a NULL pointer dereference vulnerability in `xsub_encode()` in `libavcodec/xsubenc.c` that only warns when a subtitle has no rectangles and then dereferences rects[0]. Attackers can supply crafted PGS or DVB subtitles that decode to empty subtitle events, crashing applications that pass decoded subtitles directly to the XSUB encoder.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:N/I:N/A:H",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.1.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_jll",
+                "purl": "pkg:julia/FFMPEG_jll?uuid=b22a6f82-2f65-5046-a5b2-351ab43fb4e5"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.1.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_nogpl_jll",
+                "purl": "pkg:julia/FFMPEG_nogpl_jll?uuid=a6892c6b-5768-548c-b024-ff8dabf482c5"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/blob/n9.0.2/libavcodec/xsubenc.c#L136"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/commit/c4a4d5f72a7d89de23043415a0a45090c51c502a"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-47wp-p33q-xrxm"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137909"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-137909",
+                "imported": "2026-12-02T20:13:53.593Z",
+                "modified": "2026-11-27T15:17:18.417Z",
+                "published": "2026-11-27T13:17:25.843Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-137909",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137909",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "ffmpeg:ffmpeg": [
+                        "< 9.1"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-47wp-p33q-xrxm",
+                "imported": "2026-12-02T20:14:55.460Z",
+                "modified": "2026-11-27T15:31:42Z",
+                "published": "2026-11-27T15:31:36Z",
+                "url": "https://api.github.com/advisories/GHSA-47wp-p33q-xrxm",
+                "html_url": "https://github.com/advisories/GHSA-47wp-p33q-xrxm"
+            },
+            {
+                "id": "EUVD-2026-137204",
+                "imported": "2026-12-02T20:13:54.590Z",
+                "modified": "2026-11-27T12:15:14Z",
+                "published": "2026-11-27T12:15:14Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-137204",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-137204",
+                "affected": {
+                    "FFMPEG:FFmpeg": [
+                        "0 <9.1"
+                    ]
+                }
+            }
+        ]
+    }
+}

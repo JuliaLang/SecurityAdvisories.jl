@@ -1,0 +1,124 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2219",
+    "modified": "2026-12-02T21:05:33.549Z",
+    "published": "2026-12-02T21:05:33.549Z",
+    "upstream": [
+        "CVE-2026-137076",
+        "GHSA-c49g-x5g9-vx2m",
+        "EUVD-2026-135770"
+    ],
+    "summary": "FFmpeg through 9.1 contains an information disclosure vulnerability because avcodec_flush_buffers...",
+    "details": "FFmpeg through 9.1 contains an information disclosure vulnerability because `avcodec_flush_buffers()` does not release the decoder context's frame buffer pool, so recycled buffers retain prior picture data. Attackers can supply crafted damaged streams to applications reusing one decoder context across users to recover another user's decoded picture content from unwritten frame regions.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_jll",
+                "purl": "pkg:julia/FFMPEG_jll?uuid=b22a6f82-2f65-5046-a5b2-351ab43fb4e5"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_nogpl_jll",
+                "purl": "pkg:julia/FFMPEG_nogpl_jll?uuid=a6892c6b-5768-548c-b024-ff8dabf482c5"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26211"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavcodec/avcodec.c#L390"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/blob/n9.1/libavcodec/get_buffer.c#L65"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-c49g-x5g9-vx2m"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137076"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/ffmpeg-through-9.1-information-disclosure-via-frame-buffer-pool-reuse"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-137076",
+                "imported": "2026-12-02T20:16:32.971Z",
+                "modified": "2026-11-27T17:17:48.080Z",
+                "published": "2026-11-25T20:18:43.940Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-137076",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137076",
+                "database_specific": {
+                    "status": "Awaiting Analysis"
+                }
+            },
+            {
+                "id": "GHSA-c49g-x5g9-vx2m",
+                "imported": "2026-12-02T20:16:12.068Z",
+                "modified": "2026-11-25T21:30:47Z",
+                "published": "2026-11-25T21:30:39Z",
+                "url": "https://api.github.com/advisories/GHSA-c49g-x5g9-vx2m",
+                "html_url": "https://github.com/advisories/GHSA-c49g-x5g9-vx2m"
+            },
+            {
+                "id": "EUVD-2026-135770",
+                "imported": "2026-12-02T20:13:54.586Z",
+                "modified": "2026-11-27T16:40:48Z",
+                "published": "2026-11-25T19:32:59Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-135770",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-135770",
+                "affected": {
+                    "FFMPEG:FFmpeg": [
+                        "0 ≤9.1"
+                    ]
+                }
+            }
+        ]
+    }
+}

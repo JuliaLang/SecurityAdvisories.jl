@@ -1,0 +1,143 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2113",
+    "modified": "2026-12-02T21:05:33.549Z",
+    "published": "2026-12-02T21:05:33.549Z",
+    "upstream": [
+        "CVE-2026-125188",
+        "GHSA-j57g-62wm-j7w2",
+        "EUVD-2026-120277"
+    ],
+    "summary": "FFmpeg through 9.0.2 contains a heap out-of-bounds read vulnerability in libavcodec...",
+    "details": "FFmpeg through 9.0.2 contains a heap out-of-bounds read vulnerability in `libavcodec/proresenc_anatoliy.c` that occurs when the `prores_aw` encoder processes interlaced, odd-height frames. Attackers can supply odd-height video that causes `subimage_with_fill_template()` to fill padding rows from memory before the `fill_y` buffer, leaking heap contents into the encoded output.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.1.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_jll",
+                "purl": "pkg:julia/FFMPEG_jll?uuid=b22a6f82-2f65-5046-a5b2-351ab43fb4e5"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.1.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_nogpl_jll",
+                "purl": "pkg:julia/FFMPEG_nogpl_jll?uuid=a6892c6b-5768-548c-b024-ff8dabf482c5"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/24490"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/blob/n9.0.2/libavcodec/proresenc_anatoliy.c#L499"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/commit/ad2287d6d2511af66222e8f7e40d546bc8d461ec"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/commit/d74f5e0559ba09d942c47687856349b03c1115dd"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-j57g-62wm-j7w2"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125188"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/ffmpeg-through-9.0.2-prores-prores-aw-heap-out-of-bounds-read-in-interlaced-encoding"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-125188",
+                "imported": "2026-12-02T20:13:53.395Z",
+                "modified": "2026-11-25T15:00:32.917Z",
+                "published": "2026-11-09T19:16:54.480Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-125188",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125188",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "ffmpeg:ffmpeg": [
+                        "<= 9.0.2"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-j57g-62wm-j7w2",
+                "imported": "2026-12-02T20:14:56.948Z",
+                "modified": "2026-11-09T21:32:01Z",
+                "published": "2026-11-09T21:31:55Z",
+                "url": "https://api.github.com/advisories/GHSA-j57g-62wm-j7w2",
+                "html_url": "https://github.com/advisories/GHSA-j57g-62wm-j7w2"
+            },
+            {
+                "id": "EUVD-2026-120277",
+                "imported": "2026-12-02T20:13:54.835Z",
+                "modified": "2026-11-10T15:51:23Z",
+                "published": "2026-11-09T19:11:11Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-120277",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-120277",
+                "affected": {
+                    "FFMPEG:FFmpeg": [
+                        "0 ≤9.0.2"
+                    ]
+                }
+            }
+        ]
+    }
+}

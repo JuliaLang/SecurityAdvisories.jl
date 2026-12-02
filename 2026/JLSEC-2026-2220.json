@@ -1,0 +1,135 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2220",
+    "modified": "2026-12-02T21:05:33.549Z",
+    "published": "2026-12-02T21:05:33.549Z",
+    "upstream": [
+        "CVE-2026-137907",
+        "GHSA-523v-x426-g267",
+        "EUVD-2026-137202"
+    ],
+    "summary": "FFmpeg 3.0 before 8.1.3 contains a heap buffer overflow vulnerability in libavfilter/vf_boxblur.c...",
+    "details": "FFmpeg 3.0 before 8.1.3 contains a heap buffer overflow vulnerability in `libavfilter/vf_boxblur.c` because `query_formats()` accepts pixel formats deeper than 16 bits while the blur temporary buffers hold only 2 bytes per pixel. Attackers can supply crafted 32-bit float media, such as PFM or OpenEXR images, that when processed by the boxblur filter overflow the temporary buffers, crashing applications or possibly executing code.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.0.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_jll",
+                "purl": "pkg:julia/FFMPEG_jll?uuid=b22a6f82-2f65-5046-a5b2-351ab43fb4e5"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.0.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_nogpl_jll",
+                "purl": "pkg:julia/FFMPEG_nogpl_jll?uuid=a6892c6b-5768-548c-b024-ff8dabf482c5"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/23658"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/blob/n8.1.2/libavfilter/vf_boxblur.c#L166"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/commit/0dac41d2e5e0f4251ed89eedb03a847d5d59ef67"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-523v-x426-g267"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137907"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-137907",
+                "imported": "2026-12-02T20:13:53.591Z",
+                "modified": "2026-11-27T17:21:30.633Z",
+                "published": "2026-11-27T13:17:25.483Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-137907",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-137907",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "ffmpeg:ffmpeg": [
+                        ">= 3.0, < 8.1.3"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-523v-x426-g267",
+                "imported": "2026-12-02T20:15:10.418Z",
+                "modified": "2026-11-27T15:31:42Z",
+                "published": "2026-11-27T15:31:36Z",
+                "url": "https://api.github.com/advisories/GHSA-523v-x426-g267",
+                "html_url": "https://github.com/advisories/GHSA-523v-x426-g267"
+            },
+            {
+                "id": "EUVD-2026-137202",
+                "imported": "2026-12-02T20:13:54.592Z",
+                "modified": "2026-11-27T12:15:06Z",
+                "published": "2026-11-27T12:15:06Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-137202",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-137202",
+                "affected": {
+                    "FFMPEG:FFmpeg": [
+                        "3.0 <8.1.3"
+                    ]
+                }
+            }
+        ]
+    }
+}

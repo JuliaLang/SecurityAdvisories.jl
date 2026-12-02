@@ -1,0 +1,139 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2173",
+    "modified": "2026-12-02T21:05:33.549Z",
+    "published": "2026-12-02T21:05:33.549Z",
+    "upstream": [
+        "CVE-2026-125260",
+        "GHSA-v7mh-fwjx-mgh7",
+        "EUVD-2026-120210"
+    ],
+    "summary": "FFmpeg through 9.0.2 contains a heap buffer overflow vulnerability in libavcodec/exrenc.c that...",
+    "details": "FFmpeg through 9.0.2 contains a heap buffer overflow vulnerability in `libavcodec/exrenc.c` that allows attackers to corrupt heap memory when `encode_scanline_rle()` processes frames taller than the encoder height. Attackers can supply crafted input whose resolution grows mid-stream, transcoded to OpenEXR with RLE compression, to write pointers past the scanline array and crash the application.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.1.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_jll",
+                "purl": "pkg:julia/FFMPEG_jll?uuid=b22a6f82-2f65-5046-a5b2-351ab43fb4e5"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.1.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_nogpl_jll",
+                "purl": "pkg:julia/FFMPEG_nogpl_jll?uuid=a6892c6b-5768-548c-b024-ff8dabf482c5"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/25682"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/blob/n9.0.2/libavcodec/exrenc.c#L226"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/commit/9b99973b2bbecee0b7e1e57035b95498b42f54a6"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-v7mh-fwjx-mgh7"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125260"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/ffmpeg-through-9.0.2-heap-buffer-overflow-in-exr-encoder-rle-path"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-125260",
+                "imported": "2026-12-02T20:13:53.534Z",
+                "modified": "2026-11-25T15:08:57.800Z",
+                "published": "2026-11-09T20:18:12.367Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-125260",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125260",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "ffmpeg:ffmpeg": [
+                        "<= 9.0.2"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-v7mh-fwjx-mgh7",
+                "imported": "2026-12-02T20:16:13.675Z",
+                "modified": "2026-11-09T21:32:11Z",
+                "published": "2026-11-09T21:32:05Z",
+                "url": "https://api.github.com/advisories/GHSA-v7mh-fwjx-mgh7",
+                "html_url": "https://github.com/advisories/GHSA-v7mh-fwjx-mgh7"
+            },
+            {
+                "id": "EUVD-2026-120210",
+                "imported": "2026-12-02T20:13:54.812Z",
+                "modified": "2026-11-10T16:08:42Z",
+                "published": "2026-11-09T19:12:03Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-120210",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-120210",
+                "affected": {
+                    "FFMPEG:FFmpeg": [
+                        "0 ≤9.0.2"
+                    ]
+                }
+            }
+        ]
+    }
+}

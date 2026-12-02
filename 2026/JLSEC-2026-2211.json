@@ -1,0 +1,139 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2211",
+    "modified": "2026-12-02T21:05:33.549Z",
+    "published": "2026-12-02T21:05:33.549Z",
+    "upstream": [
+        "CVE-2026-135737",
+        "GHSA-mm4j-8862-hxxv",
+        "EUVD-2026-133612"
+    ],
+    "summary": "FFmpeg before 9.1 contains a heap out-of-bounds write and read vulnerability in the tmidequalizer...",
+    "details": "FFmpeg before 9.1 contains a heap out-of-bounds write and read vulnerability in the tmidequalizer filter that allows attackers to corrupt memory by supplying high bit depth samples exceeding the nominal maximum. Attackers can craft planar 9, 10, 12 or 14 bit video so `compute_histogram16()` and `apply_contrast_change16()` index unclamped samples, crashing applications, corrupting the heap, and leaking heap contents.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "4.4.0+0"
+                        },
+                        {
+                            "fixed": "9.1.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_jll",
+                "purl": "pkg:julia/FFMPEG_jll?uuid=b22a6f82-2f65-5046-a5b2-351ab43fb4e5"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.1.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_nogpl_jll",
+                "purl": "pkg:julia/FFMPEG_nogpl_jll?uuid=a6892c6b-5768-548c-b024-ff8dabf482c5"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/26121"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/blob/n9.0.2/libavfilter/vf_tmidequalizer.c#L312"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/commit/1e1e424bd8d7a50a8213da1e95a92f524e9b801d"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-mm4j-8862-hxxv"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135737"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/ffmpeg-before-9.1-heap-out-of-bounds-write-via-tmidequalizer-filter"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-135737",
+                "imported": "2026-12-02T20:13:53.579Z",
+                "modified": "2026-11-24T17:23:57.750Z",
+                "published": "2026-11-24T04:17:32.670Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-135737",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135737",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "ffmpeg:ffmpeg": [
+                        "< 9.1"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-mm4j-8862-hxxv",
+                "imported": "2026-12-02T20:13:56.912Z",
+                "modified": "2026-11-24T06:30:45Z",
+                "published": "2026-11-24T06:30:40Z",
+                "url": "https://api.github.com/advisories/GHSA-mm4j-8862-hxxv",
+                "html_url": "https://github.com/advisories/GHSA-mm4j-8862-hxxv"
+            },
+            {
+                "id": "EUVD-2026-133612",
+                "imported": "2026-12-02T20:13:54.618Z",
+                "modified": "2026-11-24T16:10:29Z",
+                "published": "2026-11-24T03:13:36Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-133612",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-133612",
+                "affected": {
+                    "FFMPEG:FFmpeg": [
+                        "0 <9.1"
+                    ]
+                }
+            }
+        ]
+    }
+}

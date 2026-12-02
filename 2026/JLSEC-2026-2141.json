@@ -1,0 +1,139 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2141",
+    "modified": "2026-12-02T21:05:33.549Z",
+    "published": "2026-12-02T21:05:33.549Z",
+    "upstream": [
+        "CVE-2026-125222",
+        "GHSA-hhqp-5v24-4hhg",
+        "EUVD-2026-120311"
+    ],
+    "summary": "FFmpeg through 9.0.2 contains an integer overflow vulnerability in hap_parse_frame_header() in...",
+    "details": "FFmpeg through 9.0.2 contains an integer overflow vulnerability in `hap_parse_frame_header()` in `libavcodec/hapdec.c` that allows attackers to trigger a heap buffer overflow on 32-bit builds. Attackers can craft Hap video frames with Snappy length prefixes that wrap `tex_size`, causing `decompress_chunks_thread()` to write outside `tex_buf` and crash the application or potentially execute code.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.1.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_jll",
+                "purl": "pkg:julia/FFMPEG_jll?uuid=b22a6f82-2f65-5046-a5b2-351ab43fb4e5"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.1.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_nogpl_jll",
+                "purl": "pkg:julia/FFMPEG_nogpl_jll?uuid=a6892c6b-5768-548c-b024-ff8dabf482c5"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/25702"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/blob/n9.0.2/libavcodec/hapdec.c#L215"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/commit/62c308e0416bb701447817fe6f0bff074d206215"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-hhqp-5v24-4hhg"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125222"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/ffmpeg-through-9.0.2-heap-buffer-overflow-via-hap-parse-frame-header"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-125222",
+                "imported": "2026-12-02T20:13:53.429Z",
+                "modified": "2026-11-30T15:53:48.547Z",
+                "published": "2026-11-09T19:16:59.640Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-125222",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125222",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "ffmpeg:ffmpeg": [
+                        "<= 9.0.2"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-hhqp-5v24-4hhg",
+                "imported": "2026-12-02T20:16:00.452Z",
+                "modified": "2026-11-09T21:32:06Z",
+                "published": "2026-11-09T21:31:59Z",
+                "url": "https://api.github.com/advisories/GHSA-hhqp-5v24-4hhg",
+                "html_url": "https://github.com/advisories/GHSA-hhqp-5v24-4hhg"
+            },
+            {
+                "id": "EUVD-2026-120311",
+                "imported": "2026-12-02T20:13:54.771Z",
+                "modified": "2026-11-13T13:00:30Z",
+                "published": "2026-11-09T19:11:35Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-120311",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-120311",
+                "affected": {
+                    "FFMPEG:FFmpeg": [
+                        "0 ≤9.0.2"
+                    ]
+                }
+            }
+        ]
+    }
+}

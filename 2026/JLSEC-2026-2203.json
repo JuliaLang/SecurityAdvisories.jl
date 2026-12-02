@@ -1,0 +1,139 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2203",
+    "modified": "2026-12-02T21:05:33.549Z",
+    "published": "2026-12-02T21:05:33.549Z",
+    "upstream": [
+        "CVE-2026-135727",
+        "GHSA-g576-99g2-f9cp",
+        "EUVD-2026-133622"
+    ],
+    "summary": "FFmpeg before 9.1 contains an uninitialized memory disclosure vulnerability in...",
+    "details": "FFmpeg before 9.1 contains an uninitialized memory disclosure vulnerability in `rfc4175_handle_packet()` in `libavformat/rtpdec_rfc4175.c` that leaks heap contents into decoded video frames. Attackers can send RTP streams containing only some scan lines of a frame, leaving `av_malloc` buffer bytes uninitialized and exposing process heap memory in displayed, stored or re-streamed video.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:N",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.1.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_jll",
+                "purl": "pkg:julia/FFMPEG_jll?uuid=b22a6f82-2f65-5046-a5b2-351ab43fb4e5"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.1.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_nogpl_jll",
+                "purl": "pkg:julia/FFMPEG_nogpl_jll?uuid=a6892c6b-5768-548c-b024-ff8dabf482c5"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/24916"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/blob/n9.0.2/libavformat/rtpdec_rfc4175.c#L263"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/commit/3d6a441fd35e5891b0470af8c1bf216965116f31"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-g576-99g2-f9cp"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135727"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/ffmpeg-before-9.1-uninitialized-memory-disclosure-via-rfc-4175-depacketizer"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-135727",
+                "imported": "2026-12-02T20:13:53.569Z",
+                "modified": "2026-11-24T18:50:29.273Z",
+                "published": "2026-11-24T04:17:30.833Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-135727",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135727",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "ffmpeg:ffmpeg": [
+                        "< 9.1"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-g576-99g2-f9cp",
+                "imported": "2026-12-02T20:14:57.311Z",
+                "modified": "2026-11-24T06:30:40Z",
+                "published": "2026-11-24T06:30:39Z",
+                "url": "https://api.github.com/advisories/GHSA-g576-99g2-f9cp",
+                "html_url": "https://github.com/advisories/GHSA-g576-99g2-f9cp"
+            },
+            {
+                "id": "EUVD-2026-133622",
+                "imported": "2026-12-02T20:13:54.628Z",
+                "modified": "2026-11-24T12:35:49Z",
+                "published": "2026-11-24T03:13:47Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-133622",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-133622",
+                "affected": {
+                    "FFMPEG:FFmpeg": [
+                        "0 <9.1"
+                    ]
+                }
+            }
+        ]
+    }
+}

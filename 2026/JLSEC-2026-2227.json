@@ -1,0 +1,126 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2227",
+    "modified": "2026-12-02T21:05:33.549Z",
+    "published": "2026-12-02T21:05:33.549Z",
+    "upstream": [
+        "CVE-2026-52297",
+        "GHSA-vp63-fqg3-cph4",
+        "EUVD-2026-77134"
+    ],
+    "summary": "FFmpeg before 9.0 has an out-of-bounds read because there is insufficiently padded extradata in...",
+    "details": "FFmpeg before 9.0 has an out-of-bounds read because there is insufficiently padded extradata in the MOV parsing path in `mov_read_iacb` in `libavformat/mov.c`.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:H",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.0.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_jll",
+                "purl": "pkg:julia/FFMPEG_jll?uuid=b22a6f82-2f65-5046-a5b2-351ab43fb4e5"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.0.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_nogpl_jll",
+                "purl": "pkg:julia/FFMPEG_nogpl_jll?uuid=a6892c6b-5768-548c-b024-ff8dabf482c5"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/22988"
+        },
+        {
+            "type": "WEB",
+            "url": "https://git.ffmpeg.org/gitweb/ffmpeg.git/commit/8439e0203744a30d280668fcd086f74ed5001da1"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/Kenan-Kamel/VulnerabilitiesReference/tree/main/FFmpeg/ExtradataPadding"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-vp63-fqg3-cph4"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52297"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-52297",
+                "imported": "2026-12-02T20:13:53.345Z",
+                "modified": "2026-10-14T18:18:32.073Z",
+                "published": "2026-09-13T22:17:00.433Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-52297",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-52297",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "ffmpeg:ffmpeg": [
+                        "< 9.0"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-vp63-fqg3-cph4",
+                "imported": "2026-12-02T20:15:11.073Z",
+                "modified": "2026-09-14T00:31:35Z",
+                "published": "2026-09-14T00:31:27Z",
+                "url": "https://api.github.com/advisories/GHSA-vp63-fqg3-cph4",
+                "html_url": "https://github.com/advisories/GHSA-vp63-fqg3-cph4"
+            },
+            {
+                "id": "EUVD-2026-77134",
+                "imported": "2026-12-02T20:13:54.984Z",
+                "modified": "2026-09-14T16:03:22Z",
+                "published": "2026-09-13T00:00:00Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-77134",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-77134",
+                "affected": {
+                    "FFMPEG:FFmpeg": [
+                        "0 <9.0"
+                    ]
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,118 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2063",
+    "modified": "2026-12-02T21:05:33.549Z",
+    "published": "2026-12-02T21:05:33.549Z",
+    "upstream": [
+        "CVE-2025-71475",
+        "GHSA-jv46-q485-cvp4",
+        "EUVD-2025-211377"
+    ],
+    "summary": "FFmpeg 7.1 before 7.1.2 contains a NULL pointer dereference vulnerability in the AAC decoder in...",
+    "details": "FFmpeg 7.1 before 7.1.2 contains a NULL pointer dereference vulnerability in the AAC decoder in `libavcodec/aac/aacdec.c` when initializing USAC configurations. Attackers can supply a crafted MP4 file with a malformed USAC audio configuration that causes `frame_configure_elements()` to write to a NULL ac->frame, crashing applications using libavcodec.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "7.1.0+0"
+                        },
+                        {
+                            "fixed": "8.0.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_jll",
+                "purl": "pkg:julia/FFMPEG_jll?uuid=b22a6f82-2f65-5046-a5b2-351ab43fb4e5"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/blob/n7.1.1/libavcodec/aac/aacdec.c#L195"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/commit/10c774906cdbb1e695f7b17791fae759396f65e9"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/commit/fcf180d9ea27b7dc29658c9dc3488ae6fac3ebd9"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/releases/tag/n7.1.2"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-jv46-q485-cvp4"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-71475"
+        },
+        {
+            "type": "WEB",
+            "url": "https://trac.ffmpeg.org/ticket/11639"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/ffmpeg-7.1-before-7.1.2-null-pointer-dereference-via-aac-usac-decoder-initialization"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2025-71475",
+                "imported": "2026-12-02T20:15:16.428Z",
+                "modified": "2026-11-30T18:18:24.353Z",
+                "published": "2026-11-29T14:16:58.277Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2025-71475",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-71475",
+                "database_specific": {
+                    "status": "Awaiting Analysis"
+                }
+            },
+            {
+                "id": "GHSA-jv46-q485-cvp4",
+                "imported": "2026-12-02T20:16:10.811Z",
+                "modified": "2026-11-29T15:30:19Z",
+                "published": "2026-11-29T15:30:19Z",
+                "url": "https://api.github.com/advisories/GHSA-jv46-q485-cvp4",
+                "html_url": "https://github.com/advisories/GHSA-jv46-q485-cvp4"
+            },
+            {
+                "id": "EUVD-2025-211377",
+                "imported": "2026-12-02T20:13:54.537Z",
+                "modified": "2026-11-30T17:28:15Z",
+                "published": "2026-11-29T13:24:30Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2025-211377",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-211377",
+                "affected": {
+                    "FFMPEG:FFmpeg": [
+                        "7.1 <7.1.2"
+                    ]
+                }
+            }
+        ]
+    }
+}

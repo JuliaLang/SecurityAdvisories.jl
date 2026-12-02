@@ -1,0 +1,141 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2147",
+    "modified": "2026-12-02T21:05:33.549Z",
+    "published": "2026-12-02T21:05:33.549Z",
+    "upstream": [
+        "CVE-2026-125228",
+        "GHSA-fcxc-3rc8-vgxj",
+        "EUVD-2026-120178"
+    ],
+    "summary": "FFmpeg before 8.1.3 and 9.x before 9.0.2 contains an out-of-bounds read vulnerability in...",
+    "details": "FFmpeg before 8.1.3 and 9.x before 9.0.2 contains an out-of-bounds read vulnerability in `put_vector()` in `libavcodec/vorbisenc.c` when NaN samples leave the codebook entry at -1. Attackers can supply audio with NaN float samples to the native Vorbis encoder, causing heap reads before arrays that crash the application or leak adjacent heap memory into output.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:H",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.0.2+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_jll",
+                "purl": "pkg:julia/FFMPEG_jll?uuid=b22a6f82-2f65-5046-a5b2-351ab43fb4e5"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.0.2+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_nogpl_jll",
+                "purl": "pkg:julia/FFMPEG_nogpl_jll?uuid=a6892c6b-5768-548c-b024-ff8dabf482c5"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/24392"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/blob/n9.0.1/libavcodec/vorbisenc.c#L915"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/commit/e33548ad13fd3495466a651792e8206b1c6f7fd7"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-fcxc-3rc8-vgxj"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125228"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/ffmpeg-before-8.1.3-and-9-x-before-9.0.2-out-of-bounds-read-in-vorbis-encoder"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-125228",
+                "imported": "2026-12-02T20:13:53.436Z",
+                "modified": "2026-11-30T15:48:59.417Z",
+                "published": "2026-11-09T19:17:00.540Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-125228",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-125228",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "ffmpeg:ffmpeg": [
+                        "< 8.1.3",
+                        ">= 9.0, < 9.0.2"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-fcxc-3rc8-vgxj",
+                "imported": "2026-12-02T20:15:17.380Z",
+                "modified": "2026-11-09T21:32:06Z",
+                "published": "2026-11-09T21:31:59Z",
+                "url": "https://api.github.com/advisories/GHSA-fcxc-3rc8-vgxj",
+                "html_url": "https://github.com/advisories/GHSA-fcxc-3rc8-vgxj"
+            },
+            {
+                "id": "EUVD-2026-120178",
+                "imported": "2026-12-02T20:13:54.829Z",
+                "modified": "2026-11-10T15:58:40Z",
+                "published": "2026-11-09T19:11:40Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-120178",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-120178",
+                "affected": {
+                    "FFMPEG:FFmpeg": [
+                        "0 <8.1.3",
+                        "9.0 <9.0.2"
+                    ]
+                }
+            }
+        ]
+    }
+}

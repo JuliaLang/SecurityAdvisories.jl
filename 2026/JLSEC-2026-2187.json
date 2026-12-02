@@ -1,0 +1,139 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2187",
+    "modified": "2026-12-02T21:05:33.549Z",
+    "published": "2026-12-02T21:05:33.549Z",
+    "upstream": [
+        "CVE-2026-135708",
+        "GHSA-qpr5-c4fj-wmgp",
+        "EUVD-2026-133641"
+    ],
+    "summary": "FFmpeg 8.0 before 9.1 contains an improper URL scheme validation vulnerability in the WHIP muxer...",
+    "details": "FFmpeg 8.0 before 9.1 contains an improper URL scheme validation vulnerability in the WHIP muxer that allows malicious WHIP servers to create or truncate local files via the Location header. Attackers can return a file: URL that `dispose_session()` opens read-write with truncation on teardown, destroying arbitrary user-writable files or redirecting requests to other protocols.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "8.0.0+0"
+                        },
+                        {
+                            "fixed": "9.1.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_jll",
+                "purl": "pkg:julia/FFMPEG_jll?uuid=b22a6f82-2f65-5046-a5b2-351ab43fb4e5"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.1.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_nogpl_jll",
+                "purl": "pkg:julia/FFMPEG_nogpl_jll?uuid=a6892c6b-5768-548c-b024-ff8dabf482c5"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/24916"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/blob/n9.0.2/libavformat/whip.c#L831"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/commit/96994cbf55da07f3611152e51c6a237fa3e556d8"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-qpr5-c4fj-wmgp"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135708"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/ffmpeg-8.0-before-9.1-arbitrary-file-truncation-via-whip-muxer-location-header"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-135708",
+                "imported": "2026-12-02T20:13:53.551Z",
+                "modified": "2026-11-28T04:17:04.170Z",
+                "published": "2026-11-24T04:17:27.667Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-135708",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-135708",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "ffmpeg:ffmpeg": [
+                        ">= 8.0, < 9.1"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-qpr5-c4fj-wmgp",
+                "imported": "2026-12-02T20:16:22.851Z",
+                "modified": "2026-11-24T06:30:39Z",
+                "published": "2026-11-24T06:30:30Z",
+                "url": "https://api.github.com/advisories/GHSA-qpr5-c4fj-wmgp",
+                "html_url": "https://github.com/advisories/GHSA-qpr5-c4fj-wmgp"
+            },
+            {
+                "id": "EUVD-2026-133641",
+                "imported": "2026-12-02T20:13:54.575Z",
+                "modified": "2026-11-28T03:40:27Z",
+                "published": "2026-11-24T03:14:08Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-133641",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-133641",
+                "affected": {
+                    "FFMPEG:FFmpeg": [
+                        "8.0 <9.1"
+                    ]
+                }
+            }
+        ]
+    }
+}

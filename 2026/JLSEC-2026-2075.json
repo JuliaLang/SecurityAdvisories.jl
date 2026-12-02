@@ -1,0 +1,134 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2075",
+    "modified": "2026-12-02T21:05:33.549Z",
+    "published": "2026-12-02T21:05:33.549Z",
+    "upstream": [
+        "CVE-2026-120246",
+        "GHSA-76cq-jhfp-r489",
+        "EUVD-2026-114743"
+    ],
+    "summary": "FFmpeg 4.4 through 9.0.2 contains a use of uninitialized variable vulnerability in the CDXL...",
+    "details": "FFmpeg 4.4 through 9.0.2 contains a use of uninitialized variable vulnerability in the CDXL decoder that leaks stack memory into decoded pixels via unfilled HAM palette entries. Attackers can craft a type-0 CDXL file whose HAM pixels select unfilled `new_palette` entries in `cdxl_decode_ham8()` or `cdxl_decode_ham6()`, exposing stack bytes and pointer fragments in the BGR24 output.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "4.4.0+0"
+                        },
+                        {
+                            "fixed": "9.1.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_jll",
+                "purl": "pkg:julia/FFMPEG_jll?uuid=b22a6f82-2f65-5046-a5b2-351ab43fb4e5"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.1.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_nogpl_jll",
+                "purl": "pkg:julia/FFMPEG_nogpl_jll?uuid=a6892c6b-5768-548c-b024-ff8dabf482c5"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/24856"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/blob/n9.0.2/libavcodec/cdxl.c#L226-L229"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/commit/47313ad3f9f33b892384b976fb7c09b3c85fd74e"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-76cq-jhfp-r489"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120246"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/ffmpeg-4.4-through-9.0.2-uninitialized-memory-disclosure-via-cdxl-ham-decoder"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-120246",
+                "imported": "2026-12-02T20:15:47.269Z",
+                "modified": "2026-11-05T16:17:43.567Z",
+                "published": "2026-11-01T01:17:18.147Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-120246",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120246",
+                "database_specific": {
+                    "status": "Awaiting Analysis"
+                }
+            },
+            {
+                "id": "GHSA-76cq-jhfp-r489",
+                "imported": "2026-12-02T20:15:44.889Z",
+                "modified": "2026-11-01T03:30:38Z",
+                "published": "2026-11-01T03:30:37Z",
+                "url": "https://api.github.com/advisories/GHSA-76cq-jhfp-r489",
+                "html_url": "https://github.com/advisories/GHSA-76cq-jhfp-r489"
+            },
+            {
+                "id": "EUVD-2026-114743",
+                "imported": "2026-12-02T20:13:54.958Z",
+                "modified": "2026-11-05T15:37:47Z",
+                "published": "2026-11-01T00:57:11Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-114743",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-114743",
+                "affected": {
+                    "FFMPEG:FFmpeg": [
+                        "4.4 ≤9.0.2"
+                    ]
+                }
+            }
+        ]
+    }
+}

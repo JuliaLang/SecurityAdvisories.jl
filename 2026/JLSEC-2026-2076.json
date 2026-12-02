@@ -1,0 +1,134 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2076",
+    "modified": "2026-12-02T21:05:33.549Z",
+    "published": "2026-12-02T21:05:33.549Z",
+    "upstream": [
+        "CVE-2026-120247",
+        "GHSA-rp9m-mw76-ppmp",
+        "EUVD-2026-114744"
+    ],
+    "summary": "FFmpeg 2.3 through 9.0.2 contains a use of uninitialized resource vulnerability in the Huffyuv...",
+    "details": "FFmpeg 2.3 through 9.0.2 contains a use of uninitialized resource vulnerability in the Huffyuv decoder that allows attackers to leak heap memory into decoded pixels via short packed-BGR bitstreams. Attackers can craft a Huffyuv BGR24/BGRA video whose entropy data ends early, causing `decode_slice()` to add uninitialized s->temp[0] bytes into output frames, exposing heap contents.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.1.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_jll",
+                "purl": "pkg:julia/FFMPEG_jll?uuid=b22a6f82-2f65-5046-a5b2-351ab43fb4e5"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.1.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_nogpl_jll",
+                "purl": "pkg:julia/FFMPEG_nogpl_jll?uuid=a6892c6b-5768-548c-b024-ff8dabf482c5"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/24869"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/blob/n9.0.2/libavcodec/huffyuvdec.c#L802"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/commit/7c73707355708c846f718cca90096bc1a33c8989"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-rp9m-mw76-ppmp"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120247"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/ffmpeg-2.3-through-9.0.2-huffyuv-decoder-uninitialized-heap-memory-disclosure"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-120247",
+                "imported": "2026-12-02T20:14:36.053Z",
+                "modified": "2026-11-06T19:17:42.310Z",
+                "published": "2026-11-01T01:17:18.323Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-120247",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120247",
+                "database_specific": {
+                    "status": "Awaiting Analysis"
+                }
+            },
+            {
+                "id": "GHSA-rp9m-mw76-ppmp",
+                "imported": "2026-12-02T20:14:49.965Z",
+                "modified": "2026-11-01T03:30:38Z",
+                "published": "2026-11-01T03:30:37Z",
+                "url": "https://api.github.com/advisories/GHSA-rp9m-mw76-ppmp",
+                "html_url": "https://github.com/advisories/GHSA-rp9m-mw76-ppmp"
+            },
+            {
+                "id": "EUVD-2026-114744",
+                "imported": "2026-12-02T20:13:54.956Z",
+                "modified": "2026-11-06T18:56:15Z",
+                "published": "2026-11-01T00:57:12Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-114744",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-114744",
+                "affected": {
+                    "FFMPEG:FFmpeg": [
+                        "2.3 ≤9.0.2"
+                    ]
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,94 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2224",
+    "modified": "2026-12-02T21:05:33.549Z",
+    "published": "2026-12-02T21:05:33.549Z",
+    "upstream": [
+        "CVE-2026-30754"
+    ],
+    "details": "A memory corruption vulnerability exists in FFmpeg before 8.1. The RTP encoding process. In the `nal_send` function in `libavformat/rtpenc_h264_hevc.c`, a negative size parameter (size=-3) is passed to memcpy when transmitting `H.264/HEVC` streams via RTP using a crafted input file. This was detected using AddressSanitizer.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "8.1.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_jll",
+                "purl": "pkg:julia/FFMPEG_jll?uuid=b22a6f82-2f65-5046-a5b2-351ab43fb4e5"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "8.1.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_nogpl_jll",
+                "purl": "pkg:julia/FFMPEG_nogpl_jll?uuid=a6892c6b-5768-548c-b024-ff8dabf482c5"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://code.ffmpeg.org/FFmpeg/FFmpeg/pulls/20746"
+        },
+        {
+            "type": "WEB",
+            "url": "https://gist.github.com/momo-trip/4cddf2c9e15600873de55259dac6b0e6"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/momo-trip/poc_ffmpeg"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-30754",
+                "imported": "2026-12-02T20:13:53.343Z",
+                "modified": "2026-10-15T19:25:02.230Z",
+                "published": "2026-09-08T21:17:06.990Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-30754",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-30754",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "ffmpeg:ffmpeg": [
+                        "< 8.1"
+                    ]
+                }
+            }
+        ]
+    }
+}
