@@ -3784,3 +3784,28 @@ reason = "Affects the gst-plugins-base Opus decoder, shipped by GstPluginsBase_j
 aliases = ["EUVD-2026-12115"]
 packages = ["GStreamer_jll"]
 reason = "Affects the gst-plugins-base RIFF parser (libgstriff), shipped by GstPluginsBase_jll, not the core GStreamer_jll. Reviewed in #483."
+
+[CVE-2019-6488]
+packages = ["GCCBootstrap_jll"]
+reason = "Affects the x32 ABI, which no GCCBootstrap_jll release ships."
+
+[CVE-2019-7309]
+packages = ["GCCBootstrap_jll"]
+reason = "Affects the x32 ABI, which no GCCBootstrap_jll release ships."
+
+[CVE-2019-19126]
+packages = ["GCCBootstrap_jll"]
+reason = "Requires x86-64 glibc 2.23 or later; the shipped x86-64 glibc sysroots use 2.19 or 2.17."
+
+[CVE-2021-38604]
+packages = ["GCCBootstrap_jll"]
+reason = "The glibc 2.17 and 2.19 sysroots predate the regression, and the glibc 2.35 sysroot includes the upstream fix."
+
+[CVE-2023-5156]
+packages = ["GCCBootstrap_jll"]
+reason = "The glibc 2.17 and 2.19 sysroots predate the regression, and the glibc 2.35 sysroot does not include the change that introduced it."
+
+[CVE-2026-3904]
+aliases = ["GHSA-3584-5r39-4gm3", "EUVD-2026-11160"]
+packages = ["GCCBootstrap_jll"]
+reason = "Affects the x86-64 SSE2 implementation in glibc 2.35 and later; the only shipped glibc 2.35 sysroot is for riscv64."
