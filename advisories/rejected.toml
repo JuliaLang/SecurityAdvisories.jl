@@ -2389,6 +2389,16 @@ aliases = ["EUVD-2026-126182", "GHSA-x4rw-337w-q28j"]
 packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
 reason = "Affects QXmlSimpleReader in Qt XML (Qt 5) and the Qt 5 Core Compatibility APIs module (Qt 6); these packages do not ship the affected component in the affected upstream versions."
 
+[CVE-2024-11477]
+aliases = ["GHSA-882h-ff2x-f86q"]
+packages = ["p7zip_jll"]
+reason = "Affects the 7-Zip Zstandard decoder in 24.01 through 24.06, none of which p7zip_jll ships; its p7zip fork builds use a different Zstandard decoder. Reviewed in #748."
+
+[CVE-2025-0411]
+aliases = ["GHSA-2pjx-wvcg-vhr8"]
+packages = ["p7zip_jll"]
+reason = "Affects Mark-of-the-Web propagation when extracting nested archives in the Windows 7-Zip File Manager, which p7zip_jll does not ship. Reviewed in #748."
+
 [CVE-2026-123706]
 aliases = ["EUVD-2026-137140", "GHSA-86fc-6w2r-x2rc"]
 packages = ["Qt65Compat_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
