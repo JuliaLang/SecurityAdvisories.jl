@@ -1,0 +1,102 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1906",
+    "modified": "2026-12-02T14:45:50.945Z",
+    "published": "2026-12-02T14:45:50.945Z",
+    "upstream": [
+        "CVE-2023-6693"
+    ],
+    "details": "A stack based buffer overflow was found in the virtio-net device of QEMU. This issue occurs when flushing TX in the `virtio_net_flush_tx` function if guest features `VIRTIO_NET_F_HASH_REPORT`, `VIRTIO_F_VERSION_1` and `VIRTIO_NET_F_MRG_RXBUF` are enabled. This could allow a malicious user to overwrite local variables allocated on the stack. Specifically, the `out_sg` variable could be used to read a part of process memory and send it to the wire, causing an information leak.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:L/A:L",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "6.2.0+0"
+                        },
+                        {
+                            "fixed": "7.2.9+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qemu_jll",
+                "purl": "pkg:julia/Qemu_jll?uuid=72aeabae-b714-56e8-bb55-1d7ed6f48f02"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://access.redhat.com/errata/RHSA-2024:2962"
+        },
+        {
+            "type": "WEB",
+            "url": "https://access.redhat.com/errata/RHSA-2024:2962"
+        },
+        {
+            "type": "WEB",
+            "url": "https://access.redhat.com/errata/RHSA-2025:4492"
+        },
+        {
+            "type": "WEB",
+            "url": "https://access.redhat.com/security/cve/CVE-2023-6693"
+        },
+        {
+            "type": "WEB",
+            "url": "https://access.redhat.com/security/cve/CVE-2023-6693"
+        },
+        {
+            "type": "WEB",
+            "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2254580"
+        },
+        {
+            "type": "WEB",
+            "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2254580"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.debian.org/debian-lts-announce/2025/04/msg00042.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/OYGUN5HVOXESW7MSNM44E4AE2VNXQB6Y/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20240208-0004/"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2023-6693",
+                "imported": "2026-11-21T06:59:42.190Z",
+                "modified": "2026-11-05T12:17:38.467Z",
+                "published": "2024-01-02T10:15:08.930Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2023-6693",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2023-6693",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "qemu:qemu": [
+                        "< 8.2.1"
+                    ]
+                }
+            }
+        ]
+    }
+}

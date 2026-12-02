@@ -1,0 +1,94 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1897",
+    "modified": "2026-12-02T14:45:50.945Z",
+    "published": "2026-12-02T14:45:50.945Z",
+    "upstream": [
+        "CVE-2022-3165"
+    ],
+    "details": "An integer underflow issue was found in the QEMU VNC server while processing ClientCutText messages in the extended format. A malicious client could use this flaw to make QEMU unresponsive by sending a specially crafted payload message, resulting in a denial of service.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "6.2.0+0"
+                        },
+                        {
+                            "fixed": "7.2.9+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qemu_jll",
+                "purl": "pkg:julia/Qemu_jll?uuid=72aeabae-b714-56e8-bb55-1d7ed6f48f02"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://gitlab.com/qemu-project/qemu/-/commit/d307040b18"
+        },
+        {
+            "type": "WEB",
+            "url": "https://gitlab.com/qemu-project/qemu/-/commit/d307040b18"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/I36LKZA7Z65J3LJU2P37LVTWDFTXBMPU/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/I36LKZA7Z65J3LJU2P37LVTWDFTXBMPU/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/ZTY7TVHX62OJWF6IOBCIGLR2N5K4QN3E/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/ZTY7TVHX62OJWF6IOBCIGLR2N5K4QN3E/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20221223-0006/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20221223-0006/"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2022-3165",
+                "imported": "2026-11-21T06:59:42.170Z",
+                "modified": "2026-06-17T04:58:59.417Z",
+                "published": "2022-10-17T16:15:22.263Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2022-3165",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2022-3165",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "qemu:qemu": [
+                        ">= 6.1.0, <= 7.1.0"
+                    ]
+                }
+            }
+        ]
+    }
+}
