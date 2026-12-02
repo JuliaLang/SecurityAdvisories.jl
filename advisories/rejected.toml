@@ -3,6 +3,146 @@
 # id, with optional `aliases`, `packages`, and `reason` fields; a rejection only
 # applies to the packages it lists. See CONTRIBUTING.md for details.
 
+[CVE-2022-45703]
+packages = ["GCCBootstrap_jll"]
+reason = "The .gdb_index regression is absent from the shipped 2.29.1 and 2.38 sources and fixed in 2.43.1. Reviewed in #455."
+
+[CVE-2022-47673]
+packages = ["Binutils_jll", "GCCBootstrap_jll"]
+reason = "Affects the Alpha/VMS BFD backend, absent from the relevant Binutils_jll and GCCBootstrap_jll artifacts. Reviewed in #455."
+
+[CVE-2022-47695]
+packages = ["Binutils_jll", "GCCBootstrap_jll"]
+reason = "The reported objdump failure requires the Mach-O BFD backend, absent from the relevant Binutils_jll and GCCBootstrap_jll artifacts. Reviewed in #455."
+
+[CVE-2022-47696]
+packages = ["Binutils_jll", "GCCBootstrap_jll"]
+reason = "The reported objdump failure requires the Mach-O BFD backend, absent from the relevant Binutils_jll and GCCBootstrap_jll artifacts. Reviewed in #455."
+
+[CVE-2023-25584]
+packages = ["Binutils_jll", "GCCBootstrap_jll"]
+reason = "Affects the Alpha/VMS BFD backend, absent from the relevant Binutils_jll and GCCBootstrap_jll artifacts. Reviewed in #455."
+
+[CVE-2025-11082]
+aliases = ["GHSA-4whc-3xqp-jprr", "EUVD-2025-31442"]
+packages = ["Binutils_jll"]
+reason = "The affected .eh_frame parser is called only from ELF linking code; the reported Binutils_jll 2.45 release disables GNU ld. Reviewed in #455."
+
+[CVE-2025-11495]
+aliases = ["GHSA-q93h-5j3x-2h4v", "EUVD-2025-33282"]
+packages = ["Binutils_jll"]
+reason = "The fix changes x86 ELF TLS relocation during linking; the reported Binutils_jll 2.45 release disables GNU ld. Reviewed in #455."
+
+[CVE-2025-11412]
+aliases = ["GHSA-fw6m-h9wv-4759", "EUVD-2025-31867"]
+packages = ["Binutils_jll"]
+reason = "Affects ELF linker garbage collection; the Binutils_jll 2.45 release corresponding to the reported version disables GNU ld. Reviewed in #455."
+
+[CVE-2025-11413]
+aliases = ["GHSA-w337-wphv-g4vh", "EUVD-2025-31864"]
+packages = ["Binutils_jll"]
+reason = "Affects the ELF linker symbol table; the Binutils_jll 2.45 release corresponding to the reported version disables GNU ld. Reviewed in #455."
+
+[CVE-2025-11414]
+aliases = ["GHSA-77mm-f2xg-rwg2", "EUVD-2025-31869"]
+packages = ["Binutils_jll"]
+reason = "Affects the ELF linker hash table; the Binutils_jll 2.45 release corresponding to the reported version disables GNU ld. Reviewed in #455."
+
+[CVE-2025-1148]
+aliases = ["GHSA-gqj6-fppc-vr34", "EUVD-2025-2023"]
+packages = ["Binutils_jll"]
+reason = "Affects the GNU ld executable; the Binutils_jll recipe for Binutils 2.43 builds with --disable-ld. Reviewed in #455."
+
+[CVE-2025-11494]
+aliases = ["GHSA-g3q3-pmmg-p6p8", "EUVD-2025-33284"]
+packages = ["Binutils_jll"]
+reason = "Affects x86 ELF linker layout; the Binutils_jll 2.45 release corresponding to the reported version disables GNU ld. Reviewed in #455."
+
+[CVE-2025-1153]
+aliases = ["GHSA-3frg-24qp-xxv2", "EUVD-2025-2028"]
+packages = ["Binutils_jll"]
+reason = "The fix changes only GNU ld emulation scripts; the Binutils_jll 2.43 and 2.44 releases corresponding to the reported versions disable GNU ld. Reviewed in #455."
+
+[CVE-2025-1176]
+aliases = ["GHSA-9373-29x4-fjwq", "EUVD-2025-2050"]
+packages = ["Binutils_jll"]
+reason = "Affects ELF linker garbage collection; the Binutils_jll 2.43 release corresponding to the reported version disables GNU ld. Reviewed in #455."
+
+[CVE-2025-1178]
+aliases = ["GHSA-6cwx-2fwm-4jvm", "EUVD-2025-2052"]
+packages = ["Binutils_jll"]
+reason = "Affects dynamic relocation generation during linking; the Binutils_jll 2.43 release corresponding to the reported version disables GNU ld. Reviewed in #455."
+
+[CVE-2025-1180]
+aliases = ["GHSA-jr58-4685-v24f", "EUVD-2025-2054"]
+packages = ["Binutils_jll"]
+reason = "Affects GNU ld's ELF exception-frame writing path; the Binutils_jll 2.43 release corresponding to the reported version disables GNU ld. Reviewed in #455."
+
+[CVE-2025-1181]
+aliases = ["GHSA-pm93-pg55-r2jm", "EUVD-2025-2055"]
+packages = ["Binutils_jll"]
+reason = "Affects ELF linker garbage collection; the Binutils_jll 2.43 release corresponding to the reported version disables GNU ld. Reviewed in #455."
+
+[CVE-2025-1182]
+aliases = ["GHSA-86cq-pffv-q5h2", "EUVD-2025-2056"]
+packages = ["Binutils_jll"]
+reason = "Affects GNU ld's ELF relocation processing; the Binutils_jll 2.43 release corresponding to the reported version disables GNU ld. Reviewed in #455."
+
+[CVE-2025-11840]
+aliases = ["GHSA-jp92-pqpq-f69p", "EUVD-2025-34771"]
+packages = ["Binutils_jll"]
+reason = "Affects ldmisc.c in the GNU ld executable; the Binutils_jll recipe for Binutils 2.45 builds with --disable-ld. Reviewed in #455."
+
+[CVE-2026-90803]
+aliases = ["GHSA-fw55-q7rw-84f9", "EUVD-2026-77633"]
+packages = ["Binutils_jll"]
+reason = "Affects GNU ld's x86-64 ELF relocation processing; the Binutils_jll 2.47 release corresponding to the reported version disables GNU ld. Reviewed in #455."
+
+[CVE-2026-90828]
+aliases = ["GHSA-fx9g-rhcq-63jg", "EUVD-2026-78171"]
+packages = ["Binutils_jll"]
+reason = "Affects the GNU ld executable; the Binutils_jll recipe for Binutils 2.47 builds with --disable-ld. Reviewed in #455."
+
+[CVE-2026-91780]
+aliases = ["GHSA-9vhp-r9qm-xf9x", "EUVD-2026-78327"]
+packages = ["Binutils_jll"]
+reason = "Affects the ELF linker symbol table; the Binutils_jll 2.47 release corresponding to the reported version disables GNU ld. Reviewed in #455."
+
+[CVE-2026-91782]
+aliases = ["GHSA-vqfr-4h6g-3q8x", "EUVD-2026-78335"]
+packages = ["Binutils_jll"]
+reason = "Affects dynamic relocation allocation during linking; the Binutils_jll 2.47 release corresponding to the reported version disables GNU ld. Reviewed in #455."
+
+[CVE-2026-90802]
+aliases = ["GHSA-9587-j488-f7h3", "EUVD-2026-77632"]
+packages = ["Binutils_jll"]
+reason = "The reported Binutils 2.47 failure occurs when GNU ld attempts to append x86-64 ELF relocations during final linking. The corresponding Binutils_jll build disables GNU ld; the shipped utilities do not use that path. Reviewed in #455."
+
+[CVE-2026-90804]
+aliases = ["GHSA-45j6-5xqm-57mq", "EUVD-2026-77642"]
+packages = ["Binutils_jll"]
+reason = "The reported Binutils 2.47 failure occurs when GNU ld attempts to write linker-processed ELF exception frame data. The corresponding Binutils_jll build disables GNU ld; the shipped utilities do not use that path. Reviewed in #455."
+
+[CVE-2026-90829]
+aliases = ["GHSA-chxw-w34g-8w5c", "EUVD-2026-78212"]
+packages = ["Binutils_jll"]
+reason = "The reported Binutils 2.47 failure occurs when GNU ld attempts to resolve deferred ELF group signatures during linking, not ordinary ELF group copying. The corresponding Binutils_jll build disables GNU ld; the shipped utilities do not use that path. Reviewed in #455."
+
+[CVE-2026-90830]
+aliases = ["GHSA-4xpf-8h39-fxrf", "EUVD-2026-78215"]
+packages = ["Binutils_jll"]
+reason = "The reported Binutils 2.47 failure occurs when GNU ld attempts to write sections merged by the ELF linker. The corresponding Binutils_jll build disables GNU ld; the shipped utilities do not use that path. Reviewed in #455."
+
+[CVE-2026-90831]
+aliases = ["GHSA-fjw7-r654-jjmq", "EUVD-2026-78216"]
+packages = ["Binutils_jll"]
+reason = "The reported Binutils 2.47 failure occurs when GNU ld attempts to remove dynamic string table references while processing ELF linker symbol visibility. The corresponding Binutils_jll build disables GNU ld; the shipped utilities do not use that path. Reviewed in #455."
+
+[CVE-2026-91779]
+aliases = ["GHSA-9ww6-c2m6-3277", "EUVD-2026-78325"]
+packages = ["Binutils_jll"]
+reason = "The reported Binutils 2.47 failure occurs when GNU ld attempts to translate ELF exception frame offsets during final linking. The corresponding Binutils_jll build disables GNU ld; the shipped utilities do not use that path. Reviewed in #455."
+
 [CVE-2018-20671]
 packages = ["GCCBootstrap_jll"]
 reason = "The Binutils 2.29.1 objdump delegates debug section allocation to BFD and does not use the section-size-plus-one allocation implicated in PR24005. The other artifacts ship Binutils 2.38, which includes the fix. Reviewed in #456."
