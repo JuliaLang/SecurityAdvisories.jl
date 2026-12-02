@@ -8,20 +8,20 @@ packages = ["GCCBootstrap_jll"]
 reason = "The .gdb_index regression is absent from the shipped 2.29.1 and 2.38 sources and fixed in 2.43.1. Reviewed in #455."
 
 [CVE-2022-47673]
-packages = ["GCCBootstrap_jll"]
-reason = "Affects the Alpha/VMS BFD backend, which none of the released GCCBootstrap_jll archives supports. Reviewed in #455."
+packages = ["Binutils_jll", "GCCBootstrap_jll"]
+reason = "Affects the Alpha/VMS BFD backend, absent from the relevant Binutils_jll and GCCBootstrap_jll artifacts. Reviewed in #455."
 
 [CVE-2022-47695]
-packages = ["GCCBootstrap_jll"]
-reason = "Affects the Mach-O BFD backend, which none of the released GCCBootstrap_jll archives supports. Reviewed in #455."
+packages = ["Binutils_jll", "GCCBootstrap_jll"]
+reason = "The reported objdump failure requires the Mach-O BFD backend, absent from the relevant Binutils_jll and GCCBootstrap_jll artifacts. Reviewed in #455."
 
 [CVE-2022-47696]
-packages = ["GCCBootstrap_jll"]
-reason = "The fix is in the Mach-O BFD backend, which does not ship in the GCCBootstrap_jll toolchains. Reviewed in #455."
+packages = ["Binutils_jll", "GCCBootstrap_jll"]
+reason = "The reported objdump failure requires the Mach-O BFD backend, absent from the relevant Binutils_jll and GCCBootstrap_jll artifacts. Reviewed in #455."
 
 [CVE-2023-25584]
-packages = ["GCCBootstrap_jll"]
-reason = "Affects the Alpha/VMS BFD backend, which none of the released GCCBootstrap_jll archives supports. Reviewed in #455."
+packages = ["Binutils_jll", "GCCBootstrap_jll"]
+reason = "Affects the Alpha/VMS BFD backend, absent from the relevant Binutils_jll and GCCBootstrap_jll artifacts. Reviewed in #455."
 
 [CVE-2025-11082]
 aliases = ["GHSA-4whc-3xqp-jprr", "EUVD-2025-31442"]
@@ -112,6 +112,36 @@ reason = "Affects the ELF linker symbol table; the Binutils_jll 2.47 release cor
 aliases = ["GHSA-vqfr-4h6g-3q8x", "EUVD-2026-78335"]
 packages = ["Binutils_jll"]
 reason = "Affects dynamic relocation allocation during linking; the Binutils_jll 2.47 release corresponding to the reported version disables GNU ld. Reviewed in #455."
+
+[CVE-2026-90802]
+aliases = ["GHSA-9587-j488-f7h3", "EUVD-2026-77632"]
+packages = ["Binutils_jll"]
+reason = "The reported Binutils 2.47 failure occurs when GNU ld attempts to append x86-64 ELF relocations during final linking. The corresponding Binutils_jll build disables GNU ld; the shipped utilities do not use that path. Reviewed in #455."
+
+[CVE-2026-90804]
+aliases = ["GHSA-45j6-5xqm-57mq", "EUVD-2026-77642"]
+packages = ["Binutils_jll"]
+reason = "The reported Binutils 2.47 failure occurs when GNU ld attempts to write linker-processed ELF exception frame data. The corresponding Binutils_jll build disables GNU ld; the shipped utilities do not use that path. Reviewed in #455."
+
+[CVE-2026-90829]
+aliases = ["GHSA-chxw-w34g-8w5c", "EUVD-2026-78212"]
+packages = ["Binutils_jll"]
+reason = "The reported Binutils 2.47 failure occurs when GNU ld attempts to resolve deferred ELF group signatures during linking, not ordinary ELF group copying. The corresponding Binutils_jll build disables GNU ld; the shipped utilities do not use that path. Reviewed in #455."
+
+[CVE-2026-90830]
+aliases = ["GHSA-4xpf-8h39-fxrf", "EUVD-2026-78215"]
+packages = ["Binutils_jll"]
+reason = "The reported Binutils 2.47 failure occurs when GNU ld attempts to write sections merged by the ELF linker. The corresponding Binutils_jll build disables GNU ld; the shipped utilities do not use that path. Reviewed in #455."
+
+[CVE-2026-90831]
+aliases = ["GHSA-fjw7-r654-jjmq", "EUVD-2026-78216"]
+packages = ["Binutils_jll"]
+reason = "The reported Binutils 2.47 failure occurs when GNU ld attempts to remove dynamic string table references while processing ELF linker symbol visibility. The corresponding Binutils_jll build disables GNU ld; the shipped utilities do not use that path. Reviewed in #455."
+
+[CVE-2026-91779]
+aliases = ["GHSA-9ww6-c2m6-3277", "EUVD-2026-78325"]
+packages = ["Binutils_jll"]
+reason = "The reported Binutils 2.47 failure occurs when GNU ld attempts to translate ELF exception frame offsets during final linking. The corresponding Binutils_jll build disables GNU ld; the shipped utilities do not use that path. Reviewed in #455."
 
 [CVE-2018-20671]
 packages = ["GCCBootstrap_jll"]
