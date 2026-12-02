@@ -1,0 +1,98 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2265",
+    "modified": "2026-12-02T21:30:37.148Z",
+    "published": "2026-12-02T21:30:37.148Z",
+    "upstream": [
+        "CVE-2026-5435",
+        "GHSA-32rw-r8mp-pw42",
+        "EUVD-2026-26036"
+    ],
+    "summary": "The deprecated functions ns_printrrf, ns_printrr and fp_nquery in the GNU C Library version 2.2...",
+    "details": "The deprecated functions `ns_printrrf`, `ns_printrr` and `fp_nquery` in the GNU C Library version 2.2 and newer fail to enforce the caller-supplied buffer length, and can result in an out-of-bounds write when printing TSIG records.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "GCCBootstrap_jll",
+                "purl": "pkg:julia/GCCBootstrap_jll?uuid=7627cfbf-f290-59f7-b5e8-595c7b62b918"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://cert-portal.siemens.com/productcert/html/ssa-082556.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-32rw-r8mp-pw42"
+        },
+        {
+            "type": "WEB",
+            "url": "https://inbox.sourceware.org/libc-announce/7a655d55-276f-41fe-b550-feb3ebb2ce91@redhat.com/T/#u"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-5435"
+        },
+        {
+            "type": "WEB",
+            "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=34033"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-5435",
+                "imported": "2026-12-02T20:36:47.153Z",
+                "modified": "2026-11-11T23:10:00.263Z",
+                "published": "2026-04-28T13:19:22.290Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-5435",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-5435",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "gnu:glibc": [
+                        ">= 2.2"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-32rw-r8mp-pw42",
+                "imported": "2026-12-02T20:39:01.239Z",
+                "modified": "2026-07-14T15:31:56Z",
+                "published": "2026-04-28T15:30:50Z",
+                "url": "https://api.github.com/advisories/GHSA-32rw-r8mp-pw42",
+                "html_url": "https://github.com/advisories/GHSA-32rw-r8mp-pw42"
+            },
+            {
+                "id": "EUVD-2026-26036",
+                "imported": "2026-12-02T20:36:48.806Z",
+                "modified": "2026-10-15T01:12:12Z",
+                "published": "2026-04-28T11:58:54Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-26036",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-26036"
+            }
+        ]
+    }
+}

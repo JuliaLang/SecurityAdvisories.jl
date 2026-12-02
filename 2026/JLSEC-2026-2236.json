@@ -1,0 +1,161 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2236",
+    "modified": "2026-12-02T21:30:37.148Z",
+    "published": "2026-12-02T21:30:37.148Z",
+    "upstream": [
+        "CVE-2018-19591"
+    ],
+    "details": "In the GNU C Library (aka glibc or libc6) through 2.28, attempting to resolve a crafted hostname via getaddrinfo() leads to the allocation of a socket descriptor that is not closed. This is related to the `if_nametoindex()` function.",
+    "severity": [
+        {
+            "type": "CVSS_V2",
+            "score": "AV:N/AC:L/Au:N/C:N/I:N/A:P",
+            "source": "NVD"
+        },
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "source": "NVD"
+        },
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "GCCBootstrap_jll",
+                "purl": "pkg:julia/GCCBootstrap_jll?uuid=7627cfbf-f290-59f7-b5e8-595c7b62b918"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "http://www.securityfocus.com/bid/106037"
+        },
+        {
+            "type": "WEB",
+            "url": "http://www.securityfocus.com/bid/106037"
+        },
+        {
+            "type": "WEB",
+            "url": "http://www.securitytracker.com/id/1042174"
+        },
+        {
+            "type": "WEB",
+            "url": "http://www.securitytracker.com/id/1042174"
+        },
+        {
+            "type": "WEB",
+            "url": "https://cert-portal.siemens.com/productcert/html/ssa-398330.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/BO7WHN52GFMC5F2I2232GFIPSSXWFV7G/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/BO7WHN52GFMC5F2I2232GFIPSSXWFV7G/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/M52KE4YR3GNMHQUOS3DKAGZD5TQ5D5UH/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/M52KE4YR3GNMHQUOS3DKAGZD5TQ5D5UH/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.gentoo.org/glsa/201903-09"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.gentoo.org/glsa/201903-09"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.gentoo.org/glsa/201908-06"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.gentoo.org/glsa/201908-06"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20190321-0003/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20190321-0003/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=23927"
+        },
+        {
+            "type": "WEB",
+            "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=23927"
+        },
+        {
+            "type": "WEB",
+            "url": "https://sourceware.org/git/?p=glibc.git%3Ba=blob_plain%3Bf=NEWS%3Bhb=HEAD"
+        },
+        {
+            "type": "WEB",
+            "url": "https://sourceware.org/git/?p=glibc.git%3Ba=blob_plain%3Bf=NEWS%3Bhb=HEAD"
+        },
+        {
+            "type": "WEB",
+            "url": "https://sourceware.org/git/gitweb.cgi?p=glibc.git%3Ba=commitdiff%3Bh=d527c860f5a3f0ed687bd03f0cb464612dc23408"
+        },
+        {
+            "type": "WEB",
+            "url": "https://sourceware.org/git/gitweb.cgi?p=glibc.git%3Ba=commitdiff%3Bh=d527c860f5a3f0ed687bd03f0cb464612dc23408"
+        },
+        {
+            "type": "WEB",
+            "url": "https://usn.ubuntu.com/4416-1/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://usn.ubuntu.com/4416-1/"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2018-19591",
+                "imported": "2026-12-02T20:36:47.123Z",
+                "modified": "2026-10-14T07:16:43.377Z",
+                "published": "2018-12-04T16:29:00.480Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2018-19591",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2018-19591",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "gnu:glibc": [
+                        "<= 2.28"
+                    ]
+                }
+            }
+        ]
+    }
+}

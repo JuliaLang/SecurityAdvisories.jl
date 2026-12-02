@@ -1,0 +1,110 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2255",
+    "modified": "2026-12-02T21:30:37.148Z",
+    "published": "2026-12-02T21:30:37.148Z",
+    "upstream": [
+        "CVE-2024-33600",
+        "GHSA-jv3g-6pg3-v9j8",
+        "EUVD-2024-31337"
+    ],
+    "summary": "nscd: Null pointer crashes after notfound response If the Name Service Cache Daemon's (nscd)...",
+    "details": "nscd: Null pointer crashes after notfound response\n\nIf the Name Service Cache Daemon's (nscd) cache fails to add a not-found\nnetgroup response to the cache, the client request can result in a null\npointer dereference.  This flaw was introduced in glibc 2.15 when the\ncache was added to nscd.\n\nThis vulnerability is only present in the nscd binary.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "GCCBootstrap_jll",
+                "purl": "pkg:julia/GCCBootstrap_jll?uuid=7627cfbf-f290-59f7-b5e8-595c7b62b918"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "http://www.openwall.com/lists/oss-security/2024/07/22/5"
+        },
+        {
+            "type": "WEB",
+            "url": "https://cert-portal.siemens.com/productcert/html/ssa-082556.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-jv3g-6pg3-v9j8"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.debian.org/debian-lts-announce/2024/06/msg00026.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-33600"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20240524-0013"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20240524-0013/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://sourceware.org/git/?p=glibc.git;a=blob;f=advisories/GLIBC-SA-2024-0006"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2024-33600",
+                "imported": "2026-12-02T20:36:47.149Z",
+                "modified": "2026-06-17T07:32:03.997Z",
+                "published": "2024-05-06T20:15:11.523Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2024-33600",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2024-33600",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "gnu:glibc": [
+                        ">= 2.15, < 2.40"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-jv3g-6pg3-v9j8",
+                "imported": "2026-12-02T20:37:10.705Z",
+                "modified": "2026-05-12T12:32:49Z",
+                "published": "2024-05-06T21:30:38Z",
+                "url": "https://api.github.com/advisories/GHSA-jv3g-6pg3-v9j8",
+                "html_url": "https://github.com/advisories/GHSA-jv3g-6pg3-v9j8"
+            },
+            {
+                "id": "EUVD-2024-31337",
+                "imported": "2026-12-02T20:36:48.819Z",
+                "modified": "2026-10-15T00:40:37Z",
+                "published": "2024-05-06T19:22:02Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2024-31337",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2024-31337"
+            }
+        ]
+    }
+}

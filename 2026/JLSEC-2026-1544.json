@@ -1,7 +1,7 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-1544",
-    "modified": "2026-11-24T18:35:00.826Z",
+    "modified": "2026-12-02T21:30:37.148Z",
     "published": "2026-11-24T18:35:00.826Z",
     "upstream": [
         "CVE-2022-4285"
@@ -15,6 +15,26 @@
         }
     ],
     "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "2.41.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Binutils_jll",
+                "purl": "pkg:julia/Binutils_jll?uuid=489e263e-5428-50b0-a723-147a141b401e"
+            }
+        },
         {
             "ranges": [
                 {
@@ -43,27 +63,11 @@
         },
         {
             "type": "WEB",
-            "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2150768"
-        },
-        {
-            "type": "WEB",
-            "url": "https://security.gentoo.org/glsa/202309-15"
-        },
-        {
-            "type": "WEB",
             "url": "https://security.gentoo.org/glsa/202309-15"
         },
         {
             "type": "WEB",
             "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=29699"
-        },
-        {
-            "type": "WEB",
-            "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=29699"
-        },
-        {
-            "type": "WEB",
-            "url": "https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git%3Bh=5c831a3c7f3ca98d6aba1200353311e1a1f84c70"
         },
         {
             "type": "WEB",
@@ -75,7 +79,7 @@
         "sources": [
             {
                 "id": "CVE-2022-4285",
-                "imported": "2026-11-21T06:44:04.524Z",
+                "imported": "2026-12-02T20:36:47.383Z",
                 "modified": "2026-06-17T05:20:29.197Z",
                 "published": "2023-01-27T18:15:15.977Z",
                 "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2022-4285",
