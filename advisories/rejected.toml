@@ -2788,3 +2788,45 @@ reason = "Affects Qt Network's HTTP/2 client handling; these packages do not shi
 aliases = ["EUVD-2026-124396", "GHSA-qm3v-vpq6-gc2v"]
 packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
 reason = "Affects QXmlSimpleReader in Qt XML (Qt 5) and the Qt 5 Core Compatibility APIs module (Qt 6); these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2021-23839]
+aliases = ["GHSA-rh82-fhxg-rxx8", "EUVD-2021-10767"]
+packages = ["Openresty_jll"]
+reason = "The affected OpenSSL server configuration requires SSLv2 support, which the matching OpenResty artifacts do not compile. Reviewed in #685."
+
+[CVE-2022-37434]
+packages = ["Openresty_jll"]
+reason = "OpenResty_jll does not ship the affected inflateGetHeader API. Reviewed in #685."
+
+[CVE-2023-44487]
+packages = ["Openresty_jll"]
+reason = "OpenResty_jll does not ship the nginx HTTP/2 module. Reviewed in #685."
+
+[CVE-2023-45853]
+packages = ["GCCBootstrap_jll", "Openresty_jll", "Zlib_jll"]
+reason = "The affected MiniZip writer is not built or shipped by these packages. Reviewed in #685."
+
+[CVE-2026-27171]
+aliases = ["GHSA-h858-mf2m-8jf4", "EUVD-2026-8063"]
+packages = ["fmusim_jll"]
+reason = "fmusim_jll does not redistribute the affected zlib CRC combination implementation; its earlier releases resolve Zlib_jll separately. Reviewed in #685."
+
+[CVE-2026-85091]
+aliases = ["GHSA-g5fp-32jq-cfw2", "EUVD-2026-70301"]
+packages = ["Openresty_jll", "fmusim_jll"]
+reason = "OpenResty_jll does not link the affected gzip-writer code or ship a separate libz. fmusim_jll does not build or redistribute that code; its older releases resolve Zlib_jll separately. Reviewed in #685."
+
+[CVE-2026-89157]
+aliases = ["GHSA-797w-fgfq-r75v", "EUVD-2026-75943"]
+packages = ["Openresty_jll"]
+reason = "The affected PCRE2 pattern-conversion API is not linked, and the release bundling PCRE2 is 64-bit only. Reviewed in #685."
+
+[CVE-2026-89158]
+aliases = ["GHSA-9v67-x694-f2jr", "EUVD-2026-75944"]
+packages = ["Openresty_jll"]
+reason = "The affected combination requires a 32-bit platform and the 32-bit code-unit PCRE2 library; OpenResty_jll builds PCRE2 for x86_64 and uses 8-bit code units. Reviewed in #685."
+
+[CVE-2026-89162]
+aliases = ["GHSA-mv4q-849q-vg78", "EUVD-2026-75947"]
+packages = ["Openresty_jll"]
+reason = "OpenResty_jll does not ship the affected PCRE2 serialization API. Reviewed in #685."
