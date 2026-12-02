@@ -1873,3 +1873,7 @@ reason = "The affected OpenSSL code is QUIC-only; Openresty does not enable HTTP
 aliases = ["EUVD-2026-140417"]
 packages = ["AppBundler"]
 reason = "AppBundler uses its pinned OpenSSL CLI only for MSIX certificate operations, which do not use the affected AES-SIV API."
+
+[CVE-2026-111497]
+packages = ["Arrow_jll"]
+reason = "Arrow_jll does not vendor Brotli: it is built with ARROW_WITH_BROTLI against the separate brotli_jll dependency, which carries this advisory itself. Reviewed in #419."
