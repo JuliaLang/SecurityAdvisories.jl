@@ -1,0 +1,140 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1977",
+    "modified": "2026-12-02T16:33:08.594Z",
+    "published": "2026-12-02T16:33:08.594Z",
+    "upstream": [
+        "CVE-2025-11081",
+        "GHSA-q5cj-48g5-f774",
+        "EUVD-2025-31443"
+    ],
+    "summary": "A vulnerability was detected in GNU Binutils 2.45. This issue affects the function...",
+    "details": "A vulnerability was detected in GNU Binutils 2.45. This issue affects the function `dump_dwarf_section` of the file `binutils/objdump.c`. Performing manipulation results in out-of-bounds read. The attack is only possible with local access. The exploit is now public and may be used. The patch is named f87a66db645caf8cc0e6fc87b0c28c78a38af59b. It is suggested to install a patch to address this issue.",
+    "severity": [
+        {
+            "type": "CVSS_V2",
+            "score": "AV:L/AC:L/Au:S/C:N/I:N/A:P",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+            "source": "NVD"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "2.45.0+0"
+                        },
+                        {
+                            "fixed": "2.46.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Binutils_jll",
+                "purl": "pkg:julia/Binutils_jll?uuid=489e263e-5428-50b0-a723-147a141b401e"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-q5cj-48g5-f774"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/user-attachments/files/20623354/hdf5_crash_3.txt"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-11081"
+        },
+        {
+            "type": "WEB",
+            "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=33406"
+        },
+        {
+            "type": "WEB",
+            "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=33406#c2"
+        },
+        {
+            "type": "WEB",
+            "url": "https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;h=f87a66db645caf8cc0e6fc87b0c28c78a38af59b"
+        },
+        {
+            "type": "WEB",
+            "url": "https://vuldb.com/?ctiid.326122"
+        },
+        {
+            "type": "WEB",
+            "url": "https://vuldb.com/?id.326122"
+        },
+        {
+            "type": "WEB",
+            "url": "https://vuldb.com/?submit.661275"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.gnu.org"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.gnu.org/"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2025-11081",
+                "imported": "2026-12-02T14:57:16.200Z",
+                "modified": "2026-10-09T10:10:00.193Z",
+                "published": "2025-09-27T22:15:32.430Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2025-11081",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-11081",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "gnu:binutils": [
+                        "= 2.45"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-q5cj-48g5-f774",
+                "imported": "2026-12-02T14:57:30.676Z",
+                "modified": "2025-09-28T00:30:15Z",
+                "published": "2025-09-28T00:30:14Z",
+                "url": "https://api.github.com/advisories/GHSA-q5cj-48g5-f774",
+                "html_url": "https://github.com/advisories/GHSA-q5cj-48g5-f774"
+            },
+            {
+                "id": "EUVD-2025-31443",
+                "imported": "2026-12-02T14:57:18.367Z",
+                "modified": "2025-09-29T19:36:47Z",
+                "published": "2025-09-27T22:02:08Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2025-31443",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-31443",
+                "affected": {
+                    "GNU:Binutils": [
+                        "2.45"
+                    ]
+                }
+            }
+        ]
+    }
+}

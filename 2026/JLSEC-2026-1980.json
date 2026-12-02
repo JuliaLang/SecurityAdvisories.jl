@@ -1,0 +1,130 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1980",
+    "modified": "2026-12-02T16:33:08.594Z",
+    "published": "2026-12-02T16:33:08.594Z",
+    "upstream": [
+        "CVE-2025-1151",
+        "GHSA-48g3-p48m-mx96",
+        "EUVD-2025-2026"
+    ],
+    "summary": "GNU ld can leak memory while processing quoted names in linker scripts",
+    "details": "GNU ld can leak memory while processing quoted names in linker scripts.\n\nThe affected lexer allocation is present in Binutils 2.38 and 2.41. Binutils_jll 2.38.0+3, 2.38.0+4, and 2.41.1 ship GNU ld. The intervening native builds and native releases from 2.43.0+0 do not ship GNU ld.",
+    "severity": [
+        {
+            "type": "CVSS_V2",
+            "score": "AV:N/AC:H/Au:N/C:N/I:N/A:P",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:N/A:L",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:P/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "2.39.0+0"
+                        },
+                        {
+                            "introduced": "2.41.1"
+                        },
+                        {
+                            "fixed": "2.43.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Binutils_jll",
+                "purl": "pkg:julia/Binutils_jll?uuid=489e263e-5428-50b0-a723-147a141b401e"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-48g3-p48m-mx96"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-1151"
+        },
+        {
+            "type": "WEB",
+            "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=32576"
+        },
+        {
+            "type": "WEB",
+            "url": "https://vuldb.com/?ctiid.295055"
+        },
+        {
+            "type": "WEB",
+            "url": "https://vuldb.com/?id.295055"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.gnu.org"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.gnu.org/"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2025-1151",
+                "imported": "2026-12-02T14:57:16.187Z",
+                "modified": "2026-06-17T08:38:28.353Z",
+                "published": "2025-02-10T17:15:18.713Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2025-1151",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-1151",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "gnu:binutils": [
+                        "= 2.43"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-48g3-p48m-mx96",
+                "imported": "2026-12-02T14:57:22.560Z",
+                "modified": "2025-02-10T18:30:55Z",
+                "published": "2025-02-10T18:30:47Z",
+                "url": "https://api.github.com/advisories/GHSA-48g3-p48m-mx96",
+                "html_url": "https://github.com/advisories/GHSA-48g3-p48m-mx96"
+            },
+            {
+                "id": "EUVD-2025-2026",
+                "imported": "2026-12-02T14:57:18.369Z",
+                "modified": "2025-02-12T15:47:36Z",
+                "published": "2025-02-10T17:00:10Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2025-2026",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-2026",
+                "affected": {
+                    "GNU:Binutils": [
+                        "2.43"
+                    ]
+                }
+            }
+        ]
+    }
+}

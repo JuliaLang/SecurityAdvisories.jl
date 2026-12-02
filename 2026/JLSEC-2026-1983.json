@@ -1,0 +1,146 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1983",
+    "modified": "2026-12-02T16:33:08.594Z",
+    "published": "2026-12-02T16:33:08.594Z",
+    "upstream": [
+        "CVE-2025-3198",
+        "GHSA-4m4r-j72q-7w52",
+        "EUVD-2025-9672"
+    ],
+    "summary": "A vulnerability has been found in GNU Binutils 2.43/2.44 and classified as problematic. Affected...",
+    "details": "A vulnerability has been found in GNU Binutils 2.43/2.44 and classified as problematic. Affected by this vulnerability is the function `display_info` of the file `binutils/bucomm.c` of the component objdump. The manipulation leads to memory leak. An attack has to be approached locally. The exploit has been disclosed to the public and may be used. The patch is named ba6ad3a18cb26b79e0e3b84c39f707535bbc344d. It is recommended to apply a patch to fix this issue.",
+    "severity": [
+        {
+            "type": "CVSS_V2",
+            "score": "AV:L/AC:L/Au:S/C:N/I:N/A:P",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+            "source": "NVD"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "2.43.0+0"
+                        },
+                        {
+                            "fixed": "2.45.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Binutils_jll",
+                "purl": "pkg:julia/Binutils_jll?uuid=489e263e-5428-50b0-a723-147a141b401e"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://cert-portal.siemens.com/productcert/html/ssa-082556.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://cert-portal.siemens.com/productcert/html/ssa-265688.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-4m4r-j72q-7w52"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-3198"
+        },
+        {
+            "type": "WEB",
+            "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=32716"
+        },
+        {
+            "type": "WEB",
+            "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=32716#c0"
+        },
+        {
+            "type": "WEB",
+            "url": "https://sourceware.org/git/gitweb.cgi?p=binutils-gdb.git;h=ba6ad3a18cb26b79e0e3b84c39f707535bbc344d"
+        },
+        {
+            "type": "WEB",
+            "url": "https://vuldb.com/?ctiid.303151"
+        },
+        {
+            "type": "WEB",
+            "url": "https://vuldb.com/?id.303151"
+        },
+        {
+            "type": "WEB",
+            "url": "https://vuldb.com/?submit.545773"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.gnu.org"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.gnu.org/"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2025-3198",
+                "imported": "2026-12-02T14:57:16.195Z",
+                "modified": "2026-10-15T02:18:04.430Z",
+                "published": "2025-04-04T02:15:18.803Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2025-3198",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-3198",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "gnu:binutils": [
+                        "= 2.43",
+                        "= 2.44"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-4m4r-j72q-7w52",
+                "imported": "2026-12-02T14:57:29.621Z",
+                "modified": "2026-05-12T15:31:58Z",
+                "published": "2025-04-04T03:30:20Z",
+                "url": "https://api.github.com/advisories/GHSA-4m4r-j72q-7w52",
+                "html_url": "https://github.com/advisories/GHSA-4m4r-j72q-7w52"
+            },
+            {
+                "id": "EUVD-2025-9672",
+                "imported": "2026-12-02T14:57:18.366Z",
+                "modified": "2026-10-15T01:02:00Z",
+                "published": "2025-04-04T01:31:08Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2025-9672",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-9672",
+                "affected": {
+                    "GNU:Binutils": [
+                        "2.43",
+                        "2.44"
+                    ]
+                }
+            }
+        ]
+    }
+}
