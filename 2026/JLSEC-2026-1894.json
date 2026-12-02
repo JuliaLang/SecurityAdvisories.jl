@@ -1,0 +1,94 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1894",
+    "modified": "2026-12-02T14:32:56.182Z",
+    "published": "2026-12-02T14:32:56.182Z",
+    "upstream": [
+        "CVE-2026-97731",
+        "GHSA-r7wh-x6rf-8g63",
+        "EUVD-2026-86510"
+    ],
+    "summary": "MinIO through 7aac2a2 does not verify that every x-amz-* header present on a request also appears...",
+    "details": "MinIO through 7aac2a2 does not verify that every x-amz-* header present on a request also appears in the client-supplied X-Amz-SignedHeaders list. extractSignedHeaders() in `cmd/signature-v4-utils.go` iterates only the claimed list and never enumerates the headers that actually arrived, and thus a header that arrives unsigned is neither hashed into the canonical request nor rejected. Because `cmd/api-router.go` dispatches CopyObject on the presence of x-amz-copy-source alone, the holder of a presigned PUT URL scoped to a single object can add that header to the unmodified URL and cause a server-side copy, executed as the signer, of any object the signing key can read. A grant to write one object becomes a read of every bucket that key can reach. Amazon S3 rejects the equivalent request with HTTP 403 AccessDenied. The minio/minio GitHub repository was archived in April 2026; pgsty/silo before 1233254 is also affected.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:L/A:N",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "minio_jll",
+                "purl": "pkg:julia/minio_jll?uuid=ad83bbfc-c153-533a-bb97-700a7db721e0"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-r7wh-x6rf-8g63"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/pgsty/silo/commit/1233254309b15571f101b2b26d531951ceaeef1e"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97731"
+        },
+        {
+            "type": "WEB",
+            "url": "https://silo.pgsty.com/about/security-advisories/#sn-2026-011"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-97731",
+                "imported": "2026-11-21T06:09:28.630Z",
+                "modified": "2026-09-30T17:23:08.953Z",
+                "published": "2026-09-25T03:16:59.697Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-97731",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-97731",
+                "database_specific": {
+                    "status": "Awaiting Analysis"
+                }
+            },
+            {
+                "id": "GHSA-r7wh-x6rf-8g63",
+                "imported": "2026-11-21T06:10:50.532Z",
+                "modified": "2026-09-25T03:31:07Z",
+                "published": "2026-09-25T03:31:01Z",
+                "url": "https://api.github.com/advisories/GHSA-r7wh-x6rf-8g63",
+                "html_url": "https://github.com/advisories/GHSA-r7wh-x6rf-8g63"
+            },
+            {
+                "id": "EUVD-2026-86510",
+                "imported": "2026-11-21T06:09:09.549Z",
+                "modified": "2026-09-25T15:22:53Z",
+                "published": "2026-09-25T03:07:30Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-86510",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-86510",
+                "affected": {
+                    "minio:minio": [
+                        "0 ≤7aac2a2c5b7c882e68c1ce017d8256be2feea27f"
+                    ]
+                }
+            }
+        ]
+    }
+}

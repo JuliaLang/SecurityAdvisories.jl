@@ -1,0 +1,125 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1831",
+    "modified": "2026-12-02T14:32:56.182Z",
+    "published": "2026-12-02T14:32:56.182Z",
+    "upstream": [
+        "CVE-2024-36107",
+        "GHSA-95fr-cm4m-q5p9",
+        "EUVD-2024-1541"
+    ],
+    "summary": "MinIO information disclosure vulnerability",
+    "details": "### Impact\n\n[If-Modified-Since](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Modified-Since)\n[If-Unmodified-Since](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Unmodified-Since)\n\nHeaders when used with anonymous requests by sending a random object name requests you can figure\nout if the object exists or not on the server on a specific bucket and also gain access to some amount of\ninformation such as\n\n```\nLast-Modified (of the latest version)\nEtag (of the latest version) \nx-amz-version-id (of the latest version)\nExpires (metadata value of the latest version)\nCache-Control (metadata value of the latest version)\n```\n\nThis conditional check was being honored before validating if the anonymous\naccess is indeed allowed on the metadata of an object.\n\n### Patches\n\nYes this issue has been already fixed in\n\n```\ncommit e0fe7cc391724fc5baa85b45508f425020fe4272 (HEAD -> master, origin/master)\nAuthor: Harshavardhana <harsha@minio.io>\nDate:   Mon May 27 12:17:46 2024 -0700\n\n    fix: information disclosure bug in preconditions GET (#19810)\n    \n    precondition check was being honored before, validating\n    if anonymous access is allowed on the metadata of an\n    object, leading to metadata disclosure of the following\n    headers.\n    \n    ```\n    Last-Modified\n    Etag\n    x-amz-version-id\n    Expires:\n    Cache-Control:\n    ```\n    \n    although the information presented is minimal in nature,\n    and of opaque nature. It still simply discloses that an\n    object by a specific name exists or not without even having\n    enough permissions.\n```\n\nUsers must upgrade to RELEASE.2024-05-27T19-17-46Z for the fix\n\n### Workarounds\n\nThere are no workarounds.\n\n### References\n\nRefer to the pull request #19810 for more information on the fix.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "2.0.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "minio_jll",
+                "purl": "pkg:julia/minio_jll?uuid=ad83bbfc-c153-533a-bb97-700a7db721e0"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Modified-Since"
+        },
+        {
+            "type": "WEB",
+            "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/If-Unmodified-Since"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-95fr-cm4m-q5p9"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/minio/minio/commit/e0fe7cc391724fc5baa85b45508f425020fe4272"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/minio/minio/pull/19810"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/minio/minio/security/advisories/GHSA-95fr-cm4m-q5p9"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-36107"
+        }
+    ],
+    "credits": [
+        {
+            "name": "shtripat",
+            "contact": [
+                "https://github.com/shtripat"
+            ],
+            "type": "REMEDIATION_VERIFIER"
+        },
+        {
+            "name": "stefansundin",
+            "contact": [
+                "https://github.com/stefansundin"
+            ],
+            "type": "REPORTER"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2024-36107",
+                "imported": "2026-11-21T06:11:21.584Z",
+                "modified": "2026-06-17T07:36:07.167Z",
+                "published": "2024-05-28T19:15:10.687Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2024-36107",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2024-36107",
+                "database_specific": {
+                    "status": "Deferred"
+                }
+            },
+            {
+                "id": "GHSA-95fr-cm4m-q5p9",
+                "imported": "2026-11-21T06:10:44.468Z",
+                "modified": "2024-05-29T18:37:15Z",
+                "published": "2024-05-29T18:37:14Z",
+                "url": "https://api.github.com/advisories/GHSA-95fr-cm4m-q5p9",
+                "html_url": "https://github.com/advisories/GHSA-95fr-cm4m-q5p9"
+            },
+            {
+                "id": "EUVD-2024-1541",
+                "imported": "2026-11-21T06:09:09.685Z",
+                "modified": "2024-09-03T15:28:54Z",
+                "published": "2024-05-28T18:50:51Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2024-1541",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2024-1541",
+                "affected": {
+                    "minio:minio": [
+                        "< RELEASE.2024-05-27T19-17-46Z"
+                    ]
+                }
+            }
+        ]
+    }
+}

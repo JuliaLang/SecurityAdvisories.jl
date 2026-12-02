@@ -1,0 +1,63 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1875",
+    "modified": "2026-12-02T14:32:56.182Z",
+    "published": "2026-12-02T14:32:56.182Z",
+    "upstream": [
+        "CVE-2026-51400"
+    ],
+    "details": "An issue in Vim Project v9.2.0389 and earlier allows a local attacker to execute arbitrary code via the `vms_fixfilename()` function within file `vim/src/os_vms.c`",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Vim_jll",
+                "purl": "pkg:julia/Vim_jll?uuid=1e82aed4-b73c-514c-b6b0-721e3fbe9c02"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://gist.github.com/jiejiaodedengdai/ff5d34a523167e09b7d8330cc9f5d4e5#file-vim-os_vms-cves-md"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-51400",
+                "imported": "2026-12-02T14:11:18.594Z",
+                "modified": "2026-10-24T16:10:00.153Z",
+                "published": "2026-08-04T21:16:36.433Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-51400",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-51400",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "vim:vim": [
+                        "<= 9.2.0389"
+                    ]
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,85 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1842",
+    "modified": "2026-12-02T14:32:56.182Z",
+    "published": "2026-12-02T14:32:56.182Z",
+    "upstream": [
+        "CVE-2025-29768",
+        "EUVD-2025-6366"
+    ],
+    "details": "Vim, a text editor, is vulnerable to potential data loss with zip.vim and special crafted zip files in versions prior to 9.1.1198. The impact is medium because a user must be made to view such an archive with Vim and then press 'x' on such a strange filename. The issue has been fixed as of Vim patch v9.1.1198.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:N",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Vim_jll",
+                "purl": "pkg:julia/Vim_jll?uuid=1e82aed4-b73c-514c-b6b0-721e3fbe9c02"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/vim/vim/commit/f209dcd3defb95bae21b2740910e6aa7bb940531"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/vim/vim/security/advisories/GHSA-693p-m996-3rmf"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20250502-0001/"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2025-29768",
+                "imported": "2026-12-02T14:11:18.547Z",
+                "modified": "2026-06-17T09:05:38.240Z",
+                "published": "2025-03-13T17:15:37.623Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2025-29768",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-29768",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "vim:vim": [
+                        "< 9.1.1198"
+                    ]
+                }
+            },
+            {
+                "id": "EUVD-2025-6366",
+                "imported": "2026-12-02T14:11:20.033Z",
+                "modified": "2025-05-02T23:03:03Z",
+                "published": "2025-03-13T17:04:56Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2025-6366",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-6366",
+                "affected": {
+                    "vim:vim": [
+                        "< 9.1.1198"
+                    ]
+                }
+            }
+        ]
+    }
+}

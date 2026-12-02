@@ -1,0 +1,89 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1855",
+    "modified": "2026-12-02T14:32:56.182Z",
+    "published": "2026-12-02T14:32:56.182Z",
+    "upstream": [
+        "CVE-2026-28421",
+        "EUVD-2026-9089"
+    ],
+    "details": "Vim is an open source, command line text editor. Versions prior to 9.2.0077 have a heap-buffer-overflow and a segmentation fault (SEGV) exist in Vim's swap file recovery logic. Both are caused by unvalidated fields read from crafted pointer blocks within a swap file. Version 9.2.0077 fixes the issue.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Vim_jll",
+                "purl": "pkg:julia/Vim_jll?uuid=1e82aed4-b73c-514c-b6b0-721e3fbe9c02"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "http://www.openwall.com/lists/oss-security/2026/02/27/10"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/vim/vim/commit/65c1a143c331c886dc28"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/vim/vim/releases/tag/v9.2.0077"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/vim/vim/security/advisories/GHSA-r2gw-2x48-jj5p"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-28421",
+                "imported": "2026-12-02T14:11:18.561Z",
+                "modified": "2026-06-17T10:28:35.523Z",
+                "published": "2026-02-27T22:16:25.493Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-28421",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-28421",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "vim:vim": [
+                        "< 9.2.0077"
+                    ]
+                }
+            },
+            {
+                "id": "EUVD-2026-9089",
+                "imported": "2026-12-02T14:11:20.014Z",
+                "modified": "2026-05-28T13:27:22Z",
+                "published": "2026-02-27T22:06:34Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-9089",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-9089",
+                "affected": {
+                    "vim:vim": [
+                        "< 9.2.0077"
+                    ]
+                }
+            }
+        ]
+    }
+}

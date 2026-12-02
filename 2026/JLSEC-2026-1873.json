@@ -1,0 +1,134 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1873",
+    "modified": "2026-12-02T14:32:56.182Z",
+    "published": "2026-12-02T14:32:56.182Z",
+    "upstream": [
+        "CVE-2026-47162",
+        "EUVD-2026-36281"
+    ],
+    "details": "Vim is an open source, command line text editor. Prior to version 9.2.0495, a Vimscript code injection vulnerability exists in s:NetrwBookHistSave() in the netrw plugin (`runtime/pack/dist/opt/netrw/autoload/netrw.vim`) when serializing browsed directory paths to the history file ~`/.vim/.netrwhist`. A directory name derived from the filesystem is interpolated into a single-quoted Vimscript string literal without escaping embedded single quotes, allowing a crafted directory name to break out of the string context and execute arbitrary Vimscript, including shell commands via system() and :!, the next time the history file is sourced. This issue has been patched in version 9.2.0495.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+            "source": "NVD"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:A/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Vim_jll",
+                "purl": "pkg:julia/Vim_jll?uuid=1e82aed4-b73c-514c-b6b0-721e3fbe9c02"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://access.redhat.com/errata/RHSA-2026:38509"
+        },
+        {
+            "type": "WEB",
+            "url": "https://access.redhat.com/errata/RHSA-2026:38510"
+        },
+        {
+            "type": "WEB",
+            "url": "https://access.redhat.com/errata/RHSA-2026:38511"
+        },
+        {
+            "type": "WEB",
+            "url": "https://access.redhat.com/errata/RHSA-2026:53371"
+        },
+        {
+            "type": "WEB",
+            "url": "https://access.redhat.com/errata/RHSA-2026:54769"
+        },
+        {
+            "type": "WEB",
+            "url": "https://access.redhat.com/errata/RHSA-2026:55431"
+        },
+        {
+            "type": "WEB",
+            "url": "https://access.redhat.com/errata/RHSA-2026:58981"
+        },
+        {
+            "type": "WEB",
+            "url": "https://access.redhat.com/errata/RHSA-2026:68711"
+        },
+        {
+            "type": "WEB",
+            "url": "https://access.redhat.com/security/cve/CVE-2026-47162"
+        },
+        {
+            "type": "WEB",
+            "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2487964"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/vim/vim/commit/f08ab2f4d7d2947c8dd6c179ae08ee6146a2694b"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/vim/vim/releases/tag/v9.2.0495"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/vim/vim/security/advisories/GHSA-crm5-rh6j-2c7c"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.access.redhat.com/data/csaf/v2/vex/2026/cve-2026-47162.json"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-47162",
+                "imported": "2026-12-02T14:11:18.573Z",
+                "modified": "2026-09-18T13:18:28.190Z",
+                "published": "2026-06-11T19:16:44.160Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-47162",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-47162",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "vim:vim": [
+                        "< 9.2.0495"
+                    ]
+                }
+            },
+            {
+                "id": "EUVD-2026-36281",
+                "imported": "2026-12-02T14:11:19.979Z",
+                "modified": "2026-09-18T12:04:49Z",
+                "published": "2026-06-11T18:32:14Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-36281",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-36281",
+                "affected": {
+                    "vim:vim": [
+                        "< 9.2.0495"
+                    ]
+                }
+            }
+        ]
+    }
+}

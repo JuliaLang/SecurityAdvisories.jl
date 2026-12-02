@@ -1,0 +1,90 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1889",
+    "modified": "2026-12-02T14:32:56.182Z",
+    "published": "2026-12-02T14:32:56.182Z",
+    "upstream": [
+        "CVE-2026-73072",
+        "EUVD-2026-56226"
+    ],
+    "details": "Vim is an open source, command line text editor. Prior to 9.2.0846, `set_sofo()` in `src/spellfile.c` reuses `sl_sal_first`[] without resetting values left by `set_sal_first()`, so a crafted spell file containing an `SN_SAL` section before an `SN_SOFO` section causes under-counted mapping lists and attacker-influenced writes beyond a heap allocation. This issue is fixed in version 9.2.0846.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:H/I:H/A:H",
+            "source": "NVD"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Vim_jll",
+                "purl": "pkg:julia/Vim_jll?uuid=1e82aed4-b73c-514c-b6b0-721e3fbe9c02"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/vim/vim/commit/05c41c922309c7a11b6ec2f124be66551c90d66a"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/vim/vim/releases/tag/v9.2.0846"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/vim/vim/security/advisories/GHSA-9jqx-hgpr-6v64"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-73072",
+                "imported": "2026-12-02T14:11:18.599Z",
+                "modified": "2026-10-06T20:09:32.680Z",
+                "published": "2026-08-11T16:17:38.553Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-73072",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-73072",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "vim:vim": [
+                        "< 9.2.0846"
+                    ]
+                }
+            },
+            {
+                "id": "EUVD-2026-56226",
+                "imported": "2026-12-02T14:11:19.981Z",
+                "modified": "2026-09-17T18:43:35Z",
+                "published": "2026-08-11T15:31:35Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-56226",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-56226",
+                "affected": {
+                    "vim:vim": [
+                        "< 9.2.0846"
+                    ]
+                }
+            }
+        ]
+    }
+}
