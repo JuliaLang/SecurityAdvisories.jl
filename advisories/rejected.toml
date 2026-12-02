@@ -3,6 +3,146 @@
 # id, with optional `aliases`, `packages`, and `reason` fields; a rejection only
 # applies to the packages it lists. See CONTRIBUTING.md for details.
 
+[CVE-2022-45703]
+packages = ["GCCBootstrap_jll"]
+reason = "The .gdb_index regression is absent from the shipped 2.29.1 and 2.38 sources and fixed in 2.43.1. Reviewed in #455."
+
+[CVE-2022-47673]
+packages = ["Binutils_jll", "GCCBootstrap_jll"]
+reason = "Affects the Alpha/VMS BFD backend, absent from the relevant Binutils_jll and GCCBootstrap_jll artifacts. Reviewed in #455."
+
+[CVE-2022-47695]
+packages = ["Binutils_jll", "GCCBootstrap_jll"]
+reason = "The reported objdump failure requires the Mach-O BFD backend, absent from the relevant Binutils_jll and GCCBootstrap_jll artifacts. Reviewed in #455."
+
+[CVE-2022-47696]
+packages = ["Binutils_jll", "GCCBootstrap_jll"]
+reason = "The reported objdump failure requires the Mach-O BFD backend, absent from the relevant Binutils_jll and GCCBootstrap_jll artifacts. Reviewed in #455."
+
+[CVE-2023-25584]
+packages = ["Binutils_jll", "GCCBootstrap_jll"]
+reason = "Affects the Alpha/VMS BFD backend, absent from the relevant Binutils_jll and GCCBootstrap_jll artifacts. Reviewed in #455."
+
+[CVE-2025-11082]
+aliases = ["GHSA-4whc-3xqp-jprr", "EUVD-2025-31442"]
+packages = ["Binutils_jll"]
+reason = "The affected .eh_frame parser is called only from ELF linking code; the reported Binutils_jll 2.45 release disables GNU ld. Reviewed in #455."
+
+[CVE-2025-11495]
+aliases = ["GHSA-q93h-5j3x-2h4v", "EUVD-2025-33282"]
+packages = ["Binutils_jll"]
+reason = "The fix changes x86 ELF TLS relocation during linking; the reported Binutils_jll 2.45 release disables GNU ld. Reviewed in #455."
+
+[CVE-2025-11412]
+aliases = ["GHSA-fw6m-h9wv-4759", "EUVD-2025-31867"]
+packages = ["Binutils_jll"]
+reason = "Affects ELF linker garbage collection; the Binutils_jll 2.45 release corresponding to the reported version disables GNU ld. Reviewed in #455."
+
+[CVE-2025-11413]
+aliases = ["GHSA-w337-wphv-g4vh", "EUVD-2025-31864"]
+packages = ["Binutils_jll"]
+reason = "Affects the ELF linker symbol table; the Binutils_jll 2.45 release corresponding to the reported version disables GNU ld. Reviewed in #455."
+
+[CVE-2025-11414]
+aliases = ["GHSA-77mm-f2xg-rwg2", "EUVD-2025-31869"]
+packages = ["Binutils_jll"]
+reason = "Affects the ELF linker hash table; the Binutils_jll 2.45 release corresponding to the reported version disables GNU ld. Reviewed in #455."
+
+[CVE-2025-1148]
+aliases = ["GHSA-gqj6-fppc-vr34", "EUVD-2025-2023"]
+packages = ["Binutils_jll"]
+reason = "Affects the GNU ld executable; the Binutils_jll recipe for Binutils 2.43 builds with --disable-ld. Reviewed in #455."
+
+[CVE-2025-11494]
+aliases = ["GHSA-g3q3-pmmg-p6p8", "EUVD-2025-33284"]
+packages = ["Binutils_jll"]
+reason = "Affects x86 ELF linker layout; the Binutils_jll 2.45 release corresponding to the reported version disables GNU ld. Reviewed in #455."
+
+[CVE-2025-1153]
+aliases = ["GHSA-3frg-24qp-xxv2", "EUVD-2025-2028"]
+packages = ["Binutils_jll"]
+reason = "The fix changes only GNU ld emulation scripts; the Binutils_jll 2.43 and 2.44 releases corresponding to the reported versions disable GNU ld. Reviewed in #455."
+
+[CVE-2025-1176]
+aliases = ["GHSA-9373-29x4-fjwq", "EUVD-2025-2050"]
+packages = ["Binutils_jll"]
+reason = "Affects ELF linker garbage collection; the Binutils_jll 2.43 release corresponding to the reported version disables GNU ld. Reviewed in #455."
+
+[CVE-2025-1178]
+aliases = ["GHSA-6cwx-2fwm-4jvm", "EUVD-2025-2052"]
+packages = ["Binutils_jll"]
+reason = "Affects dynamic relocation generation during linking; the Binutils_jll 2.43 release corresponding to the reported version disables GNU ld. Reviewed in #455."
+
+[CVE-2025-1180]
+aliases = ["GHSA-jr58-4685-v24f", "EUVD-2025-2054"]
+packages = ["Binutils_jll"]
+reason = "Affects GNU ld's ELF exception-frame writing path; the Binutils_jll 2.43 release corresponding to the reported version disables GNU ld. Reviewed in #455."
+
+[CVE-2025-1181]
+aliases = ["GHSA-pm93-pg55-r2jm", "EUVD-2025-2055"]
+packages = ["Binutils_jll"]
+reason = "Affects ELF linker garbage collection; the Binutils_jll 2.43 release corresponding to the reported version disables GNU ld. Reviewed in #455."
+
+[CVE-2025-1182]
+aliases = ["GHSA-86cq-pffv-q5h2", "EUVD-2025-2056"]
+packages = ["Binutils_jll"]
+reason = "Affects GNU ld's ELF relocation processing; the Binutils_jll 2.43 release corresponding to the reported version disables GNU ld. Reviewed in #455."
+
+[CVE-2025-11840]
+aliases = ["GHSA-jp92-pqpq-f69p", "EUVD-2025-34771"]
+packages = ["Binutils_jll"]
+reason = "Affects ldmisc.c in the GNU ld executable; the Binutils_jll recipe for Binutils 2.45 builds with --disable-ld. Reviewed in #455."
+
+[CVE-2026-90803]
+aliases = ["GHSA-fw55-q7rw-84f9", "EUVD-2026-77633"]
+packages = ["Binutils_jll"]
+reason = "Affects GNU ld's x86-64 ELF relocation processing; the Binutils_jll 2.47 release corresponding to the reported version disables GNU ld. Reviewed in #455."
+
+[CVE-2026-90828]
+aliases = ["GHSA-fx9g-rhcq-63jg", "EUVD-2026-78171"]
+packages = ["Binutils_jll"]
+reason = "Affects the GNU ld executable; the Binutils_jll recipe for Binutils 2.47 builds with --disable-ld. Reviewed in #455."
+
+[CVE-2026-91780]
+aliases = ["GHSA-9vhp-r9qm-xf9x", "EUVD-2026-78327"]
+packages = ["Binutils_jll"]
+reason = "Affects the ELF linker symbol table; the Binutils_jll 2.47 release corresponding to the reported version disables GNU ld. Reviewed in #455."
+
+[CVE-2026-91782]
+aliases = ["GHSA-vqfr-4h6g-3q8x", "EUVD-2026-78335"]
+packages = ["Binutils_jll"]
+reason = "Affects dynamic relocation allocation during linking; the Binutils_jll 2.47 release corresponding to the reported version disables GNU ld. Reviewed in #455."
+
+[CVE-2026-90802]
+aliases = ["GHSA-9587-j488-f7h3", "EUVD-2026-77632"]
+packages = ["Binutils_jll"]
+reason = "The reported Binutils 2.47 failure occurs when GNU ld attempts to append x86-64 ELF relocations during final linking. The corresponding Binutils_jll build disables GNU ld; the shipped utilities do not use that path. Reviewed in #455."
+
+[CVE-2026-90804]
+aliases = ["GHSA-45j6-5xqm-57mq", "EUVD-2026-77642"]
+packages = ["Binutils_jll"]
+reason = "The reported Binutils 2.47 failure occurs when GNU ld attempts to write linker-processed ELF exception frame data. The corresponding Binutils_jll build disables GNU ld; the shipped utilities do not use that path. Reviewed in #455."
+
+[CVE-2026-90829]
+aliases = ["GHSA-chxw-w34g-8w5c", "EUVD-2026-78212"]
+packages = ["Binutils_jll"]
+reason = "The reported Binutils 2.47 failure occurs when GNU ld attempts to resolve deferred ELF group signatures during linking, not ordinary ELF group copying. The corresponding Binutils_jll build disables GNU ld; the shipped utilities do not use that path. Reviewed in #455."
+
+[CVE-2026-90830]
+aliases = ["GHSA-4xpf-8h39-fxrf", "EUVD-2026-78215"]
+packages = ["Binutils_jll"]
+reason = "The reported Binutils 2.47 failure occurs when GNU ld attempts to write sections merged by the ELF linker. The corresponding Binutils_jll build disables GNU ld; the shipped utilities do not use that path. Reviewed in #455."
+
+[CVE-2026-90831]
+aliases = ["GHSA-fjw7-r654-jjmq", "EUVD-2026-78216"]
+packages = ["Binutils_jll"]
+reason = "The reported Binutils 2.47 failure occurs when GNU ld attempts to remove dynamic string table references while processing ELF linker symbol visibility. The corresponding Binutils_jll build disables GNU ld; the shipped utilities do not use that path. Reviewed in #455."
+
+[CVE-2026-91779]
+aliases = ["GHSA-9ww6-c2m6-3277", "EUVD-2026-78325"]
+packages = ["Binutils_jll"]
+reason = "The reported Binutils 2.47 failure occurs when GNU ld attempts to translate ELF exception frame offsets during final linking. The corresponding Binutils_jll build disables GNU ld; the shipped utilities do not use that path. Reviewed in #455."
+
 [CVE-2018-20671]
 packages = ["GCCBootstrap_jll"]
 reason = "The Binutils 2.29.1 objdump delegates debug section allocation to BFD and does not use the section-size-plus-one allocation implicated in PR24005. The other artifacts ship Binutils 2.38, which includes the fix. Reviewed in #456."
@@ -1771,7 +1911,13 @@ aliases = ["GHSA-9xmv-j327-gw5g", "EUVD-2026-7768"]
 packages = ["XLA_Tools_jll"]
 reason = "Affects Keras HDF5 model loading in the Python layer, which is not shipped with the six standalone XLA tools that XLA_Tools_jll builds from TensorFlow 2.2.1 (XLA core plus the interpreter backend only). Reviewed in #615."
 
-# curl advisories rejected for builds that do not enable the affected features.
+[CVE-2021-4206]
+packages = ["Qemu_jll"]
+reason = "Affects the QXL display device; every Qemu_jll build (4.1.0 through 7.2.9) is configured without SPICE (no spice-server dependency; the 6.2.0 x86_64 binary reports 'spice support is disabled' and lacks QXL device properties), and QXL depends on SPICE. Qemu_static_jll is Linux user-mode only. Reviewed in #409."
+
+[CVE-2021-4207]
+packages = ["Qemu_jll"]
+reason = "Affects the QXL display device; every Qemu_jll build (4.1.0 through 7.2.9) is configured without SPICE (no spice-server dependency; the 6.2.0 x86_64 binary reports 'spice support is disabled' and lacks QXL device properties), and QXL depends on SPICE. Qemu_static_jll is Linux user-mode only. Reviewed in #409."
 
 [CVE-2026-107928]
 aliases = ["GHSA-4c9f-c4pg-phw4", "EUVD-2026-105357"]
@@ -2243,6 +2389,316 @@ aliases = ["EUVD-2026-126182", "GHSA-x4rw-337w-q28j"]
 packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
 reason = "Affects QXmlSimpleReader in Qt XML (Qt 5) and the Qt 5 Core Compatibility APIs module (Qt 6); these packages do not ship the affected component in the affected upstream versions."
 
+[CVE-2026-123706]
+aliases = ["EUVD-2026-137140", "GHSA-86fc-6w2r-x2rc"]
+packages = ["Qt65Compat_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt Declarative's VectorImage component in Qt Quick, which none of these packages ships."
+
+[CVE-2021-3497]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2021-3498]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2021-3522]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects ID3v2 tag handling in gst-plugins-base up to 1.18.3. GstPluginsBase_jll only ships 1.20.3, which includes the fix, and GStreamer_jll does not ship the Base tag library. Reviewed in #483."
+
+[CVE-2022-1920]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2022-1921]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the AVI demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2022-1922]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2022-1923]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2022-1924]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2022-1925]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska parser in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2022-2122]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2023-37327]
+aliases = ["EUVD-2023-41231", "GHSA-v4pv-qppv-w4xf"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the FLAC plugin in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2023-37328]
+aliases = ["EUVD-2023-41232", "GHSA-cvqg-h5hx-c2m4"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the PGS subtitle overlay decoder in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2023-40474]
+aliases = ["EUVD-2023-45045", "GHSA-j2wr-x8cm-vx8p"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MXF demuxer in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2023-40475]
+aliases = ["EUVD-2023-45046", "GHSA-r6qp-3cmm-v7xj"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MXF demuxer in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2023-40476]
+aliases = ["EUVD-2023-45047", "GHSA-jh94-w345-vcxj"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the H.265 codec parser in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2023-44429]
+aliases = ["EUVD-2023-48769", "GHSA-6f7w-hx2c-cxpj"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the AV1 codec parser in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2023-44446]
+aliases = ["EUVD-2023-48786", "GHSA-fvq3-q67w-ph83"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MXF demuxer in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2023-50186]
+aliases = ["EUVD-2023-55008", "GHSA-4rp4-77f3-px46"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the AV1 codec parser in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-0444]
+aliases = ["EUVD-2024-16239", "GHSA-35hr-69cj-v3x3"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the AV1 codec parser in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47537]
+aliases = ["EUVD-2024-42797"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47538]
+aliases = ["EUVD-2024-42798"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Vorbis decoder in gst-plugins-base. GStreamer_jll ships core only, and none of the GstPluginsBase_jll 1.20.3+0 artifacts ships the Vorbis decoder plugin. Reviewed in #483."
+
+[CVE-2024-47539]
+aliases = ["EUVD-2024-42799"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47540]
+aliases = ["EUVD-2024-42800"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47543]
+aliases = ["EUVD-2024-42803"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47544]
+aliases = ["EUVD-2024-42804"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47545]
+aliases = ["EUVD-2024-42805"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47546]
+aliases = ["EUVD-2024-42806"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47596]
+aliases = ["EUVD-2024-42815"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47597]
+aliases = ["EUVD-2024-42816"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47598]
+aliases = ["EUVD-2024-42817"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47599]
+aliases = ["EUVD-2024-42818"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the JPEG decoder in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47601]
+aliases = ["EUVD-2024-42820"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47602]
+aliases = ["EUVD-2024-42821"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47603]
+aliases = ["EUVD-2024-42822"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47613]
+aliases = ["EUVD-2024-42825"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the GdkPixbuf decoder in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47615]
+aliases = ["EUVD-2024-42826"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects Vorbis setup parsing in the gst-plugins-base Ogg demuxer. GStreamer_jll ships core only, and none of the GstPluginsBase_jll 1.20.3+0 artifacts ships the Ogg demuxer plugin. Reviewed in #483."
+
+[CVE-2024-47774]
+aliases = ["EUVD-2024-42832"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the AVI demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47775]
+aliases = ["EUVD-2024-42833"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the WAV parser in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47776]
+aliases = ["EUVD-2024-42834"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the WAV parser in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47777]
+aliases = ["EUVD-2024-42835"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the WAV parser in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47778]
+aliases = ["EUVD-2024-42836"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the WAV parser in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47834]
+aliases = ["EUVD-2024-42838"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2025-2759]
+aliases = ["EUVD-2025-16101", "GHSA-83gq-j832-3543"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the upstream GStreamer installer, which neither JLL ships. Reviewed in #483."
+
+[CVE-2025-3887]
+aliases = ["EUVD-2025-16092", "GHSA-vm2x-3jwq-mv8x"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the H.265 codec parser in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2025-47183]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2025-47219]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-111183]
+aliases = ["EUVD-2026-107395", "GHSA-62fg-53h6-6f68"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the RTP L16 depayloader in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-18295]
+aliases = ["EUVD-2026-63444", "GHSA-jfrx-5cmc-xpfv"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV moov recovery tool in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-18296]
+aliases = ["EUVD-2026-63445", "GHSA-3h9q-557w-x4r6"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV moov recovery tool in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-18298]
+aliases = ["EUVD-2026-63447", "GHSA-5gr2-2c8f-ph26"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the GdkPixbuf decoder in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-18299]
+aliases = ["EUVD-2026-63448", "GHSA-7xww-j5h2-23gh"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the RTP SBC depayloader in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-1940]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the WAV parser in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-2920]
+aliases = ["EUVD-2026-12113"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the ASF demuxer in gst-plugins-ugly, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-2922]
+aliases = ["EUVD-2026-12117"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the RealMedia demuxer in gst-plugins-ugly, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-2923]
+aliases = ["EUVD-2026-12119", "GHSA-52ch-r2h3-gxrq"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the DVB subtitle overlay in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-3081]
+aliases = ["EUVD-2026-12121", "GHSA-mr45-f8m3-hv65"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the H.266 codec parser in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-3082]
+aliases = ["EUVD-2026-12123", "GHSA-5377-m765-56mv"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the JPEG codec parser in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-3083]
+aliases = ["EUVD-2026-12125"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the RTP QDM2 depayloader in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-3084]
+aliases = ["EUVD-2026-12127"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the H.266 codec parser in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-3085]
+aliases = ["EUVD-2026-12129", "GHSA-8wvg-qc85-jr5c"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the RTP QDM2 depayloader in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-3086]
+aliases = ["EUVD-2026-12131"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the H.266 codec parser in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-5056]
+aliases = ["EUVD-2026-50497", "GHSA-w72g-mjg9-9cfg"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-73433]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the AVI demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-73434]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the AVI demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
 [CVE-2026-105946]
 aliases = ["EUVD-2026-110615", "GHSA-99v5-r742-mrm9"]
 packages = ["Qt65Compat_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
@@ -2337,3 +2793,857 @@ reason = "Affects Qt Network's HTTP/2 client handling; these packages do not shi
 aliases = ["EUVD-2026-124396", "GHSA-qm3v-vpq6-gc2v"]
 packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
 reason = "Affects QXmlSimpleReader in Qt XML (Qt 5) and the Qt 5 Core Compatibility APIs module (Qt 6); these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2025-71475]
+aliases = ["GHSA-jv46-q485-cvp4", "EUVD-2025-211377"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2025-71476]
+aliases = ["GHSA-r956-xxr7-xr8c", "EUVD-2025-211376"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-30754]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-52295]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-52296]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-52297]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-75141]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-75142]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-75145]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-75146]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "FFMPEG_jll and FFMPEG_nogpl_jll do not enable libxml2, which is required to build the DASH demuxer. FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-75147]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-96611]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-107660]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "FFMPEG_jll and FFMPEG_nogpl_jll do not build the Mbed TLS backend. FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-107675]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "FFMPEG_jll and FFMPEG_nogpl_jll do not build the libssh SFTP backend. FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-107676]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-107677]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-107678]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-107695]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-107696]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-107697]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-107698]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-120210]
+aliases = ["GHSA-437x-xcvf-w98c", "EUVD-2026-114731"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The IMF demuxer requires libxml2, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-120243]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-120244]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-120245]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-120246]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-120247]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125064]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125065]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125066]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125067]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125068]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125069]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125070]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125071]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125072]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125073]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125095]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125096]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125097]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125098]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125099]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125100]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125101]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125102]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125103]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125104]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125170]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125171]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125172]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125173]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125174]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125175]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125176]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125177]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125178]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125179]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125180]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125181]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125182]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125183]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125184]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125185]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125186]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125187]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125188]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125189]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125190]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125191]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125192]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125193]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125194]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125195]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125196]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125197]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125198]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125199]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125200]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125201]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125202]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125203]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125204]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125205]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125206]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125207]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125208]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125209]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125210]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125211]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125212]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125213]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125214]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125215]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125216]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125217]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125218]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125219]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125220]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125221]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125222]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125223]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125224]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125225]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125226]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125227]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125228]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125229]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125230]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125231]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125232]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125233]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125234]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125235]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125236]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125237]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125238]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125239]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125240]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125241]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125242]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125243]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125244]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125245]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125246]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125247]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125248]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125249]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125250]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125251]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125252]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125253]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125254]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125255]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125256]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125257]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125258]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125259]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125260]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125261]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125262]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125263]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125264]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125265]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125266]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125267]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125268]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125269]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-125270]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-133519]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+
+[CVE-2026-135703]
+aliases = ["GHSA-29g7-xh8h-qwj6", "EUVD-2026-133646"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135704]
+aliases = ["GHSA-7c98-rcvh-jjmh", "EUVD-2026-133645"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135705]
+aliases = ["GHSA-qrx8-4cxm-2wqw", "EUVD-2026-133644"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135706]
+aliases = ["GHSA-5gx5-7mpg-28m5", "EUVD-2026-133643"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The ModPlug demuxer requires libmodplug, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135707]
+aliases = ["GHSA-ggc6-jhhv-84qh", "EUVD-2026-133642"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135708]
+aliases = ["GHSA-qpr5-c4fj-wmgp", "EUVD-2026-133641"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135709]
+aliases = ["GHSA-8q7x-399m-x4rm", "EUVD-2026-133640"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135710]
+aliases = ["GHSA-rjxv-7q78-x39r", "EUVD-2026-133639"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135711]
+aliases = ["GHSA-3hqc-r3wp-5g4x", "EUVD-2026-133638"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135712]
+aliases = ["GHSA-rw2g-gjp9-8mpr", "EUVD-2026-133637"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135713]
+aliases = ["GHSA-v6pf-mr5g-v5p8", "EUVD-2026-133636"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135714]
+aliases = ["GHSA-fjf2-3gr9-j348", "EUVD-2026-133635"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135715]
+aliases = ["GHSA-h52r-ghcg-gx4v", "EUVD-2026-133634"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135716]
+aliases = ["GHSA-xr55-r994-qgh4", "EUVD-2026-133633"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135717]
+aliases = ["GHSA-g4fw-9v5j-jx25", "EUVD-2026-133632"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135718]
+aliases = ["GHSA-r7xh-f87c-m4m8", "EUVD-2026-133631"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The DVD-Video demuxer requires libdvdnav and libdvdread, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135719]
+aliases = ["GHSA-59gj-ghp5-x6r2", "EUVD-2026-133630"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135720]
+aliases = ["GHSA-hf67-vjv7-g5rj", "EUVD-2026-133629"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The DASH demuxer requires libxml2, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135721]
+aliases = ["GHSA-m253-frqm-5cwf", "EUVD-2026-133628"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135722]
+aliases = ["GHSA-6g37-r68h-8wh2", "EUVD-2026-133627"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135723]
+aliases = ["GHSA-qm6w-jhc3-94g4", "EUVD-2026-133626"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The IMF demuxer requires libxml2, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135724]
+aliases = ["GHSA-9hxv-xfh8-w694", "EUVD-2026-133625"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135725]
+aliases = ["GHSA-crqc-2c84-mx98", "EUVD-2026-133624"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135726]
+aliases = ["GHSA-j777-rq4x-whvq", "EUVD-2026-133623"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135727]
+aliases = ["GHSA-g576-99g2-f9cp", "EUVD-2026-133622"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135728]
+aliases = ["GHSA-6jhh-p4hg-4xf9", "EUVD-2026-133621"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The affected DASH demuxer requires libxml2, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135729]
+aliases = ["GHSA-85g7-rfmm-8wgh", "EUVD-2026-133620"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135730]
+aliases = ["GHSA-fxjf-4qmw-88m5", "EUVD-2026-133619"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135731]
+aliases = ["GHSA-v786-rfcc-26w8", "EUVD-2026-133618"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135732]
+aliases = ["GHSA-v6xg-8962-66xm", "EUVD-2026-133617"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135733]
+aliases = ["GHSA-599h-324j-wf7p", "EUVD-2026-133616"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The zmq and azmq filters require libzmq, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135734]
+aliases = ["GHSA-cqcq-2765-gxmf", "EUVD-2026-133615"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135735]
+aliases = ["GHSA-g728-395q-5hgm", "EUVD-2026-133614"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135736]
+aliases = ["GHSA-ww54-63h3-j24w", "EUVD-2026-133613"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135737]
+aliases = ["GHSA-mm4j-8862-hxxv", "EUVD-2026-133612"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135738]
+aliases = ["GHSA-vc3g-9689-99g4", "EUVD-2026-133611"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135739]
+aliases = ["GHSA-r425-gp28-77j5", "EUVD-2026-133610"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135740]
+aliases = ["GHSA-mrgq-3vwh-575j", "EUVD-2026-133609"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135741]
+aliases = ["GHSA-p526-743r-58j3", "EUVD-2026-133608"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135742]
+aliases = ["GHSA-25vr-c4hm-7mch", "EUVD-2026-133607"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The zmq and azmq filters require libzmq, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135743]
+aliases = ["GHSA-h3g4-39w6-fgf2", "EUVD-2026-133606"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135744]
+aliases = ["GHSA-99h9-m7h4-57ph", "EUVD-2026-133605"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-135745]
+aliases = ["GHSA-jc5r-75p4-jgvq", "EUVD-2026-133604"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-137076]
+aliases = ["GHSA-c49g-x5g9-vx2m", "EUVD-2026-135770"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-137905]
+aliases = ["GHSA-fp5x-5fvq-6gpw", "EUVD-2026-137200"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The IMF demuxer requires libxml2, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-137906]
+aliases = ["GHSA-gvfc-qj66-2vfq", "EUVD-2026-137201"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The IMF demuxer requires libxml2, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-137907]
+aliases = ["GHSA-523v-x426-g267", "EUVD-2026-137202"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-137908]
+aliases = ["GHSA-84vh-6w94-rcqw", "EUVD-2026-137203"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The SVT-AV1 encoder requires libsvtav1, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-137909]
+aliases = ["GHSA-47wp-p33q-xrxm", "EUVD-2026-137204"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-137910]
+aliases = ["GHSA-3wrg-xc52-xf53", "EUVD-2026-137205"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2026-137911]
+aliases = ["GHSA-xgxc-wj9p-wmwj", "EUVD-2026-137206"]
+packages = ["FFplay_jll"]
+reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
