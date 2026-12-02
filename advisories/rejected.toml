@@ -3694,3 +3694,60 @@ reason = "FFplay_jll ships only the player and uses the separately packaged FFmp
 aliases = ["GHSA-xgxc-wj9p-wmwj", "EUVD-2026-137206"]
 packages = ["FFplay_jll"]
 reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+
+[CVE-2023-37329]
+aliases = ["GHSA-6jh6-8262-gqc4", "EUVD-2023-41233"]
+packages = ["GStreamer_jll"]
+reason = "Affects the gst-plugins-base SRT subtitle parser, shipped by GstPluginsBase_jll, not the core GStreamer_jll. Reviewed in #483."
+
+[CVE-2024-47541]
+aliases = ["EUVD-2024-42801"]
+packages = ["GStreamer_jll"]
+reason = "Affects the gst-plugins-base SSA subtitle parser, shipped by GstPluginsBase_jll, not the core GStreamer_jll. Reviewed in #483."
+
+[CVE-2024-47542]
+aliases = ["EUVD-2024-42802"]
+packages = ["GStreamer_jll"]
+reason = "Affects the gst-plugins-base ID3v2 parser, shipped by GstPluginsBase_jll, not the core GStreamer_jll. Reviewed in #483."
+
+[CVE-2024-47600]
+aliases = ["EUVD-2024-42819"]
+packages = ["GStreamer_jll"]
+reason = "Affects the gst-plugins-base gst-discoverer channel-mask handling, shipped by GstPluginsBase_jll, not the core GStreamer_jll. Reviewed in #483."
+
+[CVE-2024-47606]
+aliases = ["EUVD-2024-42823"]
+packages = ["GstPluginsBase_jll"]
+reason = "The affected core allocator is shipped by GStreamer_jll, not GstPluginsBase_jll. Reviewed in #483."
+
+[CVE-2024-47607]
+aliases = ["EUVD-2024-42824"]
+packages = ["GStreamer_jll"]
+reason = "Affects the gst-plugins-base Opus decoder, shipped by GstPluginsBase_jll, not the core GStreamer_jll. Reviewed in #483."
+
+[CVE-2024-47835]
+aliases = ["EUVD-2024-42839"]
+packages = ["GStreamer_jll"]
+reason = "Affects the gst-plugins-base subtitle parser, shipped by GstPluginsBase_jll, not the core GStreamer_jll. Reviewed in #483."
+
+[CVE-2025-47806]
+packages = ["GStreamer_jll"]
+reason = "Affects the gst-plugins-base SubRip timestamp parser, shipped by GstPluginsBase_jll, not the core GStreamer_jll. Reviewed in #483."
+
+[CVE-2025-47807]
+packages = ["GStreamer_jll"]
+reason = "Affects the gst-plugins-base SubRip subtitle formatting parser, shipped by GstPluginsBase_jll, not the core GStreamer_jll. Reviewed in #483."
+
+[CVE-2025-47808]
+packages = ["GStreamer_jll"]
+reason = "Affects the gst-plugins-base TMPlayer subtitle parser, shipped by GstPluginsBase_jll, not the core GStreamer_jll. Reviewed in #483."
+
+[CVE-2026-18297]
+aliases = ["GHSA-gqxr-5q6c-5cqh", "EUVD-2026-63446"]
+packages = ["GStreamer_jll"]
+reason = "Affects the gst-plugins-base Opus decoder, shipped by GstPluginsBase_jll, not the core GStreamer_jll. Reviewed in #483."
+
+[CVE-2026-2921]
+aliases = ["EUVD-2026-12115"]
+packages = ["GStreamer_jll"]
+reason = "Affects the gst-plugins-base RIFF parser (libgstriff), shipped by GstPluginsBase_jll, not the core GStreamer_jll. Reviewed in #483."
