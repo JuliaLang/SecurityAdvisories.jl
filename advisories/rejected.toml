@@ -2243,6 +2243,311 @@ aliases = ["EUVD-2026-126182", "GHSA-x4rw-337w-q28j"]
 packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
 reason = "Affects QXmlSimpleReader in Qt XML (Qt 5) and the Qt 5 Core Compatibility APIs module (Qt 6); these packages do not ship the affected component in the affected upstream versions."
 
+[CVE-2021-3497]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2021-3498]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2021-3522]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects ID3v2 tag handling in gst-plugins-base up to 1.18.3. GstPluginsBase_jll only ships 1.20.3, which includes the fix, and GStreamer_jll does not ship the Base tag library. Reviewed in #483."
+
+[CVE-2022-1920]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2022-1921]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the AVI demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2022-1922]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2022-1923]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2022-1924]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2022-1925]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska parser in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2022-2122]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2023-37327]
+aliases = ["EUVD-2023-41231", "GHSA-v4pv-qppv-w4xf"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the FLAC plugin in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2023-37328]
+aliases = ["EUVD-2023-41232", "GHSA-cvqg-h5hx-c2m4"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the PGS subtitle overlay decoder in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2023-40474]
+aliases = ["EUVD-2023-45045", "GHSA-j2wr-x8cm-vx8p"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MXF demuxer in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2023-40475]
+aliases = ["EUVD-2023-45046", "GHSA-r6qp-3cmm-v7xj"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MXF demuxer in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2023-40476]
+aliases = ["EUVD-2023-45047", "GHSA-jh94-w345-vcxj"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the H.265 codec parser in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2023-44429]
+aliases = ["EUVD-2023-48769", "GHSA-6f7w-hx2c-cxpj"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the AV1 codec parser in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2023-44446]
+aliases = ["EUVD-2023-48786", "GHSA-fvq3-q67w-ph83"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MXF demuxer in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2023-50186]
+aliases = ["EUVD-2023-55008", "GHSA-4rp4-77f3-px46"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the AV1 codec parser in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-0444]
+aliases = ["EUVD-2024-16239", "GHSA-35hr-69cj-v3x3"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the AV1 codec parser in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47537]
+aliases = ["EUVD-2024-42797"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47538]
+aliases = ["EUVD-2024-42798"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Vorbis decoder in gst-plugins-base. GStreamer_jll ships core only, and none of the GstPluginsBase_jll 1.20.3+0 artifacts ships the Vorbis decoder plugin. Reviewed in #483."
+
+[CVE-2024-47539]
+aliases = ["EUVD-2024-42799"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47540]
+aliases = ["EUVD-2024-42800"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47543]
+aliases = ["EUVD-2024-42803"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47544]
+aliases = ["EUVD-2024-42804"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47545]
+aliases = ["EUVD-2024-42805"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47546]
+aliases = ["EUVD-2024-42806"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47596]
+aliases = ["EUVD-2024-42815"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47597]
+aliases = ["EUVD-2024-42816"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47598]
+aliases = ["EUVD-2024-42817"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47599]
+aliases = ["EUVD-2024-42818"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the JPEG decoder in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47601]
+aliases = ["EUVD-2024-42820"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47602]
+aliases = ["EUVD-2024-42821"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47603]
+aliases = ["EUVD-2024-42822"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47613]
+aliases = ["EUVD-2024-42825"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the GdkPixbuf decoder in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47615]
+aliases = ["EUVD-2024-42826"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects Vorbis setup parsing in the gst-plugins-base Ogg demuxer. GStreamer_jll ships core only, and none of the GstPluginsBase_jll 1.20.3+0 artifacts ships the Ogg demuxer plugin. Reviewed in #483."
+
+[CVE-2024-47774]
+aliases = ["EUVD-2024-42832"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the AVI demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47775]
+aliases = ["EUVD-2024-42833"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the WAV parser in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47776]
+aliases = ["EUVD-2024-42834"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the WAV parser in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47777]
+aliases = ["EUVD-2024-42835"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the WAV parser in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47778]
+aliases = ["EUVD-2024-42836"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the WAV parser in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47834]
+aliases = ["EUVD-2024-42838"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2025-2759]
+aliases = ["EUVD-2025-16101", "GHSA-83gq-j832-3543"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the upstream GStreamer installer, which neither JLL ships. Reviewed in #483."
+
+[CVE-2025-3887]
+aliases = ["EUVD-2025-16092", "GHSA-vm2x-3jwq-mv8x"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the H.265 codec parser in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2025-47183]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2025-47219]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-111183]
+aliases = ["EUVD-2026-107395", "GHSA-62fg-53h6-6f68"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the RTP L16 depayloader in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-18295]
+aliases = ["EUVD-2026-63444", "GHSA-jfrx-5cmc-xpfv"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV moov recovery tool in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-18296]
+aliases = ["EUVD-2026-63445", "GHSA-3h9q-557w-x4r6"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV moov recovery tool in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-18298]
+aliases = ["EUVD-2026-63447", "GHSA-5gr2-2c8f-ph26"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the GdkPixbuf decoder in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-18299]
+aliases = ["EUVD-2026-63448", "GHSA-7xww-j5h2-23gh"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the RTP SBC depayloader in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-1940]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the WAV parser in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-2920]
+aliases = ["EUVD-2026-12113"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the ASF demuxer in gst-plugins-ugly, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-2922]
+aliases = ["EUVD-2026-12117"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the RealMedia demuxer in gst-plugins-ugly, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-2923]
+aliases = ["EUVD-2026-12119", "GHSA-52ch-r2h3-gxrq"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the DVB subtitle overlay in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-3081]
+aliases = ["EUVD-2026-12121", "GHSA-mr45-f8m3-hv65"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the H.266 codec parser in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-3082]
+aliases = ["EUVD-2026-12123", "GHSA-5377-m765-56mv"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the JPEG codec parser in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-3083]
+aliases = ["EUVD-2026-12125"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the RTP QDM2 depayloader in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-3084]
+aliases = ["EUVD-2026-12127"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the H.266 codec parser in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-3085]
+aliases = ["EUVD-2026-12129", "GHSA-8wvg-qc85-jr5c"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the RTP QDM2 depayloader in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-3086]
+aliases = ["EUVD-2026-12131"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the H.266 codec parser in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-5056]
+aliases = ["EUVD-2026-50497", "GHSA-w72g-mjg9-9cfg"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-73433]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the AVI demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-73434]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the AVI demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
 [CVE-2026-105946]
 aliases = ["EUVD-2026-110615", "GHSA-99v5-r742-mrm9"]
 packages = ["Qt65Compat_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
