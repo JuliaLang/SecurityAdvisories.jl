@@ -2431,8 +2431,8 @@ packages = ["Openresty_jll"]
 reason = "This affects nginx's HTTP/2 module, which the OpenResty builds do not compile. Reviewed in #685."
 
 [CVE-2023-45853]
-packages = ["Openresty_jll"]
-reason = "This affects the MiniZip writer in zlib contrib, not libz; OpenResty links selected core zlib objects and does not build or ship MiniZip. Reviewed in #685."
+packages = ["GCCBootstrap_jll", "Openresty_jll", "Zlib_jll"]
+reason = "This affects the optional MiniZip writer in zlib contrib, not libz. OpenResty links selected core zlib objects, GCCBootstrap bundles core libz, and Zlib_jll builds and installs core libz; none builds or ships MiniZip. Reviewed in #685."
 
 [CVE-2026-85091]
 aliases = ["GHSA-g5fp-32jq-cfw2", "EUVD-2026-70301"]
