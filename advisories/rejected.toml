@@ -1896,6 +1896,34 @@ aliases = ["GHSA-5w96-866f-6rm8", "EUVD-2023-0889", "PYSEC-2026-3111", "PYSEC-20
 packages = ["XLA_Tools_jll"]
 reason = "Affects TensorFlow Lite, a separate runtime that is not part of the six standalone XLA tools that XLA_Tools_jll builds from TensorFlow 2.2.1 (XLA core plus the interpreter backend only). Reviewed in #615."
 
+[CVE-2023-29932]
+packages = ["CUDA_Tile_jll", "LLVMDowngrader_jll", "LLVMLibUnwind_jll", "Reactant_jll", "SPIRV_LLVM_Backend_jll"]
+reason = "Affects MLIR IR operand handling. The reviewed CUDA_Tile_jll and Reactant_jll builds use LLVM source pins without this flaw. LLVMDowngrader_jll builds LLVM bitcode tools without MLIR; LLVMLibUnwind_jll builds libunwind, and SPIRV_LLVM_Backend_jll builds LLVM's native SPIR-V backend, not MLIR. Reviewed in #698 and #536."
+
+[CVE-2023-29933]
+packages = ["CUDA_Tile_jll", "LLVMDowngrader_jll", "LLVMLibUnwind_jll", "Reactant_jll", "SPIRV_LLVM_Backend_jll"]
+reason = "Affects MLIR block argument handling. The reviewed CUDA_Tile_jll and Reactant_jll builds use LLVM source pins without this flaw. LLVMDowngrader_jll builds LLVM bitcode tools without MLIR; LLVMLibUnwind_jll builds libunwind, and SPIRV_LLVM_Backend_jll builds LLVM's native SPIR-V backend, not MLIR. Reviewed in #698 and #536."
+
+[CVE-2023-29934]
+packages = ["CUDA_Tile_jll", "LLVMDowngrader_jll", "LLVMLibUnwind_jll", "Reactant_jll", "SPIRV_LLVM_Backend_jll"]
+reason = "Affects MLIR type dialect lookup. The reviewed CUDA_Tile_jll and Reactant_jll builds use LLVM source pins without this flaw. LLVMDowngrader_jll builds LLVM bitcode tools without MLIR; LLVMLibUnwind_jll builds libunwind, and SPIRV_LLVM_Backend_jll builds LLVM's native SPIR-V backend, not MLIR. Reviewed in #698 and #536."
+
+[CVE-2023-29935]
+packages = ["CUDA_Tile_jll", "LLVM_jll", "LLVMDowngrader_jll", "LLVMLibUnwind_jll", "Reactant_jll", "SPIRV_LLVM_Backend_jll"]
+reason = "Affects MLIR MemRef atomic lowering to LLVM. The reviewed CUDA_Tile_jll and Reactant_jll builds use LLVM source pins without this flaw. LLVMDowngrader_jll builds LLVM bitcode tools without MLIR; LLVMLibUnwind_jll builds libunwind, and SPIRV_LLVM_Backend_jll builds LLVM's native SPIR-V backend, not MLIR. LLVM_jll does not ship the affected MLIR-to-LLVM conversion code. Reviewed in #698 and #536."
+
+[CVE-2023-29939]
+packages = ["CUDA_Tile_jll", "LLVMDowngrader_jll", "LLVMLibUnwind_jll", "Reactant_jll", "SPIRV_LLVM_Backend_jll"]
+reason = "Affects MLIR SPIR-V target environment handling. The reviewed CUDA_Tile_jll and Reactant_jll builds use LLVM source pins without this flaw. LLVMDowngrader_jll builds LLVM bitcode tools without MLIR; LLVMLibUnwind_jll builds libunwind, and SPIRV_LLVM_Backend_jll builds LLVM's native SPIR-V backend, not MLIR. Reviewed in #698 and #536."
+
+[CVE-2023-29941]
+packages = ["CUDA_Tile_jll", "LLVMDowngrader_jll", "LLVMLibUnwind_jll", "Reactant_jll", "SPIRV_LLVM_Backend_jll"]
+reason = "Affects MLIR sparse tensor sort rewriting. The reviewed CUDA_Tile_jll and Reactant_jll builds use LLVM source pins without this flaw. LLVMDowngrader_jll builds LLVM bitcode tools without MLIR; LLVMLibUnwind_jll builds libunwind, and SPIRV_LLVM_Backend_jll builds LLVM's native SPIR-V backend, not MLIR. Reviewed in #698 and #536."
+
+[CVE-2023-29942]
+packages = ["CUDA_Tile_jll", "LLVM_jll", "LLVMDowngrader_jll", "LLVMLibUnwind_jll", "Reactant_jll", "SPIRV_LLVM_Backend_jll"]
+reason = "Affects MLIR-to-LLVM conversion handling of LLVMVoidType. The reviewed CUDA_Tile_jll and Reactant_jll builds use LLVM source pins without this flaw. LLVMDowngrader_jll builds LLVM bitcode tools without MLIR; LLVMLibUnwind_jll builds libunwind, and SPIRV_LLVM_Backend_jll builds LLVM's native SPIR-V backend, not MLIR. LLVM_jll does not ship the affected MLIR-to-LLVM conversion code. Reviewed in #698 and #536."
+
 [CVE-2023-33976]
 aliases = ["GHSA-gjh7-xx4r-x345", "EUVD-2024-2351", "PYSEC-2026-1962", "PYSEC-2026-3190", "PYSEC-2026-3331"]
 packages = ["XLA_Tools_jll"]
