@@ -1,0 +1,115 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2016",
+    "modified": "2026-12-02T19:47:51.154Z",
+    "published": "2026-12-02T19:47:51.154Z",
+    "upstream": [
+        "CVE-2024-25580"
+    ],
+    "details": "An issue was discovered in `gui/util/qktxhandler.cpp` in Qt before 5.15.17, 6.x before 6.2.12, 6.3.x through 6.5.x before 6.5.5, and 6.6.x before 6.6.2. A buffer overflow and application crash can occur via a crafted KTX image file.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qt5Base_jll",
+                "purl": "pkg:julia/Qt5Base_jll?uuid=ea2cea3b-5b76-57ae-a6ef-0a8af62496e1"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "6.7.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qt6Base_jll",
+                "purl": "pkg:julia/Qt6Base_jll?uuid=c0090381-4147-56d7-9ebc-da0b1113ec56"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qt_jll",
+                "purl": "pkg:julia/Qt_jll?uuid=ede63266-ebff-546c-83e0-1c6fb6d0efc8"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/SYE2NMN67DYHYJKLAKLGR64OYI7A63AH/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/ZWTGLKC3WBDHZ5OJRSEB2QUR7XXZDLZV/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.qt.io/blog/security-advisory-potential-buffer-overflow-when-reading-ktx-images"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.qt.io/blog/security-advisory-potential-buffer-overflow-when-reading-ktx-images"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2024-25580",
+                "imported": "2026-12-02T15:57:05.585Z",
+                "modified": "2026-06-17T07:16:12.800Z",
+                "published": "2024-03-27T03:15:12.007Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2024-25580",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2024-25580",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "qt:qt": [
+                        ">= 5.12.0, < 5.15.17",
+                        ">= 6.0.0, < 6.2.12",
+                        ">= 6.3.0, < 6.5.5",
+                        ">= 6.6.0, < 6.6.2"
+                    ]
+                }
+            }
+        ]
+    }
+}

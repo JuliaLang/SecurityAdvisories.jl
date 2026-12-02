@@ -1,0 +1,111 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2017",
+    "modified": "2026-12-02T19:47:51.154Z",
+    "published": "2026-12-02T19:47:51.154Z",
+    "upstream": [
+        "CVE-2024-39936"
+    ],
+    "details": "An issue was discovered in HTTP2 in Qt before 5.15.18, 6.x before 6.2.13, 6.3.x through 6.5.x before 6.5.7, and 6.6.x through 6.7.x before 6.7.3. Code to make security-relevant decisions about an established connection may execute too early, because the encrypted() signal has not yet been emitted and processed..",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qt5Base_jll",
+                "purl": "pkg:julia/Qt5Base_jll?uuid=ea2cea3b-5b76-57ae-a6ef-0a8af62496e1"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "6.8.1+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qt6Base_jll",
+                "purl": "pkg:julia/Qt6Base_jll?uuid=c0090381-4147-56d7-9ebc-da0b1113ec56"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qt_jll",
+                "purl": "pkg:julia/Qt_jll?uuid=ede63266-ebff-546c-83e0-1c6fb6d0efc8"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://codereview.qt-project.org/c/qt/qtbase/+/571601"
+        },
+        {
+            "type": "WEB",
+            "url": "https://codereview.qt-project.org/c/qt/qtbase/+/571601"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.debian.org/debian-lts-announce/2025/11/msg00031.html"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2024-39936",
+                "imported": "2026-12-02T15:57:05.615Z",
+                "modified": "2026-06-17T07:43:03.900Z",
+                "published": "2024-07-04T21:15:10.180Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2024-39936",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2024-39936",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "qt:qt": [
+                        "< 5.15.18",
+                        ">= 6.0.0, < 6.2.13",
+                        ">= 6.3.0, < 6.5.7",
+                        ">= 6.6.0, < 6.7.3"
+                    ]
+                }
+            }
+        ]
+    }
+}

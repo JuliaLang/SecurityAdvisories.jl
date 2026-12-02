@@ -1,0 +1,102 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2008",
+    "modified": "2026-12-02T19:47:51.154Z",
+    "published": "2026-12-02T19:47:51.154Z",
+    "upstream": [
+        "CVE-2023-31102"
+    ],
+    "details": "Ppmd7.c in 7-Zip before 23.00 allows an integer underflow and invalid read operation via a crafted 7Z archive.\n\nThe non-Windows p7zip fork builds did not pick up the upstream PPMd fix when the Windows binaries switched to 7-Zip 23.01. All platforms first ship the fixed decoder in `17.7.0+0`.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "17.7.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "p7zip_jll",
+                "purl": "pkg:julia/p7zip_jll?uuid=3f19e933-33d8-53b3-aaab-bd5110c3b7a0"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://ds-security.com/post/integer-overflow-in-7-zip-cve-2023-31102/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://ds-security.com/post/integer-overflow-in-7-zip-cve-2023-31102/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20231110-0007/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20231110-0007/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://sourceforge.net/p/sevenzip/discussion/45797/thread/713c8a8269/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://sourceforge.net/p/sevenzip/discussion/45797/thread/713c8a8269/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.7-zip.org/download.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.7-zip.org/download.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.zerodayinitiative.com/advisories/ZDI-23-1165/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.zerodayinitiative.com/advisories/ZDI-23-1165/"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2023-31102",
+                "imported": "2026-12-02T16:47:15.491Z",
+                "modified": "2026-06-17T05:56:17.910Z",
+                "published": "2023-11-03T04:15:20.793Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2023-31102",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2023-31102",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "7-zip:7-zip": [
+                        "< 22.01"
+                    ]
+                }
+            }
+        ]
+    }
+}

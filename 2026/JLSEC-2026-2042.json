@@ -1,0 +1,70 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2042",
+    "modified": "2026-12-02T19:47:51.154Z",
+    "published": "2026-12-02T19:47:51.154Z",
+    "upstream": [
+        "CVE-2026-48104"
+    ],
+    "details": "7-Zip is a file archiver with a high compression ratio. Versions 9.18 through 26.00 contain an uninitialized heap read in the SquashFS archive handler caused by a sparsely populated index array. In the SquashFS handler, `_blockToNode` is allocated with capacity for every metadata block but populated only when an inode crosses a block boundary, so a crafted image with few inodes spanning many blocks leaves most slots holding raw heap contents (the underlying allocator does not zero-initialize POD storage). When OpenDir looks up an attacker-influenced blockIndex (derived from the RootInode superblock field), it reads two of these uninitialized slots and passes them as the left/right bounds of a binary search over `_nodesPos`, which dereferences the midpoint without bounds checking; if the resulting value happens to match the search key, the returned index is used to read a full node struct from `_nodes` whose fields feed further directory parsing, forming a chained OOB read primitive that is heap-layout-dependent and not reliably triggerable. The SquashFS handler is enabled by default in stock 7z.dll and the issue triggers during Open() with no interaction beyond opening the file; impact is denial of service from wild-pointer dereference and potential heap information disclosure, with no write primitive. Version 26.01 fixes the issue.\n\nOnly the Windows artifacts ship the affected handler. Starting with `17.7.0+0`, the package ships the standalone `7za` executable instead of the full archive handler library.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:L",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "17.7.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "p7zip_jll",
+                "purl": "pkg:julia/p7zip_jll?uuid=3f19e933-33d8-53b3-aaab-bd5110c3b7a0"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://securitylab.github.com/advisories/GHSL-2026-115_GHSL-2026-122_7-zip/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://securitylab.github.com/advisories/GHSL-2026-115_GHSL-2026-122_7-zip/"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-48104",
+                "imported": "2026-12-02T16:47:15.522Z",
+                "modified": "2026-06-17T10:54:51.540Z",
+                "published": "2026-06-05T17:16:48.547Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-48104",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-48104",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "7-zip:7-zip": [
+                        ">= 9.18, < 26.01"
+                    ]
+                }
+            }
+        ]
+    }
+}

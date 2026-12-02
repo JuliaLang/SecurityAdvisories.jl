@@ -1,0 +1,146 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2013",
+    "modified": "2026-12-02T19:47:51.154Z",
+    "published": "2026-12-02T19:47:51.154Z",
+    "upstream": [
+        "CVE-2023-37369"
+    ],
+    "details": "In Qt before 5.15.15, 6.x before 6.2.9, and 6.3.x through 6.5.x before 6.5.2, there can be an application crash in QXmlStreamReader via a crafted XML string that triggers a situation in which a prefix is greater than a length.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qt5Base_jll",
+                "purl": "pkg:julia/Qt5Base_jll?uuid=ea2cea3b-5b76-57ae-a6ef-0a8af62496e1"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "6.5.2+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qt6Base_jll",
+                "purl": "pkg:julia/Qt6Base_jll?uuid=c0090381-4147-56d7-9ebc-da0b1113ec56"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qt_jll",
+                "purl": "pkg:julia/Qt_jll?uuid=ede63266-ebff-546c-83e0-1c6fb6d0efc8"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://bugreports.qt.io/browse/QTBUG-114829"
+        },
+        {
+            "type": "WEB",
+            "url": "https://bugreports.qt.io/browse/QTBUG-114829"
+        },
+        {
+            "type": "WEB",
+            "url": "https://codereview.qt-project.org/c/qt/qtbase/+/455027"
+        },
+        {
+            "type": "WEB",
+            "url": "https://codereview.qt-project.org/c/qt/qtbase/+/455027"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.debian.org/debian-lts-announce/2023/08/msg00028.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.debian.org/debian-lts-announce/2023/08/msg00028.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.debian.org/debian-lts-announce/2024/04/msg00027.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.debian.org/debian-lts-announce/2024/04/msg00027.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/O3JR3N3IF5MUSETGYE46OZFOGGPY3VZT/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/O3JR3N3IF5MUSETGYE46OZFOGGPY3VZT/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/SZK7EDD4ILPPSQAYO54FANUC4NFYLTHU/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/SZK7EDD4ILPPSQAYO54FANUC4NFYLTHU/"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2023-37369",
+                "imported": "2026-12-02T15:57:05.475Z",
+                "modified": "2026-11-10T12:10:00.177Z",
+                "published": "2023-08-20T07:15:08.963Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2023-37369",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2023-37369",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "qt:qt": [
+                        "< 5.15.15",
+                        ">= 6.0.0, < 6.2.9",
+                        ">= 6.3.0, < 6.5.2"
+                    ]
+                }
+            }
+        ]
+    }
+}

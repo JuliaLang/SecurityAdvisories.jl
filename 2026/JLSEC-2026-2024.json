@@ -1,0 +1,94 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2024",
+    "modified": "2026-12-02T19:47:51.154Z",
+    "published": "2026-12-02T19:47:51.154Z",
+    "upstream": [
+        "CVE-2025-5992",
+        "GHSA-45wh-m547-4rh9",
+        "EUVD-2025-21120"
+    ],
+    "summary": "When passing values outside of the expected range to QColorTransferGenericFunction it can cause a...",
+    "details": "When passing values outside of the expected range to QColorTransferGenericFunction it can cause a denial of service, for example, this can happen when passing a specifically crafted ICC profile to QColorSpace::fromICCProfile.\n\nThis issue affects Qt from 6.6.0 through 6.8.3, from 6.9.0 through 6.9.1. This is fixed in 6.8.4 and 6.9.2.",
+    "severity": [
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:P/VC:N/VI:N/VA:L/SC:N/SI:N/SA:L/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "6.7.0+0"
+                        },
+                        {
+                            "fixed": "6.10.2+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qt6Base_jll",
+                "purl": "pkg:julia/Qt6Base_jll?uuid=c0090381-4147-56d7-9ebc-da0b1113ec56"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://codereview.qt-project.org/c/qt/qtbase/+/647919"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-45wh-m547-4rh9"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-5992"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2025-5992",
+                "imported": "2026-12-02T15:59:53.357Z",
+                "modified": "2026-07-29T10:16:37.630Z",
+                "published": "2025-07-11T07:15:25.207Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2025-5992",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-5992",
+                "database_specific": {
+                    "status": "Deferred"
+                }
+            },
+            {
+                "id": "GHSA-45wh-m547-4rh9",
+                "imported": "2026-12-02T16:00:57.299Z",
+                "modified": "2025-07-11T09:30:31Z",
+                "published": "2025-07-11T09:30:31Z",
+                "url": "https://api.github.com/advisories/GHSA-45wh-m547-4rh9",
+                "html_url": "https://github.com/advisories/GHSA-45wh-m547-4rh9"
+            },
+            {
+                "id": "EUVD-2025-21120",
+                "imported": "2026-12-02T15:57:06.975Z",
+                "modified": "2026-07-29T08:53:39Z",
+                "published": "2025-07-11T06:45:15Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2025-21120",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-21120",
+                "affected": {
+                    "Qt:Qt": [
+                        "6.6.0 ≤6.8.3",
+                        "6.9.0 ≤6.9.1"
+                    ]
+                }
+            }
+        ]
+    }
+}

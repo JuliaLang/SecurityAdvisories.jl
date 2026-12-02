@@ -1,0 +1,95 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2049",
+    "modified": "2026-12-02T19:47:51.154Z",
+    "published": "2026-12-02T19:47:51.154Z",
+    "upstream": [
+        "CVE-2026-96432",
+        "GHSA-8hqc-789f-9chh",
+        "EUVD-2026-109779"
+    ],
+    "summary": "A malicious or compromised HTTP/2 server withholding SETTINGS ACK can send RST_STREAM on a...",
+    "details": "A malicious or compromised HTTP/2 server withholding SETTINGS ACK can send `RST_STREAM` on a completed stream, planting a null pointer, and then send a `PUSH_PROMISE` for that stream, causing a null pointer dereference in the QNetworkAccessManager class of the Qt Network module that crashes the application.\n\nQt Insight Tracker: \nA null pointer dereference vulnerability in the Qt Network module of Qt Framework, has been found to affect Qt Insight Tracker.",
+    "severity": [
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:A/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:U/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:N/R:U/V:X/RE:L/U:Green",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "6.8.1+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qt6Base_jll",
+                "purl": "pkg:julia/Qt6Base_jll?uuid=c0090381-4147-56d7-9ebc-da0b1113ec56"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://codereview.qt-project.org/c/qt/qtbase/+/759718"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-8hqc-789f-9chh"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-96432"
+        },
+        {
+            "type": "WEB",
+            "url": "https://wiki.qt.io/List_of_known_vulnerabilities_in_Qt_products#CVE-2026-96432:"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-96432",
+                "imported": "2026-12-02T16:02:11.534Z",
+                "modified": "2026-11-30T10:16:48.753Z",
+                "published": "2026-10-26T12:17:08.420Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-96432",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-96432",
+                "database_specific": {
+                    "status": "Awaiting Analysis"
+                }
+            },
+            {
+                "id": "GHSA-8hqc-789f-9chh",
+                "imported": "2026-12-02T15:58:09.706Z",
+                "modified": "2026-10-26T12:32:39Z",
+                "published": "2026-10-26T12:32:32Z",
+                "url": "https://api.github.com/advisories/GHSA-8hqc-789f-9chh",
+                "html_url": "https://github.com/advisories/GHSA-8hqc-789f-9chh"
+            },
+            {
+                "id": "EUVD-2026-109779",
+                "imported": "2026-12-02T15:57:06.531Z",
+                "modified": "2026-11-30T09:27:03Z",
+                "published": "2026-10-26T11:31:20Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-109779",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-109779",
+                "affected": {
+                    "Qt:Qt": [
+                        "6.8.0 ≤6.8.9",
+                        "6.9.0 ≤6.11.2"
+                    ]
+                }
+            }
+        ]
+    }
+}

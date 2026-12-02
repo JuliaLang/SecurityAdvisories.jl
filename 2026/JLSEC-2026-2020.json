@@ -1,0 +1,113 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2020",
+    "modified": "2026-12-02T19:47:51.154Z",
+    "published": "2026-12-02T19:47:51.154Z",
+    "upstream": [
+        "CVE-2025-3512",
+        "GHSA-794f-v4rm-x7r5",
+        "EUVD-2025-10735"
+    ],
+    "summary": "There is a Heap-based Buffer Overflow vulnerability in QTextMarkdownImporter. This requires an...",
+    "details": "There is a Heap-based Buffer Overflow vulnerability in QTextMarkdownImporter. This requires an incorrectly formatted markdown file to be passed to QTextMarkdownImporter to trigger the overflow.\n\nThis issue affects Qt from 6.8.0 to 6.8.4. Versions up to 6.6.0 are known to be unaffected, and the fix is in 6.8.4 and later.",
+    "severity": [
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:Clear",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "6.8.1+0"
+                        },
+                        {
+                            "fixed": "6.10.2+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qt6Base_jll",
+                "purl": "pkg:julia/Qt6Base_jll?uuid=c0090381-4147-56d7-9ebc-da0b1113ec56"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "http://www.openwall.com/lists/oss-security/2025/04/24/4"
+        },
+        {
+            "type": "WEB",
+            "url": "http://www.openwall.com/lists/oss-security/2025/04/24/5"
+        },
+        {
+            "type": "WEB",
+            "url": "http://www.openwall.com/lists/oss-security/2025/04/24/6"
+        },
+        {
+            "type": "WEB",
+            "url": "http://www.openwall.com/lists/oss-security/2025/04/25/1"
+        },
+        {
+            "type": "WEB",
+            "url": "http://www.openwall.com/lists/oss-security/2025/04/25/2"
+        },
+        {
+            "type": "WEB",
+            "url": "https://codereview.qt-project.org/c/qt/qtbase/+/635546"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-794f-v4rm-x7r5"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-3512"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2025-3512",
+                "imported": "2026-12-02T15:57:32.825Z",
+                "modified": "2026-07-29T08:16:29.517Z",
+                "published": "2025-04-11T08:15:15.797Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2025-3512",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-3512",
+                "database_specific": {
+                    "status": "Deferred"
+                }
+            },
+            {
+                "id": "GHSA-794f-v4rm-x7r5",
+                "imported": "2026-12-02T16:00:09.597Z",
+                "modified": "2025-04-25T18:32:16Z",
+                "published": "2025-04-11T09:30:24Z",
+                "url": "https://api.github.com/advisories/GHSA-794f-v4rm-x7r5",
+                "html_url": "https://github.com/advisories/GHSA-794f-v4rm-x7r5"
+            },
+            {
+                "id": "EUVD-2025-10735",
+                "imported": "2026-12-02T15:57:07.074Z",
+                "modified": "2026-07-29T07:29:54Z",
+                "published": "2025-04-11T07:39:48Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2025-10735",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-10735",
+                "affected": {
+                    "Qt:Qt": [
+                        "6.8.0 <6.8.4"
+                    ]
+                }
+            }
+        ]
+    }
+}

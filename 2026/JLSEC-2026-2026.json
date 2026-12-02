@@ -1,0 +1,95 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2026",
+    "modified": "2026-12-02T19:47:51.154Z",
+    "published": "2026-12-02T19:47:51.154Z",
+    "upstream": [
+        "CVE-2026-105923",
+        "GHSA-fqj5-mj9g-cmjj",
+        "EUVD-2026-107159"
+    ],
+    "summary": "A malicious SVG can trigger an integer overflow which in turn triggers a null-pointer dereference...",
+    "details": "A malicious SVG can trigger an integer overflow which in turn triggers a null-pointer dereference in VectorImage QML Type.",
+    "severity": [
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:U/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:N/R:U/V:X/RE:L/U:Green",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "6.10.2+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qt6Base_jll",
+                "purl": "pkg:julia/Qt6Base_jll?uuid=c0090381-4147-56d7-9ebc-da0b1113ec56"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://codereview.qt-project.org/c/qt%2Fqtbase/+/762279"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-fqj5-mj9g-cmjj"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105923"
+        },
+        {
+            "type": "WEB",
+            "url": "https://wiki.qt.io/List_of_known_vulnerabilities_in_Qt_products"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-105923",
+                "imported": "2026-12-02T16:01:14.740Z",
+                "modified": "2026-10-29T19:17:15.387Z",
+                "published": "2026-10-21T10:16:54.917Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-105923",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-105923",
+                "database_specific": {
+                    "status": "Awaiting Analysis"
+                }
+            },
+            {
+                "id": "GHSA-fqj5-mj9g-cmjj",
+                "imported": "2026-12-02T15:57:21.110Z",
+                "modified": "2026-10-21T12:31:16Z",
+                "published": "2026-10-21T12:31:07Z",
+                "url": "https://api.github.com/advisories/GHSA-fqj5-mj9g-cmjj",
+                "html_url": "https://github.com/advisories/GHSA-fqj5-mj9g-cmjj"
+            },
+            {
+                "id": "EUVD-2026-107159",
+                "imported": "2026-12-02T15:57:06.848Z",
+                "modified": "2026-10-29T19:10:32Z",
+                "published": "2026-10-21T09:21:05Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-107159",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-107159",
+                "affected": {
+                    "Qt:Qt": [
+                        "6.8.0 <6.8.9",
+                        "6.9.0 <6.11.3"
+                    ]
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,142 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2025",
+    "modified": "2026-12-02T19:47:51.154Z",
+    "published": "2026-12-02T19:47:51.154Z",
+    "upstream": [
+        "CVE-2025-6338",
+        "GHSA-m4hj-jpxf-jhjp",
+        "EUVD-2025-34743"
+    ],
+    "summary": "There is an incomplete cleanup vulnerability in Qt Network's Schannel support on Windows which...",
+    "details": "There is an incomplete cleanup vulnerability in Qt Network's Schannel support on Windows which can lead to a Denial of Service over a long period.\n\nThis issue affects Qt from 5.15.0 through 6.8.3, from 6.9.0 before 6.9.2.",
+    "severity": [
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "6.3.0+1"
+                        },
+                        {
+                            "fixed": "6.4.1+0"
+                        },
+                        {
+                            "introduced": "6.4.1+1"
+                        },
+                        {
+                            "fixed": "6.4.2+0"
+                        },
+                        {
+                            "introduced": "6.4.2+1"
+                        },
+                        {
+                            "fixed": "6.4.2+2"
+                        },
+                        {
+                            "introduced": "6.4.2+3"
+                        },
+                        {
+                            "fixed": "6.5.2+0"
+                        },
+                        {
+                            "introduced": "6.5.2+1"
+                        },
+                        {
+                            "fixed": "6.5.3+0"
+                        },
+                        {
+                            "introduced": "6.5.3+1"
+                        },
+                        {
+                            "fixed": "6.7.0+0"
+                        },
+                        {
+                            "introduced": "6.7.0+1"
+                        },
+                        {
+                            "fixed": "6.7.1+0"
+                        },
+                        {
+                            "introduced": "6.7.1+1"
+                        },
+                        {
+                            "fixed": "6.8.1+0"
+                        },
+                        {
+                            "introduced": "6.8.2+1"
+                        },
+                        {
+                            "fixed": "6.10.2+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qt6Base_jll",
+                "purl": "pkg:julia/Qt6Base_jll?uuid=c0090381-4147-56d7-9ebc-da0b1113ec56"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://codereview.qt-project.org/c/qt/qtbase/+/651495"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-m4hj-jpxf-jhjp"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-6338"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2025-6338",
+                "imported": "2026-12-02T15:58:39.963Z",
+                "modified": "2026-10-09T10:10:00.193Z",
+                "published": "2025-10-16T10:15:44.510Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2025-6338",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-6338",
+                "database_specific": {
+                    "status": "Deferred"
+                }
+            },
+            {
+                "id": "GHSA-m4hj-jpxf-jhjp",
+                "imported": "2026-12-02T16:02:37.375Z",
+                "modified": "2025-10-16T12:30:27Z",
+                "published": "2025-10-16T12:30:23Z",
+                "url": "https://api.github.com/advisories/GHSA-m4hj-jpxf-jhjp",
+                "html_url": "https://github.com/advisories/GHSA-m4hj-jpxf-jhjp"
+            },
+            {
+                "id": "EUVD-2025-34743",
+                "imported": "2026-12-02T15:57:06.969Z",
+                "modified": "2026-07-29T08:54:20Z",
+                "published": "2025-10-16T09:22:14Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2025-34743",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-34743",
+                "affected": {
+                    "Qt:Qt": [
+                        "5.15.0 ≤6.8.3",
+                        "6.9.0 <6.9.2"
+                    ]
+                }
+            }
+        ]
+    }
+}
