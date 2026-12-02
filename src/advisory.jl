@@ -130,10 +130,12 @@ end
     function AdvisorySource(id, imported, modified, published, url, html_url, fields, database_specific, affected)
         # Ensure and fields and affecteds are sorted upon construction
         new(id, imported, modified, published, url, html_url, sort(collect(String, fields)), database_specific,
-            OrderedDict{String, Vector{String}}(String(k) => sort!(unique!(collect(String, v)))
-                                                for (k, v) in sort(collect(affected), by=String∘first)))
+            sorted_upstream_affected(affected))
     end
 end
+"Normalize a `\"vendor:product\" => ranges` table, sorting its keys and each list of ranges to avoid churn"
+sorted_upstream_affected(d) = OrderedDict{String, Vector{String}}(String(k) => sort!(unique!(collect(String, v)))
+                                                                  for (k, v) in sort(collect(d), by=String∘first))
 Base.:(==)(a::AdvisorySource, b::AdvisorySource) = to_toml_frontmatter(a) == to_toml_frontmatter(b)
 Base.hash(a::AdvisorySource, h::UInt) = hash(to_toml_frontmatter(a), hash(0xa3a999db00b21f4d, h))
 Base.convert(::Type{AdvisorySource}, d::AbstractDict) = AdvisorySource(; Dict(Symbol(k)=>v for (k,v) in d)...)
@@ -185,7 +187,13 @@ There is just one place where we differ:
     references::Vector{Reference} = Reference[]
     credits::Vector{Credit} = Credit[]
     ## JLSEC database_specific fields:
+    jlsec_overridden_affected::OrderedDict{String, Vector{String}} = OrderedDict{String, Vector{String}}()
     jlsec_sources::Vector{AdvisorySource} = AdvisorySource[]
+    function Advisory(args...)
+        # Normalize before `new` converts the field: an unordered Dict can't convert to an OrderedDict
+        i = Base.fieldindex(Advisory, :jlsec_overridden_affected)
+        return new(ntuple(j -> j == i ? sorted_upstream_affected(args[j]) : args[j], length(args))...)
+    end
 end
 osv_fieldnames(::Type{Advisory}) = filter(!startswith("jlsec_")∘string, fieldnames(Advisory))
 osv_pairs(adv::Advisory) = [string(f)=>getproperty(adv, f) for f in osv_fieldnames(typeof(adv))]
@@ -215,6 +223,7 @@ function Base.:≈(a::Advisory, b::Advisory)
         Set((v.pkg, v.ranges) for v in a.affected) == Set((v.pkg, v.ranges) for v in b.affected) &&
         Set(a.references) == Set(b.references) &&
         Set(a.credits) == Set(b.credits) &&
+        a.jlsec_overridden_affected == b.jlsec_overridden_affected &&
         Set((src.id, src.published, src.url, src.affected) for src in a.jlsec_sources) ==
         Set((src.id, src.published, src.url, src.affected) for src in b.jlsec_sources)
 end
@@ -279,7 +288,9 @@ package has no known fixed version, yet an upstream range has an exclusive upper
 bound — meaning the upstream project has published a fixed version that simply hasn't
 been built into a JLL release yet. The `name` is the Yggdrasil recipe name (the package
 name without its `_jll` suffix) and the version is the largest such upstream fixed
-version across all the sources' affected components, as a [`VersionString`](@ref).
+version across all the sources' affected components, as a [`VersionString`](@ref) of that
+upstream project. A package with fixed versions from several upstream projects gets one
+candidate per project.
 Ranges that don't identify a fixed version (unbounded, inclusively-bounded, exact, or
 unparseable ones) are simply ignored.
 
@@ -290,12 +301,22 @@ function recipe_update_candidates(a::Advisory)
     candidates = Pair{String, VersionString}[]
     for vuln in a.affected
         endswith(vuln.pkg, "_jll") && is_vulnerable(vuln) && !has_upper_bound(vuln) || continue
-        upstream_ranges = [tryparse(VersionRange, v)
-            for src in a.jlsec_sources for (vp, ranges) in src.affected if vuln.pkg in packages_with_upstream_component(vp) for v in ranges]
-        # Only ranges with exclusive upper bounds tell us the upstream's fixed version
-        fixed = filter(r -> !isnothing(r) && has_upper_bound(r) && !r.ubinclusive, upstream_ranges)
-        isempty(fixed) && continue
-        push!(candidates, chopsuffix(vuln.pkg, "_jll") => maximum(r -> r.ub, fixed))
+        # Versions of different upstream projects can't be compared, so find the largest fixed version per project
+        fixed = Dict{String, VersionString}()
+        for src in a.jlsec_sources, (vp, ranges) in src.affected
+            contains(vp, ":") || continue
+            for proj in upstream_projects_by_cpe(vp)
+                vuln.pkg in packages_with_project(proj) || continue
+                project = chopprefix(proj, "repology.org/project/")
+                for v in ranges
+                    r = tryparse(VersionRange, v; project)
+                    # Only ranges with exclusive upper bounds tell us the upstream's fixed version
+                    !isnothing(r) && has_upper_bound(r) && !r.ubinclusive || continue
+                    fixed[project] = max(get(fixed, project, r.ub), r.ub)
+                end
+            end
+        end
+        append!(candidates, [chopsuffix(vuln.pkg, "_jll") => v for (_, v) in sort!(collect(fixed), by=first)])
     end
     return unique!(candidates)
 end
@@ -325,6 +346,25 @@ Return `true` if the advisory is published by its upstream sources and not dispu
 """
 function is_valid(a::Advisory)
     return all(!isnothing(src.published) for src in a.jlsec_sources) && !is_disputed(a) && !is_rejected(a) && isnothing(a.withdrawn)
+end
+
+"""
+    drop_overridden_affected!(updates::Advisory, overridden)
+
+Remove the entries of `updates.affected` that come only from upstream claims that a human
+reviewed and overrode, as recorded in an existing advisory's `jlsec_overridden_affected`.
+A claim matches when a source of `updates` lists exactly the overridden ranges for that
+`"vendor:product"` component; a changed claim no longer matches and is considered anew.
+"""
+function drop_overridden_affected!(updates::Advisory, overridden)
+    isempty(overridden) && return updates
+    claims = [(vp, Set(ranges)) for src in updates.jlsec_sources for (vp, ranges) in src.affected]
+    is_overridden((vp, ranges)) = haskey(overridden, vp) && Set(overridden[vp]) == ranges
+    filter!(updates.affected) do entry
+        from = filter(((vp, _),) -> entry.pkg in packages_with_upstream_component(vp), claims)
+        isempty(from) || !all(is_overridden, from)
+    end
+    return updates
 end
 
 """
@@ -388,6 +428,8 @@ end
 Take two advisories and combine their information, preferring the first argument when it is unclear which is better
 """
 function combine(a::Advisory, b::Advisory)
+    # Upstream claims that were overridden in `a` shouldn't alter its reviewed ranges
+    isempty(a.jlsec_overridden_affected) || (b = drop_overridden_affected!(deepcopy(b), a.jlsec_overridden_affected))
     known_to_be_upstream = false
     if isempty(intersect(a.aliases, b.aliases)) && isempty(intersect(a.upstream, b.upstream))
         if !isempty(intersect(union(a.aliases, a.upstream), union(b.aliases, b.upstream)))
@@ -450,6 +492,7 @@ function combine(a::Advisory, b::Advisory)
         end,
         references = union(a.references, b.references),
         credits = union(a.credits, b.credits),
+        jlsec_overridden_affected = merge(b.jlsec_overridden_affected, a.jlsec_overridden_affected),
         jlsec_sources = sources,
     )
 end
@@ -481,6 +524,12 @@ end
 
 #### IO and serialization ####
 
+sort_database_specific(d::AbstractDict) = OrderedDict(k => sort_database_specific(d[k]) for k in sort!(collect(keys(d))))
+sort_database_specific(a::AbstractArray) = map(sort_database_specific, a)
+sort_database_specific(x) = x
+
+source_field(s::AdvisorySource, f::Symbol) = f == :database_specific ? sort_database_specific(s.database_specific) : getfield(s, f)
+
 # TOML creation. The one funny thing we do here is that the JULSEC parser supports a few
 # shorthand idioms. But only do this if _all_ values in a collection can be represented
 # with such shorthands.
@@ -493,7 +542,7 @@ to_toml_frontmatter(v::Union{VersionNumber, VersionString, VersionRange}) = stri
 to_toml_frontmatter(x::Union{AbstractString, Integer, AbstractFloat, Bool, Dates.DateTime, Dates.Time, Dates.Date}) = x
 to_toml_frontmatter(d::AbstractDict) = OrderedDict(k=>to_toml_frontmatter_collection(v, values(d)) for (k,v) in d)
 to_toml_frontmatter(A::AbstractArray) = [to_toml_frontmatter_collection(x, A) for x in sort_collection(A)]
-to_toml_frontmatter(s::AdvisorySource) = OrderedDict(string(f) => to_toml_frontmatter(getproperty(s, f)) for f in fieldnames(AdvisorySource) if is_populated(getfield(s, f)))
+to_toml_frontmatter(s::AdvisorySource) = OrderedDict(string(f) => to_toml_frontmatter(source_field(s, f)) for f in fieldnames(AdvisorySource) if is_populated(getfield(s, f)))
 to_toml_frontmatter_collection(x, _) = to_toml_frontmatter(x)
 function to_toml_frontmatter(a::Advisory)
     # Convert all fields to TOML with a few special cases:
@@ -548,7 +597,7 @@ function Base.print(io::IO, vuln::Advisory)
     frontdata = to_toml_frontmatter(vuln)
     frontmatter = sprint(frontdata) do io, x
         TOML.print(io, x;
-            inline_tables=IdSet{Dict{String,Any}}(src["database_specific"] for src in get(x, "jlsec_sources", ()) if SecurityAdvisories.exists(src, "database_specific")))
+            inline_tables=IdSet{AbstractDict}(src["database_specific"] for src in get(x, "jlsec_sources", ()) if SecurityAdvisories.exists(src, "database_specific")))
     end
     # I don't think it's possible for TOML.print to output ``` on a line, but just in case:
     nticks = maximum(x->length(x.captures[1])+1, eachmatch(r"^\s*(`+)\s*$", frontmatter), init=3)
@@ -644,8 +693,11 @@ function to_osv_dict(a::Severity)
     end
     return d
 end
-function to_osv_dict(a::Union{Reference, Credit, AdvisorySource})
+function to_osv_dict(a::Union{Reference, Credit})
     return OrderedDict(string(f) => to_osv_dict(getproperty(a, f)) for f in fieldnames(typeof(a)) if is_populated(getproperty(a, f)))
+end
+function to_osv_dict(s::AdvisorySource)
+    return OrderedDict(string(f) => to_osv_dict(source_field(s, f)) for f in fieldnames(AdvisorySource) if is_populated(getfield(s, f)))
 end
 function to_osv_dict(a::Advisory)
     # The only special thing we need to is `database_specific`

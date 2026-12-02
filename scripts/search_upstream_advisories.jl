@@ -6,14 +6,15 @@
 #     are considered
 #   * a package name, whose own advisories are considered — and with `components`, those of
 #     every upstream project it bundles
-#   * a datetime or a relative time (anything GNU `date -d` accepts, like `3 days ago`), after
-#     which the changed upstream advisories are considered, along with those of the packages
-#     registered since then (as above)
-# The considered advisories are grouped by the search that fleshes each out into a complete
-# pull request — a package search for the advisories against a Julia package itself, or a
-# component search for those against an upstream project, naming every package that bundles
-# it — and each group is searched afresh. The committed branches are described in the JSON
-# list written to the `results` path.
+#   * a datetime (like `2026-08-01` or `2026-08-01T12:00:00Z`) or a relative time (anything
+#     GNU `date -d` accepts, like `3 days ago`), after which the changed upstream advisories
+#     are considered, along with those of the packages registered since then (as above)
+# The considered advisories are grouped by the search that owns each and fleshes it out into a
+# complete pull request — a package search for the advisories against a Julia package itself,
+# or a component search for those against an upstream project, naming every package that
+# bundles it — and each group is searched afresh. When filtering, only the relevant considered
+# advisories warrant a search, and each search keeps only the relevant advisories it owns.
+# The committed branches are described in the JSON list written to the `results` path.
 using SecurityAdvisories: SecurityAdvisories, Advisory
 using GeneralMetadata: GeneralMetadata
 using DataStructures: OrderedDict
@@ -22,12 +23,36 @@ using Dates: Dates
 is_advisory_id(s) = startswith(s, "JLSEC") || startswith(s, "CVE") || startswith(s, "EUVD") || endswith(s, r"GHSA-\w{4}-\w{4}-\w{4}")
 is_project_id(s) = haskey(SecurityAdvisories.upstream_projects(), s)
 is_package_name(s) = haskey(GeneralMetadata.metadata(), s)
-# Anything GNU `date -d` accepts, as a UTC DateTime
-parse_datetime(s) = Dates.DateTime(chopsuffix(readchomp(`date -u -d $s +%Y-%m-%dT%H:%M:%S`), "Z"))
+
+"""
+    parse_datetime(s) -> Union{Dates.DateTime, Nothing}
+
+Parse an ISO 8601 date or UTC datetime, or else anything GNU `date -d` accepts (like
+`3 days ago`), as a UTC `DateTime`; `nothing` if neither can.
+"""
+function parse_datetime(s)
+    dt = tryparse(Dates.DateTime, chopsuffix(s, "Z"))
+    isnothing(dt) || return dt
+    d = tryparse(Dates.Date, s)
+    isnothing(d) || return Dates.DateTime(d)
+    out = IOBuffer()
+    success(pipeline(ignorestatus(`date -u -d $s +%Y-%m-%dT%H:%M:%S`), stdout=out, stderr=devnull)) || return nothing
+    return tryparse(Dates.DateTime, strip(String(take!(out))))
+end
 
 # Each fetch is remembered so fleshing out a group whose matches were already considered is free
 const fetched = Dict{Tuple{Function,String},Vector{Advisory}}()
 fetch_once(fetch, target) = get!(() -> fetch(target), fetched, (fetch, target))
+
+# `f(x)`, but log errors and return no advisories so the other fetches and searches continue
+function logging_errors(f, x)
+    try
+        return f(x)
+    catch ex
+        @error "Error searching for $x" exception=(ex, catch_backtrace())
+        return Advisory[]
+    end
+end
 
 """
     considered(haystack; components) -> (; advisories, explicit)
@@ -38,21 +63,24 @@ name explicitly (as opposed to those discovered by grouping the advisories).
 function considered(haystack; components)
     advisories = Advisory[]
     explicit = Set{String}()
-    packages_since(since) = SecurityAdvisories.packages_updated_since(since)
+    consider(fetch, target) = append!(advisories, logging_errors(t -> fetch_once(fetch, t), target))
     function consider_package(pkg)
-        append!(advisories, fetch_once(SecurityAdvisories.fetch_package_matches, pkg))
+        consider(SecurityAdvisories.fetch_package_matches, pkg)
         components || return
-        for proj in SecurityAdvisories.upstream_projects_for_package(pkg)
-            append!(advisories, fetch_once(SecurityAdvisories.fetch_component_matches, proj))
-        end
+        foreach(proj -> consider(SecurityAdvisories.fetch_component_matches, proj),
+            sort!(collect(SecurityAdvisories.upstream_projects_for_package(pkg))))
     end
     for item in strip.(split(haystack, ','; keepempty=false))
         if is_advisory_id(item)
             @info "considering $item"
-            append!(advisories, SecurityAdvisories.fetch_combinations([SecurityAdvisories.fetch_advisory(item)]))
+            found = SecurityAdvisories.fetch_combinations([SecurityAdvisories.fetch_advisory(item)])
+            append!(advisories, found)
+            (; packages, projects) = SecurityAdvisories.search_targets(found)
+            isempty(packages) && isempty(projects) && @warn "$item names no package or upstream project to search"
+            union!(explicit, packages, projects)
         elseif is_project_id(item)
             @info "considering the advisories against upstream project $item"
-            append!(advisories, fetch_once(SecurityAdvisories.fetch_component_matches, item))
+            consider(SecurityAdvisories.fetch_component_matches, item)
             push!(explicit, item)
         elseif is_package_name(item)
             @info "considering the advisories against $item"
@@ -61,22 +89,15 @@ function considered(haystack; components)
             components && union!(explicit, SecurityAdvisories.upstream_projects_for_package(item))
         else
             since = parse_datetime(item)
+            isnothing(since) && error("unrecognized haystack item $(repr(item)): expected an advisory id, an upstream project id, a package name, or a time")
+            # The changes since are what scheduled runs search, so failing to fetch them fails the run
+            # (and the next one considers this window again)
             @info "considering the advisories changed and the packages registered since $since"
             append!(advisories, SecurityAdvisories.fetch_recent_advisories(; since))
-            foreach(consider_package, packages_since(since))
+            foreach(consider_package, sort!(SecurityAdvisories.packages_updated_since(since)))
         end
     end
     return (; advisories, explicit)
-end
-
-# `search(target)`, but log errors and return no advisories so the other searches continue
-function try_search(search, target)
-    try
-        return search(target)
-    catch ex
-        @error "Error searching for $target" ex
-        return Advisory[]
-    end
 end
 
 """
@@ -85,35 +106,45 @@ end
 The advisories found per search, keyed by its branch name, per the module docs. Component
 searches come before package searches so their findings take precedence over the same
 advisories found by package. Searches with pending pull requests are skipped unless the
-haystack named them explicitly. Without `filter_results`, every match is returned rather
-than only the relevant ones.
+haystack named them explicitly. Without `filter_results`, every considered advisory
+warrants a search and every match is returned rather than only the relevant ones it owns.
 """
 function search(haystack; filter_results, components)
-    isempty(strip(haystack)) && error("nothing to search for: give a datetime, an advisory id, an upstream project id, or a package name")
+    isempty(strip(haystack)) && error("nothing to search for: give a time, an advisory id, an upstream project id, or a package name")
     (; advisories, explicit) = considered(haystack; components)
+    @info "considered $(length(advisories)) advisories"
+    filter_results && SecurityAdvisories.filter_relevant!(advisories)
     (; packages, projects) = SecurityAdvisories.search_targets(advisories)
     # Skip the discovered searches with pending PRs that jlsec-bot has already opened
     pending = setdiff(SecurityAdvisories.pending_search_branches(), explicit)
+    skipped = intersect(union(packages, projects), pending)
+    isempty(skipped) || @info "skipping the searches with pending pull requests" skipped
     packages, projects = setdiff(packages, pending), setdiff(projects, pending)
     @info "searching" packages projects
-    relevant = filter_results ? SecurityAdvisories.filter_relevant! : identity
-    search_component(proj) = relevant(copy(fetch_once(SecurityAdvisories.fetch_component_matches, proj)))
-    search_package(pkg) = relevant(copy(fetch_once(SecurityAdvisories.fetch_package_matches, pkg)))
     results = OrderedDict{String,Vector{Advisory}}()
-    for (searcher, names) in ((search_component, projects), (search_package, packages))
-        for name in sort!(collect(names))
+    for (fetch, search_relevant, names) in ((SecurityAdvisories.fetch_component_matches, SecurityAdvisories.search_component, projects),
+                                           (SecurityAdvisories.fetch_package_matches, SecurityAdvisories.search_package, packages))
+        for name in names
             @info "searching for $name"
-            results[name] = try_search(searcher, name)
+            matches = logging_errors(target -> copy(fetch_once(fetch, target)), name)
+            results[name] = filter_results ? search_relevant(name, matches) : matches
         end
     end
     return results
+end
+
+# The commit message body: how to reproduce a branch's search, and the run that made it
+function commit_footer(branch; filter_results)
+    footer = "`julia --project=. scripts/search_upstream_advisories.jl \"$branch\" \"$filter_results\" \"false\"`"
+    haskey(ENV, "GITHUB_RUN_ID") && (footer *= "\n$(ENV["GITHUB_SERVER_URL"])/$(ENV["GITHUB_REPOSITORY"])/actions/runs/$(ENV["GITHUB_RUN_ID"])")
+    return footer
 end
 
 # Boolean arguments default to true; only "false" turns them off
 function main(haystack = get(ARGS, 1, ""), filter_results = get(ARGS, 2, "") != "false",
               components = get(ARGS, 3, "") != "false", results_path = get(ARGS, 4, "search-results.json"))
     results = search(haystack; filter_results, components)
-    branches = SecurityAdvisories.commit_search_branches(results)
+    branches = SecurityAdvisories.commit_search_branches(results; footer = branch -> commit_footer(branch; filter_results))
     SecurityAdvisories.write_search_results(results_path, branches)
 end
 

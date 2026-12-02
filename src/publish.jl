@@ -19,37 +19,46 @@ function write_advisory_files(advisories)
     end
 end
 
-"""
-    commit_search_branch(branch, advisories, base)
+# GitHub rejects pull request bodies longer than 65536 characters
+const MAX_BODY_LENGTH = 60_000
+function truncate_body(body)
+    length(body) <= MAX_BODY_LENGTH && return body
+    return string(first(body, MAX_BODY_LENGTH), "\n\n*… truncated; see the changed files for the complete details.*\n")
+end
 
-Write the `advisories` to the branch `branch` (started afresh from `base`) and commit them,
+"""
+    commit_search_branch(branch, advisories, base; footer="")
+
+Write the `advisories` to the branch `branch` (started afresh from `base`) and commit them
+with the pull request title as the commit message's subject and the `footer` as its body,
 returning the pull request message as `(; branch, title, body, recipe_updates)`, or
 `nothing` when they change no advisory files.
 """
-function commit_search_branch(branch, advisories, base)
+function commit_search_branch(branch, advisories, base; footer="")
     run(`git checkout -q -B $branch $base`)
     write_advisory_files(advisories)
     run(`git add advisories`)
-    (; n_changed, title, body, recipe_updates) = search_pr_message("HEAD"; haystack=branch)
+    (; n_changed, title, body, recipe_updates) = search_pr_message("HEAD"; haystack=branch, branch)
     if n_changed == 0
         @info "no changes for $branch"
         return nothing
     end
-    run(`git commit -q -m $title`)
+    message = isempty(footer) ? title : string(title, "\n\n", footer)
+    run(`git commit -q -m $message`)
     @info "committed $n_changed changed advisories to $branch"
-    return (; branch, title, body, recipe_updates)
+    return (; branch, title, body=truncate_body(body), recipe_updates)
 end
 
 """
-    commit_search_branches(results)
+    commit_search_branches(results; footer=branch->"")
 
-Commit each `branch => advisories` pair in `results` with [`commit_search_branch`](@ref),
-starting each branch from the current commit and returning to it afterwards. An advisory
-committed to an earlier branch is left out of the later ones, so one search's findings
-take precedence in the order given. Returns the pull request messages of the branches
-with changes.
+Commit each `branch => advisories` pair in `results` with [`commit_search_branch`](@ref)
+(with the commit message body `footer(branch)`), starting each branch from the current
+commit and returning to it afterwards. An advisory committed to an earlier branch is left
+out of the later ones, so one search's findings take precedence in the order given.
+Returns the pull request messages of the branches with changes.
 """
-function commit_search_branches(results)
+function commit_search_branches(results; footer=branch->"")
     base = readchomp(`git rev-parse HEAD`)
     branches = []
     committed = Set{String}()
@@ -57,7 +66,7 @@ function commit_search_branches(results)
         advisories = filter(adv -> adv.id ∉ committed, advisories)
         isempty(advisories) && continue
         try
-            result = commit_search_branch(branch, advisories, base)
+            result = commit_search_branch(branch, advisories, base; footer=footer(branch))
             isnothing(result) || push!(branches, result)
             union!(committed, adv.id for adv in advisories)
         finally

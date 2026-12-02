@@ -1,3 +1,4 @@
+import Repology
 using JSON3: JSON3
 using TOML: TOML
 using Pkg: Pkg, Registry
@@ -7,6 +8,7 @@ using DataStructures: OrderedDict, DefaultDict
 using Dates: Dates
 using TimeZones: TimeZones
 using GeneralMetadata: GeneralMetadata
+using HistoricalStdlibVersions: HistoricalStdlibVersions
 
 const PREFIX="JLSEC"
 
@@ -25,8 +27,8 @@ struct VersionRange{V<:Union{VersionNumber, VersionString}}
     lbinclusive::Bool
     ubinclusive::Bool
 end
-VersionRange(x::AbstractString) = VersionRange{VersionString}(x)
-VersionRange{T}(x::AbstractString) where {T<:Union{VersionNumber, VersionString}} = something(tryparse(VersionRange{T}, x))
+VersionRange(x::AbstractString; project=nothing) = VersionRange{VersionString}(x; project)
+VersionRange{T}(x::AbstractString; project=nothing) where {T<:Union{VersionNumber, VersionString}} = something(tryparse(VersionRange{T}, x; project))
 function Base.in(x::T, r::VersionRange{T}) where {T<:Union{VersionNumber, VersionString}}
     return (r.lbinclusive ? x >= r.lb : x > r.lb) &&
            (r.ubinclusive ? x <= r.ub : x < r.ub)
@@ -39,9 +41,23 @@ function Base.:(>)(x::T, r::VersionRange{T}) where {T<:Union{VersionNumber, Vers
 end
 Base.:(==)(a::VersionRange, b::VersionRange) = (==)((a.lb, a.lbinclusive, a.ub, a.ubinclusive), (b.lb, b.lbinclusive, b.ub, b.ubinclusive))
 Base.hash(a::VersionRange, h::UInt) = hash((a.lb, a.lbinclusive, a.ub, a.ubinclusive), hash(0x80ebd9334ee9e2b1, h))
-Base.isless(a::VersionRange, b::VersionRange) = isless((a.lb, !a.lbinclusive, a.ub, a.ubinclusive), (b.lb, !b.lbinclusive, b.ub, b.ubinclusive))
-Base.tryparse(::Type{VersionRange}, x::AbstractString) = tryparse(VersionRange{VersionString}, x)
-function Base.tryparse(::Type{VersionRange{V}}, arg::AbstractString) where {V}
+Base.isless(a::VersionRange, b::VersionRange) =
+    bound_isless(lower_bound_tuple(a), lower_bound_tuple(b)) ||
+    (bound_equivalent(lower_bound_tuple(a), lower_bound_tuple(b)) && bound_isless(upper_bound_tuple(a), upper_bound_tuple(b)))
+Base.tryparse(::Type{VersionRange}, x::AbstractString; project=nothing) = tryparse(VersionRange{VersionString}, x; project)
+# The Repology project whose versioning scheme a `VersionString` range's bounds follow, if any
+version_project(r::VersionRange{VersionString}) = something(r.lb.project, r.ub.project, Some(nothing))
+parse_bound(::Type{VersionString}, str, project) = VersionString(str, project)
+function parse_bound(::Type{V}, str, project) where {V}
+    isnothing(project) || throw(ArgumentError("only VersionString bounds follow a project's versioning scheme"))
+    return tryparse(V, str)
+end
+"""
+    tryparse(VersionRange{V}, str; project=nothing)
+
+Parse a GitHub- or EUVD-style range. `VersionString` bounds follow the Repology `project`'s versioning scheme, if given.
+"""
+function Base.tryparse(::Type{VersionRange{V}}, arg::AbstractString; project=nothing) where {V}
     # This supports parsing both GitHub and EUVD-like range syntaxes.
     # GHSA range format is described at:
     #   https://docs.github.com/en/graphql/reference/objects#securityvulnerability
@@ -60,21 +76,21 @@ function Base.tryparse(::Type{VersionRange{V}}, arg::AbstractString) where {V}
         return VersionRange{V}(typemin(V), typemax(V), true, true)
     elseif startswith(str, "=")
         # An exact version number
-        v = tryparse(V, strip(chopprefix(str, "=")))
+        v = parse_bound(V, strip(chopprefix(str, "=")), project)
         isnothing(v) && return nothing
         return VersionRange{V}(v, v, true, true)
     elseif startswith(str, r"[<≤]")
         # An upper bound only, with an implicit minimum lower bound
-        ub = tryparse(V, strip(chopprefix(str, r"(?:<=|≤|<)")))
+        ub = parse_bound(V, strip(chopprefix(str, r"(?:<=|≤|<)")), project)
         isnothing(ub) && return nothing
         return VersionRange{V}(typemin(V), ub, true, startswith(str, r"(?:<=|≤)"))
     elseif startswith(str, r"[>≥]")
         # A lower bound that may have a comma-separated upper bound that follows
         parts = split(str, r",\s*(?=[<≤])", limit=2, keepempty=false)
         lower, upper = parts[1], get(parts, 2, string("<=",typemax(V)))
-        lb = tryparse(V, strip(chopprefix(lower, r"(?:>=|≥|>)")))
+        lb = parse_bound(V, strip(chopprefix(lower, r"(?:>=|≥|>)")), project)
         isnothing(lb) && return nothing
-        ub = tryparse(V, strip(chopprefix(upper, r"(?:<=|≤|<)")))
+        ub = parse_bound(V, strip(chopprefix(upper, r"(?:<=|≤|<)")), project)
         isnothing(ub) && return nothing
         return VersionRange{V}(lb, ub, startswith(lower, r"(?:>=|≥)"), startswith(upper, r"(?:<=|≤)"))
     elseif count(in(('<','≤')), str) == 1
@@ -84,9 +100,9 @@ function Base.tryparse(::Type{VersionRange{V}}, arg::AbstractString) where {V}
         length(parts) == 2 || return nothing
         lower, upper = parts
         contains(lower, ',') && return nothing # only the one comma before the operator is allowed
-        lb = tryparse(V, strip(lower))
+        lb = parse_bound(V, strip(lower), project)
         isnothing(lb) && return nothing
-        ub = tryparse(V, strip(chopprefix(upper, r"(?:<=|≤|<)")))
+        ub = parse_bound(V, strip(chopprefix(upper, r"(?:<=|≤|<)")), project)
         isnothing(ub) && return nothing
         return VersionRange{V}(lb, ub, true, startswith(upper, r"(?:<=|≤)"))
     end
@@ -119,12 +135,16 @@ end
 # Simple helpers for sorting correctly
 lower_bound_tuple(r::VersionRange) = (r.lb, !r.lbinclusive) # inclusive lower bounds are smaller than exclusive ones — they include a smaller version than their exclusive counterparts
 upper_bound_tuple(r::VersionRange) = (r.ub, r.ubinclusive)  # whereas inclusive upper bounds are bigger — they include a bigger version
+# Tuple comparisons break ties with `isequal`, which misses versions a project's scheme orders equally (1.0 and 1.0.0)
+version_equivalent(a, b) = !isless(a, b) && !isless(b, a)
+bound_isless((a, ai), (b, bi)) = isless(a, b) || (version_equivalent(a, b) && isless(ai, bi))
+bound_equivalent(a, b) = !bound_isless(a, b) && !bound_isless(b, a)
 function overlaps(a::VersionRange, b::VersionRange)
     smaller, bigger = a < b ? (a, b) : (b, a)
     # Ranges order by lower bound then upper bound, so the "smaller" range overlaps the "bigger" one if:
     # their lower bounds are the same, or the upper bound of the smaller one reaches into the bigger one
-    return (lower_bound_tuple(smaller) == lower_bound_tuple(bigger) ||
-            upper_bound_tuple(smaller) >= lower_bound_tuple(bigger))
+    return (bound_equivalent(lower_bound_tuple(smaller), lower_bound_tuple(bigger)) ||
+            !bound_isless(upper_bound_tuple(smaller), lower_bound_tuple(bigger)))
 end
 function merge_ranges(ranges)
     ranges = issorted(ranges) ? ranges : sort(ranges)
@@ -133,8 +153,8 @@ function merge_ranges(ranges)
     for rng in ranges
         base === nothing && (base = rng; continue) # first iteration
         # Incrementally widen `base` to "gobble up" any subsequent ranges it overlaps or _touches_ (if at least one endpoint is inclusive)
-        if overlaps(base, rng) || (base.ub == rng.lb && (base.ubinclusive || rng.lbinclusive))
-            ubtuple = max(upper_bound_tuple(base), upper_bound_tuple(rng))
+        if overlaps(base, rng) || (version_equivalent(base.ub, rng.lb) && (base.ubinclusive || rng.lbinclusive))
+            ubtuple = bound_isless(upper_bound_tuple(base), upper_bound_tuple(rng)) ? upper_bound_tuple(rng) : upper_bound_tuple(base)
             base = VersionRange(base.lb, ubtuple[1], base.lbinclusive, ubtuple[2])
         else
             push!(new_ranges, base)
@@ -212,10 +232,14 @@ function get_registry(reg=Registry.RegistrySpec(name="General", uuid = "23338594
     return Registry.RegistryInstance(name)
 end
 
+# Pkg 1.13 changed `registry_info(pkg)` to `registry_info(registry, pkg)`
+pkg_registry_info(reg, pkgentry) = applicable(Registry.registry_info, reg, pkgentry) ?
+    Registry.registry_info(reg, pkgentry) : Registry.registry_info(pkgentry)
+
 function registry_repositories(reg=get_registry())
     repos = Dict{Base.UUID, String}()
     for (uuid, pkgentry) in reg
-        repo = Registry.registry_info(pkgentry).repo
+        repo = pkg_registry_info(reg, pkgentry).repo
         isnothing(repo) && continue
         repos[uuid] = repo
     end
@@ -230,7 +254,7 @@ registry_has_package(name, reg=get_registry()) = !isempty(uuids_from_name(name, 
 
 available_versions_for_uuid(uuid) = available_versions_for_uuid(Base.UUID(uuid))
 function available_versions_for_uuid(uuid::Base.UUID, reg=get_registry())
-    version_info = Registry.registry_info(reg[uuid]).version_info
+    version_info = pkg_registry_info(reg, reg[uuid]).version_info
     return sort([version for (version, info) in version_info if !info.yanked])
 end
 
@@ -259,9 +283,13 @@ function readme_for_pkg(name, uuid, version; reg=get_registry())
 end
 
 # The two primary datastructures for connecting packages with upstream projects
+
 const PACKAGE_COMPONENTS = Ref{Dict{String,Any}}()
+# (package, project) => package version => the upstream versions Repology only guessed (`provenance = "heuristic"`)
+const HEURISTIC_COMPONENTS = Ref{Dict{Tuple{String,String},Dict{String,Set{String}}}}()
 function package_components()
     isassigned(PACKAGE_COMPONENTS) && return PACKAGE_COMPONENTS[]
+    heuristics = Dict{Tuple{String,String},Dict{String,Set{String}}}()
     pkg_version_upstream = Dict{String, Any}()
     for (pkg, pkgmeta) in GeneralMetadata.metadata()
         pkg_version_upstream[pkg] = OrderedDict{String, Any}()
@@ -286,16 +314,24 @@ function package_components()
                     d[proj_name] = unique(get(pi, "version", "*") for pi in upstream_proj_info if get(pi, "project", "") == proj_name)
                 end
                 pkg_version_upstream[pkg][v] = d
+                for proj_name in keys(d)
+                    infos = filter(pi -> get(pi, "project", "") == proj_name && haskey(pi, "version"), upstream_proj_info)
+                    is_guess(pi) = get(pi, "provenance", "") == "heuristic"
+                    # A version also identified by a non-heuristic source isn't a guess
+                    guessed = setdiff(Set(pi["version"] for pi in infos if is_guess(pi)), (pi["version"] for pi in infos if !is_guess(pi)))
+                    isempty(guessed) || (get!(Dict{String,Set{String}}, heuristics, (pkg, proj_name))[v] = guessed)
+                end
             end
         end
     end
+    HEURISTIC_COMPONENTS[] = heuristics
     return PACKAGE_COMPONENTS[] = pkg_version_upstream
 end
 
 const UPSTREAM_PROJECTS = Ref{Dict{String,Any}}()
 function upstream_projects()
     isassigned(UPSTREAM_PROJECTS) && return UPSTREAM_PROJECTS[]
-    info = TOML.parse(GitHub.fetch_file("mbauman","Repology.jl","data/cpes.toml";))
+    info = Repology.cpe_data()
     projects = Set(chopprefix(x, "repology.org/project/") for x in
         Iterators.flatmap(keys, Iterators.flatmap(values, values(package_components())))
         if startswith(x, "repology.org/project/"))
@@ -362,6 +398,9 @@ function vendor_products_for_project(proj)
     return unique(split(cpe, ":", limit=2) for cpe in get(upstream_projects(), proj, String[]))
 end
 
+"Map each version of `pkg` to its `proj` versions that are only heuristic guesses from source URLs"
+heuristic_versions(pkg, proj) = (package_components(); get(HEURISTIC_COMPONENTS[], (pkg, proj), Dict{String,Set{String}}()))
+
 function package_project_version_map(pkg, proj)
     d = OrderedDict{String,Any}()
     for (v, components) in package_components()[pkg]
@@ -374,7 +413,8 @@ end
     convert_versions(pkg_project_map, vulnerable_range)
 
 Convert the vulnerable range from an upstream project's version numbers to the Julia packages,
-using the pkg_project_map.
+using the pkg_project_map. Upstream versions are ordered by the versioning scheme of the
+project the range's bounds were parsed with (see [`VersionString`](@ref)), if any.
 
 In practice, this uses the GeneralMetadata.jl's `package_components.toml` table and a vulnerable range from an upstream advisory.
 
@@ -384,14 +424,21 @@ versions around it.
   - Otherwise, the "*" is bounded by the known versions around it
 """
 function convert_versions(pkg_project_map, vulnerable_range)
+    # Upstream versions are compared with the versioning scheme of the range's project
+    project = version_project(vulnerable_range)
     # Standardize to VersionNumber => Union{Nothing,Missing,Vector{VersionString}} pairs:
     versionmap = sort([VersionNumber(k) =>
             isnothing(v) || (v isa AbstractVector && isempty(v)) ? nothing :
             ismissing(v) || v == "*" || (v isa AbstractVector && "*" in v) ? missing :
-            v isa AbstractString ? [VersionString(v)] :
-            v isa AbstractVector ? VersionString.(v) :
+            v isa AbstractString ? [VersionString(v, project)] :
+            v isa AbstractVector ? VersionString.(v, project) :
             error("unsupported values of type $(typeof(v)) in pkg_project_map")
         for (k,v) in pkg_project_map], by=first)
+    # An upstream version whose form the project's versioning scheme can't order (like 1.2-3 without a known
+    # meaning for the hyphen) is unknown. Ambiguous range bounds (like CVE-style 25.0.0+rust) fall back to VersionString.
+    unorderable(v) = !isnothing(project) && isnothing(Repology.vercmp(project, v.str, v.str))
+    # Like a "*" among a release's platform versions, any unorderable one makes the whole release unknown
+    versionmap = [k => (v isa AbstractVector && any(unorderable, v) ? missing : v) for (k, v) in versionmap]
 
     versions = VersionRange{VersionNumber}[]
     # Now walk through the Julia package's versions and push all applicable (potentially disjoint) ranges of versions
@@ -480,7 +527,7 @@ function affected_julia_packages(description, vendorproductversions)
             found_match = true
             for matched_project in upstream_projects
                 matched_pkgs = packages_with_project(matched_project)
-                r = tryparse(VersionRange, version)
+                r = tryparse(VersionRange, version; project=chopprefix(matched_project, "repology.org/project/"))
                 for pkg in matched_pkgs
                     pkgs[pkg]["$vendor:$product"][version] = isnothing(r) ?
                         [VersionRange{VersionNumber}("*")] : convert_versions(package_project_version_map(pkg, matched_project), r)
@@ -536,20 +583,24 @@ end
 
 # TODO: use the above Pkg machinery for this, too
 const ALL_PKGS = Pair{String,String}[]
-function all_pkgs(toml_urls = [("JuliaRegistries", "General", "Registry.toml"),
-     ("JuliaLang", "julia", "stdlib/Project.toml")])
+function all_pkgs(toml_urls = [("JuliaRegistries", "General", "Registry.toml")])
     if isempty(ALL_PKGS)
+        # Combine three sources: current Julia's stdlib, HistoricalStdlibs, and the passed registry/registries
+        pkgs = [first(info)=>string(uuid) for (uuid, info) in Pkg.Types.stdlibs()]
+        for (_, stdlibs) in HistoricalStdlibVersions.STDLIBS_BY_VERSION
+            append!(pkgs, [info.name=>string(uuid) for (uuid, info) in stdlibs])
+        end
         for (owner, repo, path) in toml_urls
             registry = TOML.parse(GitHub.fetch_file(owner, repo, path; ref=nothing))
             if haskey(registry, "packages")
-                append!(ALL_PKGS, [info["name"]=>uuid for (uuid, info) in registry["packages"]])
+                append!(pkgs, [info["name"]=>uuid for (uuid, info) in registry["packages"]])
             elseif haskey(registry, "deps")
-                append!(ALL_PKGS, registry["deps"])
+                append!(pkgs, registry["deps"])
             else
                 error("Unexpected Pkg toml found at github.com/$owner/$repo/$path")
             end
         end
-        sort!(ALL_PKGS)
+        append!(ALL_PKGS, unique!(sort!(pkgs)))
     end
     return ALL_PKGS
 end
@@ -728,31 +779,48 @@ function packages_updated_since(since::Dates.DateTime)
 end
 
 """
+    search_targets(advisory) -> (; packages, projects)
     search_targets(advisories) -> (; packages, projects)
 
-Group a batch of advisories by the search that would flesh each out into a complete pull
-request: the direct advisories by the packages they name, and the upstream advisories by
-the projects (like `repology.org/project/curl`) of the components that identified them.
+The searches that own an advisory (or a batch of them): those that would flesh each out into
+a complete pull request. A direct advisory belongs to the package searches of the packages it
+names, and an upstream advisory to the component searches of the projects (like
+`repology.org/project/curl`) of the components that identified it.
 """
-function search_targets(advisories)
-    packages = Set{String}()
-    projects = Set{String}()
-    for adv in advisories
-        if is_direct(adv)
-            union!(packages, vulnerable_packages(adv))
-        else
-            union!(projects, (proj for src in adv.jlsec_sources for (vp, _) in src.affected for proj in upstream_projects_by_cpe(vp)))
-        end
-    end
-    return (; packages=sort!(collect(packages)), projects=sort!(collect(projects)))
+function search_targets(adv)
+    is_direct(adv) && return (; packages=unique(vulnerable_packages(adv)), projects=String[])
+    projects = unique(proj for src in adv.jlsec_sources for (vp, _) in src.affected
+        if contains(vp, ":") for proj in upstream_projects_by_cpe(vp))
+    return (; packages=String[], projects)
+end
+function search_targets(advisories::AbstractVector)
+    targets = search_targets.(advisories)
+    return (; packages=sort!(unique(Iterators.flatmap(t -> t.packages, targets))),
+              projects=sort!(unique(Iterators.flatmap(t -> t.projects, targets))))
+end
+
+"""
+    owns(target, advisory)
+
+Whether the package or upstream project `target` (see [`search_targets`](@ref)) owns the `advisory`.
+"""
+owns(target, adv) = let (; packages, projects) = search_targets(adv)
+    target in packages || target in projects
 end
 
 """
     pending_search_branches()
 
-The branch names of jlsec-bot's pending pull requests; searches skip these packages and upstream projects.
+The branch names of jlsec-bot's pending pull requests: the packages and upstream projects
+whose searches already await review.
 """
-pending_search_branches() = Set(GitHub.fetch_branches("jlsec-bot", "SecurityAdvisories.jl"))
+function pending_search_branches()
+    url = "$(GitHub.GITHUB_API_BASE)/repos/JuliaLang/SecurityAdvisories.jl/pulls?state=open&per_page=100"
+    prs = GitHub.fetch_all_pages(url, GitHub.build_headers())
+    # A pull request's head repository is null once its fork is deleted
+    from_bot(pr) = (repo = pr["head"]["repo"]; !isnothing(repo) && repo["full_name"] == "jlsec-bot/SecurityAdvisories.jl")
+    return Set(String(pr["head"]["ref"]) for pr in prs if from_bot(pr))
+end
 
 """
     fetch_combinations(batch)
@@ -833,17 +901,32 @@ function fetch_combinations(batch)
 end
 
 """
+    strip_reviewed!(advisory)
+
+Remove the assessments that a human already reviewed: those rejected in
+`advisories/rejected.toml` (see [`strip_rejected!`](@ref)) and the upstream claims that its
+existing JLSEC advisory overrides (see [`drop_overridden_affected!`](@ref)).
+"""
+function strip_reviewed!(advisory)
+    strip_rejected!(advisory)
+    existing = find_existing_jlsec(advisory.id, vcat(advisory.upstream, advisory.aliases))
+    isnothing(existing) || drop_overridden_affected!(advisory, existing.jlsec_overridden_affected)
+    return advisory
+end
+
+"""
     is_relevant(advisory)
 
 Whether an advisory is worth suggesting: published since Julia 1.0 and either new — valid
-and still vulnerable after `strip_rejected!` — or a material update to its existing JLSEC
-advisory (new packages, additional upper bounds, or no longer valid).
+and still vulnerable after [`strip_reviewed!`](@ref) — or a material update to its existing
+JLSEC advisory (new packages, additional upper bounds, or no longer valid).
 """
 function is_relevant(advisory)
     existing = find_existing_jlsec(advisory.id, vcat(advisory.upstream, advisory.aliases))
     pkgs = vulnerable_packages(advisory)
     vuln_with_upper_bound(x) = has_upper_bound(x) && is_vulnerable(x)
-    return minimum(x.published for x in advisory.jlsec_sources) > Dates.Date(2018,8,8) && # only consider advisories since Julia 1.0
+    published = [x.published for x in advisory.jlsec_sources if !isnothing(x.published)]
+    return (isempty(published) || minimum(published) > Dates.Date(2018,8,8)) && # only consider advisories since Julia 1.0
         (!isnothing(existing) ? (
             # An update to an existing advisory; only suggest it if the new one:
             !isempty(setdiff(pkgs, vulnerable_packages(existing))) || # contains new packages
@@ -856,23 +939,27 @@ function is_relevant(advisory)
         ))
 end
 
-# Strip reviewed-and-rejected assessments, then keep the relevant advisories
-filter_relevant!(advisories) = filter!(is_relevant, map(strip_rejected!, advisories))
+# Strip the reviewed assessments, then keep the relevant advisories
+function filter_relevant!(advisories)
+    foreach(strip_reviewed!, advisories)
+    return filter!(is_relevant, advisories)
+end
 
 """
-    search_package(pkg)
+    search_package(pkg, matches=fetch_package_matches(pkg))
 
-The relevant advisories against the package `pkg` itself: those on its repository and those
-mentioning it by name. Advisories against the upstream components it bundles are found by
-[`search_component`](@ref) instead.
+The relevant advisories against the package `pkg` itself among its `matches` (which are
+filtered in place): those on its repository and those mentioning it by name that are
+direct advisories naming it. Advisories against the upstream components it bundles are
+found by [`search_component`](@ref) instead.
 """
-search_package(pkg) = filter_relevant!(fetch_package_matches(pkg))
+search_package(pkg, matches=fetch_package_matches(pkg)) = filter!(adv -> owns(pkg, adv), filter_relevant!(matches))
 
 """
-    search_component(proj)
+    search_component(proj, matches=fetch_component_matches(proj))
 
 The relevant advisories against the components provided by the upstream project `proj` (an
-id like `repology.org/project/curl`, as tracked in GeneralMetadata), naming every package
-that bundles them.
+id like `repology.org/project/curl`, as tracked in GeneralMetadata) among its `matches`
+(which are filtered in place), naming every package that bundles them.
 """
-search_component(proj) = filter_relevant!(fetch_component_matches(proj))
+search_component(proj, matches=fetch_component_matches(proj)) = filter!(adv -> owns(proj, adv), filter_relevant!(matches))

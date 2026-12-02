@@ -477,13 +477,13 @@ function print_body_output(io, body)
 end
 
 """
-    print_search_pr_outputs(io, spec; dir=pwd(), haystack=nothing)
+    print_search_pr_outputs(io, spec; dir=pwd(), haystack=nothing, branch=nothing)
 
 Write the pull request `n_changed=`, `title=`, `recipe_updates=`, and multiline `body`
 GitHub Actions outputs from [`search_pr_message`](@ref).
 """
-function print_search_pr_outputs(io, spec; dir=pwd(), haystack=nothing)
-    (; n_changed, title, recipe_updates, body) = search_pr_message(spec; dir, haystack)
+function print_search_pr_outputs(io, spec; dir=pwd(), haystack=nothing, branch=nothing)
+    (; n_changed, title, recipe_updates, body) = search_pr_message(spec; dir, haystack, branch)
     println(io, "n_changed=", n_changed)
     println(io, "title=", title)
     println(io, "recipe_updates=", JSON3.write(recipe_updates))
@@ -491,14 +491,15 @@ function print_search_pr_outputs(io, spec; dir=pwd(), haystack=nothing)
 end
 
 """
-    search_pr_message(spec; dir=pwd(), haystack=nothing) -> (; n_changed, title, recipe_updates, body)
+    search_pr_message(spec; dir=pwd(), haystack=nothing, branch=nothing) -> (; n_changed, title, recipe_updates, body)
 
 Compose the pull request title, body, and the recipe updates it warrants entirely from the
 advisory files that changed across the `git diff`-style revision `spec`. The optional
 `haystack` describes what was searched to produce the changes; without it the body simply
-describes the changes themselves.
+describes the changes themselves. The optional `branch` names the search in the title
+when there are too many packages to list.
 """
-function search_pr_message(spec; dir=pwd(), haystack=nothing)
+function search_pr_message(spec; dir=pwd(), haystack=nothing, branch=nothing)
     changed = changed_advisories(spec; dir)
     results = [c.advisory for c in changed]
     olds = Dict(c.advisory.id => c.old for c in changed)
@@ -508,18 +509,23 @@ function search_pr_message(spec; dir=pwd(), haystack=nothing)
 
     # Identify unbounded JLLs whose upstream fix is known but not yet built; these
     # are actionable via an Yggdrasil recipe update (requested in a workflow step)
-    recipe_updates = Dict{String, VersionString}()
+    recipe_updates = Dict{Tuple{String, Union{Nothing, String}}, VersionString}()
     for adv in results, (name, version) in recipe_update_candidates(adv)
-        recipe_updates[name] = max(get(recipe_updates, name, version), version)
+        key = (name, version.project)
+        recipe_updates[key] = max(get(recipe_updates, key, version), version)
     end
 
     verb = n_modified > 0 && n_created == 0 ? "Update" :
            n_modified == 0 && n_created > 0 ? "Publish" : "Publish and update"
     unique_pkgs = unique(Iterators.flatten(vulnerable_packages.(results)))
     pkg_str = length(unique_pkgs) <= 3 ? join(unique_pkgs, ", ", " and ") : "$(length(unique_pkgs)) packages"
+    # Add a reference to the branch name when we omit package names
+    if branch !== nothing && length(unique_pkgs) > 3
+        pkg_str = string(pkg_str, " related to ", branch)
+    end
     advisory_str = n_total == 1 ? "advisory" : "advisories"
     title = "[automatic] $verb $n_total $advisory_str for $pkg_str"
-    recipe_updates = [Dict("name"=>name, "version"=>string(version)) for (name, version) in sort!(collect(recipe_updates))]
+    recipe_updates = [Dict("name"=>name, "version"=>string(version)) for ((name, _), version) in sort!(collect(recipe_updates), by=x->(x[1][1], something(x[1][2], "")))]
     body = sprint() do io
         pkgs_str = join("**" .* unique_pkgs .* "**", ", ", ", and ")
         if haystack !== nothing
@@ -577,8 +583,11 @@ function search_pr_message(spec; dir=pwd(), haystack=nothing)
 
                 println(io, "    | ", link_pkg(pkg), " version | ", join(link_proj.(vulnerable_projs) .* " version", " | "), " |")
                 println(io, "    |-|", join(fill("-", length(vulnerable_projs)), "|"), "|")
+                heuristics = Dict(p => heuristic_versions(pkg, p) for p in vulnerable_projs)
+                mark(v, p, ups) = haskey(heuristics[p], v) ?
+                    join((x in heuristics[p][v] ? "$x ⚠" : x for x in ups), ", ") : ups
                 for (v, ups) in pkg_version_upstream[pkg]
-                    println(io, "    | $v | ", join((ups[p] for p in vulnerable_projs), " | "), " | ")
+                    println(io, "    | $v | ", join((mark(v, p, ups[p]) for p in vulnerable_projs), " | "), " | ")
                 end
                 println(io)
                 println(io, "    </details>\n")
@@ -586,6 +595,11 @@ function search_pr_message(spec; dir=pwd(), haystack=nothing)
                 last_version, last_version_info = last(pkg_version_upstream[pkg])
                 if any(x->ismissing(x) || x=="*", values(last_version_info))
                     println(io, "    * **⚠ The latest version (v$last_version) has incomplete or missing metadata**")
+                end
+                for proj in intersect(pkg_projects, vulnerable_projs)
+                    n = length(heuristics[proj])
+                    n > 0 && println(io, "    * **⚠ The ", link_proj(proj), " version", n == 1 ? " of 1 release was" : "s of $n releases were",
+                        " guessed heuristically from source URLs** (marked ⚠ above); check them before trusting these ranges")
                 end
                 has_early_missings = false
                 has_intervening_missings = false
