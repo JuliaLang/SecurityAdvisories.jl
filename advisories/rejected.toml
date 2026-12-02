@@ -2408,8 +2408,13 @@ reason = "This affects the MiniZip writer in zlib contrib, not libz; OpenResty l
 
 [CVE-2026-85091]
 aliases = ["GHSA-g5fp-32jq-cfw2", "EUVD-2026-70301"]
-packages = ["Openresty_jll"]
-reason = "This affects zlib's gzip writer; OpenResty links selected zlib objects but not the gzip writer and does not ship a separate libz. Reviewed in #685."
+packages = ["Openresty_jll", "fmusim_jll"]
+reason = "This affects zlib's gzip writer. OpenResty links selected zlib objects but not the gzip writer and does not ship a separate libz. fmusim does not build or redistribute the gzip writer; earlier builds use Zlib_jll separately. Reviewed in #685."
+
+[CVE-2026-27171]
+aliases = ["GHSA-h858-mf2m-8jf4", "EUVD-2026-8063"]
+packages = ["fmusim_jll"]
+reason = "This affects the zlib CRC combination implementation, which fmusim does not redistribute; earlier builds use Zlib_jll separately. Reviewed in #685."
 
 [CVE-2026-89157]
 aliases = ["GHSA-797w-fgfq-r75v", "EUVD-2026-75943"]
