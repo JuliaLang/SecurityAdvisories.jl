@@ -1,0 +1,94 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2056",
+    "modified": "2026-12-02T20:46:49.012Z",
+    "published": "2026-12-02T20:46:49.012Z",
+    "upstream": [
+        "CVE-2024-47835",
+        "EUVD-2024-42839"
+    ],
+    "details": "GStreamer is a library for constructing graphs of media-handling components. A null pointer dereference vulnerability has been detected in the `parse_lrc` function within gstsubparse.c. The `parse_lrc` function calls strchr() to find the character ']' in the string line. The pointer returned by this call is then passed to `g_strdup()`. However, if the string line does not contain the character ']', strchr() returns NULL, and a call to `g_strdup`(start + 1) leads to a null pointer dereference. This vulnerability is fixed in 1.24.10.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "source": "NVD"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "GstPluginsBase_jll",
+                "purl": "pkg:julia/GstPluginsBase_jll?uuid=e8a05a0c-2c7d-51b7-a4ec-976abaf7f9a3"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://gitlab.freedesktop.org/gstreamer/gstreamer/-/merge_requests/8039.patch"
+        },
+        {
+            "type": "WEB",
+            "url": "https://gstreamer.freedesktop.org/security/sa-2024-0029.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.debian.org/debian-lts-announce/2024/12/msg00021.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://securitylab.github.com/advisories/GHSL-2024-263_Gstreamer/"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2024-47835",
+                "imported": "2026-12-02T20:28:17.261Z",
+                "modified": "2026-06-17T07:57:50.503Z",
+                "published": "2024-12-12T02:03:43.163Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2024-47835",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2024-47835",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "gstreamer:gstreamer": [
+                        "< 1.24.10"
+                    ]
+                }
+            },
+            {
+                "id": "EUVD-2024-42839",
+                "imported": "2026-12-02T20:28:18.663Z",
+                "modified": "2025-11-03T22:21:51Z",
+                "published": "2024-12-11T19:17:26Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2024-42839",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2024-42839",
+                "affected": {
+                    "GStreamer:GStreamer": [
+                        "< 1.24.10"
+                    ]
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,71 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2058",
+    "modified": "2026-12-02T20:46:49.012Z",
+    "published": "2026-12-02T20:46:49.012Z",
+    "upstream": [
+        "CVE-2025-47807"
+    ],
+    "details": "In GStreamer through 1.26.1, the subparse plugin's `subrip_unescape_formatting` function may dereference a NULL pointer while parsing a subtitle file, leading to a crash.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "GstPluginsBase_jll",
+                "purl": "pkg:julia/GstPluginsBase_jll?uuid=e8a05a0c-2c7d-51b7-a4ec-976abaf7f9a3"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/atredispartners/advisories/blob/master/2025/ATREDIS-2025-0003.md"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/atredispartners/advisories/blob/master/2025/ATREDIS-2025-0003.md"
+        },
+        {
+            "type": "WEB",
+            "url": "https://gstreamer.freedesktop.org/security/"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2025-47807",
+                "imported": "2026-12-02T20:28:17.263Z",
+                "modified": "2026-06-17T09:28:42.617Z",
+                "published": "2025-08-07T20:15:27.833Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2025-47807",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-47807",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "gstreamer:gstreamer": [
+                        "< 1.26.2"
+                    ]
+                }
+            }
+        ]
+    }
+}

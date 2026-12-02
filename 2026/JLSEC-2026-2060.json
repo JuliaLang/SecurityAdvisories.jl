@@ -1,0 +1,103 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2060",
+    "modified": "2026-12-02T20:46:49.012Z",
+    "published": "2026-12-02T20:46:49.012Z",
+    "upstream": [
+        "CVE-2026-18297",
+        "GHSA-gqxr-5q6c-5cqh",
+        "EUVD-2026-63446"
+    ],
+    "summary": "GStreamer OGG File Parsing Stack-based Buffer Overflow Remote Code Execution Vulnerability. This...",
+    "details": "GStreamer OGG File Parsing Stack-based Buffer Overflow Remote Code Execution Vulnerability. This vulnerability allows remote attackers to execute arbitrary code on affected installations of GStreamer. User interaction is required to exploit this vulnerability in that the target must visit a malicious page or open a malicious file.\n\nThe specific flaw exists within the parsing of OGG files. The issue results from the lack of proper validation of the length of user-supplied data prior to copying it to a stack-based buffer. An attacker can leverage this vulnerability to execute code in the context of the current process. Was ZDI-CAN-29584.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.0/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "GstPluginsBase_jll",
+                "purl": "pkg:julia/GstPluginsBase_jll?uuid=e8a05a0c-2c7d-51b7-a4ec-976abaf7f9a3"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-gqxr-5q6c-5cqh"
+        },
+        {
+            "type": "WEB",
+            "url": "https://gstreamer.freedesktop.org/security/sa-2026-0053.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-18297"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.zerodayinitiative.com/advisories/ZDI-26-465"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.zerodayinitiative.com/advisories/ZDI-26-465/"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-18297",
+                "imported": "2026-12-02T20:28:17.269Z",
+                "modified": "2026-10-26T10:10:00.140Z",
+                "published": "2026-08-20T17:17:26.507Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-18297",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-18297",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "gstreamer:gstreamer": [
+                        "< 1.28.5"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-gqxr-5q6c-5cqh",
+                "imported": "2026-12-02T20:28:25.039Z",
+                "modified": "2026-08-20T18:31:06Z",
+                "published": "2026-08-20T18:30:57Z",
+                "url": "https://api.github.com/advisories/GHSA-gqxr-5q6c-5cqh",
+                "html_url": "https://github.com/advisories/GHSA-gqxr-5q6c-5cqh"
+            },
+            {
+                "id": "EUVD-2026-63446",
+                "imported": "2026-12-02T20:28:18.661Z",
+                "modified": "2026-08-27T16:24:54Z",
+                "published": "2026-08-20T16:22:17Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-63446",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-63446",
+                "affected": {
+                    "GStreamer:GStreamer": [
+                        "e3d33ecb5765f11c85b5ba739a0f1cf2bea81abe"
+                    ]
+                }
+            }
+        ]
+    }
+}
