@@ -3041,12 +3041,12 @@ packages = ["FFplay_jll"]
 reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
 
 [CVE-2026-125172]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The affected EVC decoder requires libxevd, which neither FFmpeg JLL enables. FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
 
 [CVE-2026-125173]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The affected EVC decoder requires libxevd, which neither FFmpeg JLL enables. FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
 
 [CVE-2026-125174]
 packages = ["FFplay_jll"]
@@ -3137,28 +3137,28 @@ packages = ["FFplay_jll"]
 reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
 
 [CVE-2026-125196]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The affected APV encoder requires liboapv, which neither FFmpeg JLL enables. FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
 
 [CVE-2026-125197]
 packages = ["FFplay_jll"]
 reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
 
 [CVE-2026-125198]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The affected MediaCodec wrapper requires Android and JNI. Neither FFmpeg JLL targets Android or enables JNI. FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
 
 [CVE-2026-125199]
 packages = ["FFplay_jll"]
 reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
 
 [CVE-2026-125200]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+packages = ["FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The affected libx265 HEVC encoder is enabled only in FFMPEG_jll; FFMPEG_nogpl_jll does not enable libx265. FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
 
 [CVE-2026-125201]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The affected AV1 hardware decoder requires Vulkan video support, which neither FFmpeg JLL builds. FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
 
 [CVE-2026-125202]
 packages = ["FFplay_jll"]
@@ -3169,8 +3169,8 @@ packages = ["FFplay_jll"]
 reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
 
 [CVE-2026-125204]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The affected WebP encoder requires libwebp, which neither FFmpeg JLL enables. FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
 
 [CVE-2026-125205]
 packages = ["FFplay_jll"]
@@ -3193,12 +3193,12 @@ packages = ["FFplay_jll"]
 reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
 
 [CVE-2026-125210]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The affected ARIB caption decoder requires libaribcaption, which neither FFmpeg JLL enables. FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
 
 [CVE-2026-125211]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The affected ARIB caption decoder requires libaribcaption, which neither FFmpeg JLL enables. FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
 
 [CVE-2026-125212]
 packages = ["FFplay_jll"]
@@ -3293,28 +3293,28 @@ packages = ["FFplay_jll"]
 reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
 
 [CVE-2026-125235]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The affected Intel Quick Sync Video encoder requires libmfx or libvpl, neither of which the FFmpeg JLLs enable. FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
 
 [CVE-2026-125236]
 packages = ["FFplay_jll"]
 reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
 
 [CVE-2026-125237]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The affected DPX hardware decoding path requires Vulkan video support, which neither FFmpeg JLL builds. FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
 
 [CVE-2026-125238]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The affected EVC decoder requires libxevd, which neither FFmpeg JLL enables. FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
 
 [CVE-2026-125239]
 packages = ["FFplay_jll"]
 reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
 
 [CVE-2026-125240]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The affected JPEG XS decoder requires libsvtjpegxs, which neither FFmpeg JLL enables. FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
 
 [CVE-2026-125241]
 packages = ["FFplay_jll"]
@@ -3345,12 +3345,12 @@ packages = ["FFplay_jll"]
 reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
 
 [CVE-2026-125248]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The affected FFV1 hardware encoder requires Vulkan support, which neither FFmpeg JLL builds. FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
 
 [CVE-2026-125249]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The affected hardware decoding path requires Vulkan video support, which neither FFmpeg JLL builds. FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
 
 [CVE-2026-125250]
 packages = ["FFplay_jll"]
@@ -3401,12 +3401,12 @@ packages = ["FFplay_jll"]
 reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
 
 [CVE-2026-125262]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The affected LCEVC decoder requires liblcevc_dec, which neither FFmpeg JLL enables. FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
 
 [CVE-2026-125263]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "The affected LCEVC enhancement decoding path requires liblcevc_dec, which neither FFmpeg JLL enables. FFplay_jll ships only the player; the affected code is supplied by the separate FFMPEG_jll dependency."
 
 [CVE-2026-125264]
 packages = ["FFplay_jll"]
