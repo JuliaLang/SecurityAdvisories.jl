@@ -2050,3 +2050,7 @@ reason = "Affects only Apache Thrift's Python, Go, PHP and Java bindings; Thrift
 aliases = ["GHSA-2f9f-gq7v-9h6m", "EUVD-2026-27243"]
 packages = ["Thrift_jll"]
 reason = "Affects only Apache Thrift's Dart, Delphi, Erlang, Go, Haxe, Java, Lua, .NET, PHP, Python, Ruby, Rust and Swift bindings (the fix, apache/thrift@d515221, does not touch lib/cpp); Thrift_jll builds only the Thrift compiler and the C++ library (BUILD_CPP=ON; Python, JavaScript and Node.js are disabled and its only dependency is boost, so no c_glib, Go, Java, Ruby or Rust bindings are built). Reviewed in #433."
+
+[CVE-2026-111497]
+packages = ["Arrow_jll"]
+reason = "Arrow_jll does not vendor Brotli: it is built with ARROW_WITH_BROTLI against the separate brotli_jll dependency, which carries this advisory itself. Reviewed in #419."
