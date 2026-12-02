@@ -1,0 +1,161 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1921",
+    "modified": "2026-12-02T15:31:00.452Z",
+    "published": "2026-12-02T15:31:00.452Z",
+    "upstream": [
+        "CVE-2022-32213",
+        "GHSA-5689-v88g-g6rv",
+        "EUVD-2022-6237"
+    ],
+    "summary": "llhttp allows HTTP Request Smuggling via Flawed Parsing of Transfer-Encoding",
+    "details": "The llhttp parser in the http module in Node.js v17.x does not correctly parse and validate Transfer-Encoding headers and can lead to HTTP Request Smuggling (HRS).\n\nImpacts:\n\n  - All versions of the nodejs 18.x, 16.x, and 14.x releases lines.\n  - llhttp v6.0.7 and llhttp v2.1.5 contains the fixes that were updated inside Node.js",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "16.20.2+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "NodeJS_16_jll",
+                "purl": "pkg:julia/NodeJS_16_jll?uuid=a4b94fbf-73f5-58ff-888d-48a8396e17f6"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "18.12.1+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "libnode_jll",
+                "purl": "pkg:julia/libnode_jll?uuid=76d26698-d9ba-5ca1-ae24-4ac9393d02a0"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-332410.pdf"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-5689-v88g-g6rv"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/nodejs/llhttp/commit/18a4afc7ffb4e49dc9e2daebc50588199a6d1dbb"
+        },
+        {
+            "type": "WEB",
+            "url": "https://hackerone.com/reports/1524555"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/2ICG6CSIB3GUWH5DUSQEVX53MOJW7LYK/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/QCNN3YG2BCLS4ZEKJ3CLSUT6AS7AXTH3/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/VMQK5L5SBYD47QQZ67LEMHNQ662GH3OY/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/2ICG6CSIB3GUWH5DUSQEVX53MOJW7LYK/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/QCNN3YG2BCLS4ZEKJ3CLSUT6AS7AXTH3/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/VMQK5L5SBYD47QQZ67LEMHNQ662GH3OY/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nodejs.org/en/blog/vulnerability/july-2022-security-releases/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-32213"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20220915-0001/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.debian.org/security/2023/dsa-5326"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2022-32213",
+                "imported": "2026-12-02T14:45:39.611Z",
+                "modified": "2026-06-17T04:46:53.047Z",
+                "published": "2022-07-14T15:15:08.287Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2022-32213",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2022-32213",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "nodejs:node.js": [
+                        ">= 14.0.0, <= 14.14.0",
+                        ">= 14.15.0, < 14.20.1",
+                        ">= 16.0.0, <= 16.12.0",
+                        ">= 16.13.0, < 16.17.1",
+                        ">= 18.0.0, < 18.9.1"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-5689-v88g-g6rv",
+                "imported": "2026-12-02T14:49:03.091Z",
+                "modified": "2023-07-10T21:31:53Z",
+                "published": "2022-07-15T00:00:18Z",
+                "url": "https://api.github.com/advisories/GHSA-5689-v88g-g6rv",
+                "html_url": "https://github.com/advisories/GHSA-5689-v88g-g6rv"
+            },
+            {
+                "id": "EUVD-2022-6237",
+                "imported": "2026-12-02T14:45:41.787Z",
+                "modified": "2025-04-30T22:24:45Z",
+                "published": "2022-07-14T00:00:00Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2022-6237",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2022-6237"
+            }
+        ]
+    }
+}

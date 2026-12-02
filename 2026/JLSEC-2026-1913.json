@@ -1,0 +1,152 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1913",
+    "modified": "2026-12-02T15:31:00.452Z",
+    "published": "2026-12-02T15:31:00.452Z",
+    "upstream": [
+        "CVE-2021-22939",
+        "GHSA-9mvv-4q4j-q2j8",
+        "EUVD-2021-10068"
+    ],
+    "summary": "If the Node.js https API was used incorrectly and \"undefined\" was in passed for the ...",
+    "details": "If the Node.js https API was used incorrectly and \"undefined\" was in passed for the \"rejectUnauthorized\" parameter, no error was returned and connections to servers with an expired certificate would have been accepted.",
+    "severity": [
+        {
+            "type": "CVSS_V2",
+            "score": "AV:N/AC:L/Au:N/C:N/I:P/A:N",
+            "source": "NVD"
+        },
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "16.15.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "NodeJS_16_jll",
+                "purl": "pkg:julia/NodeJS_16_jll?uuid=a4b94fbf-73f5-58ff-888d-48a8396e17f6"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "16.14.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "libnode_jll",
+                "purl": "pkg:julia/libnode_jll?uuid=76d26698-d9ba-5ca1-ae24-4ac9393d02a0"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://cert-portal.siemens.com/productcert/pdf/ssa-389290.pdf"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-9mvv-4q4j-q2j8"
+        },
+        {
+            "type": "WEB",
+            "url": "https://hackerone.com/reports/1278254"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.debian.org/debian-lts-announce/2022/10/msg00006.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nodejs.org/en/blog/vulnerability/aug-2021-security-releases/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2021-22939"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.gentoo.org/glsa/202401-02"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20210917-0003/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.oracle.com/security-alerts/cpujan2022.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.oracle.com/security-alerts/cpujul2022.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.oracle.com/security-alerts/cpuoct2021.html"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2021-22939",
+                "imported": "2026-12-02T14:45:39.457Z",
+                "modified": "2026-06-17T03:38:04.107Z",
+                "published": "2021-08-16T19:15:13.897Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2021-22939",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2021-22939",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "nodejs:node.js": [
+                        ">= 12.0.0, < 12.22.5",
+                        ">= 14.0.0, < 14.17.5",
+                        ">= 16.0.0, < 16.6.2"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-9mvv-4q4j-q2j8",
+                "imported": "2026-12-02T14:50:40.549Z",
+                "modified": "2024-01-05T12:30:19Z",
+                "published": "2022-05-24T19:11:14Z",
+                "url": "https://api.github.com/advisories/GHSA-9mvv-4q4j-q2j8",
+                "html_url": "https://github.com/advisories/GHSA-9mvv-4q4j-q2j8"
+            },
+            {
+                "id": "EUVD-2021-10068",
+                "imported": "2026-12-02T14:45:41.787Z",
+                "modified": "2025-04-30T22:24:36Z",
+                "published": "2021-08-16T00:00:00Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2021-10068",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2021-10068"
+            }
+        ]
+    }
+}

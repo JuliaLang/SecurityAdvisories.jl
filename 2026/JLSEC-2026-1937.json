@@ -1,0 +1,137 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1937",
+    "modified": "2026-12-02T15:31:00.452Z",
+    "published": "2026-12-02T15:31:00.452Z",
+    "upstream": [
+        "CVE-2023-32002",
+        "GHSA-9m48-r3w4-x35v",
+        "EUVD-2023-36290"
+    ],
+    "summary": "The use of `Module._load()` can bypass the policy mechanism and require modules outside of the...",
+    "details": "The use of `Module._load()` can bypass the policy mechanism and require modules outside of the policy.json definition for a given module.\n\nThis vulnerability affects all users using the experimental policy mechanism in all active release lines: 16.x, 18.x and, 20.x.\n\nPlease note that at the time this CVE was issued, the policy is an experimental feature of Node.js.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "16.20.2+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "NodeJS_16_jll",
+                "purl": "pkg:julia/NodeJS_16_jll?uuid=a4b94fbf-73f5-58ff-888d-48a8396e17f6"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "NodeJS_18_jll",
+                "purl": "pkg:julia/NodeJS_18_jll?uuid=c1e1d063-8311-5f52-a749-c7b05e91ae37"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "16.14.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "libnode_jll",
+                "purl": "pkg:julia/libnode_jll?uuid=76d26698-d9ba-5ca1-ae24-4ac9393d02a0"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-9m48-r3w4-x35v"
+        },
+        {
+            "type": "WEB",
+            "url": "https://hackerone.com/reports/1960870"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-32002"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20230915-0009"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20230915-0009/"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2023-32002",
+                "imported": "2026-12-02T14:45:39.823Z",
+                "modified": "2026-06-17T05:57:49.263Z",
+                "published": "2023-08-21T17:15:47Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2023-32002",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2023-32002",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "nodejs:node.js": [
+                        ">= 16.0.0, <= 16.20.1",
+                        ">= 18.0.0, <= 18.17.0",
+                        ">= 20.0.0, <= 20.5.0"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-9m48-r3w4-x35v",
+                "imported": "2026-12-02T14:49:02.805Z",
+                "modified": "2024-10-07T21:33:28Z",
+                "published": "2023-08-21T18:31:23Z",
+                "url": "https://api.github.com/advisories/GHSA-9m48-r3w4-x35v",
+                "html_url": "https://github.com/advisories/GHSA-9m48-r3w4-x35v"
+            },
+            {
+                "id": "EUVD-2023-36290",
+                "imported": "2026-12-02T14:45:41.785Z",
+                "modified": "2025-07-02T14:48:45Z",
+                "published": "2023-08-21T16:52:42Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2023-36290",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2023-36290"
+            }
+        ]
+    }
+}

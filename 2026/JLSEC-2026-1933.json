@@ -1,0 +1,140 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1933",
+    "modified": "2026-12-02T15:31:00.452Z",
+    "published": "2026-12-02T15:31:00.452Z",
+    "upstream": [
+        "CVE-2023-30585",
+        "GHSA-4r2r-cf85-vmc7",
+        "EUVD-2023-34966"
+    ],
+    "summary": "A vulnerability has been identified in the Node.js (.msi version) installation process,...",
+    "details": "A vulnerability has been identified in the Node.js (.msi version) installation process, specifically affecting Windows users who install Node.js using the .msi installer. This vulnerability emerges during the repair operation, where the \"msiexec.exe\" process, running under the NT `AUTHORITY\\SYSTEM` context, attempts to read the %USERPROFILE% environment variable from the current user's registry.\n\nThe issue arises when the path referenced by the %USERPROFILE% environment variable does not exist. In such cases, the \"msiexec.exe\" process attempts to create the specified path in an unsafe manner, potentially leading to the creation of arbitrary folders in arbitrary locations.\n\nThe severity of this vulnerability is heightened by the fact that the %USERPROFILE% environment variable in the Windows registry can be modified by standard (or \"non-privileged\") users. Consequently, unprivileged actors, including malicious entities or trojans, can manipulate the environment variable key to deceive the privileged \"msiexec.exe\" process. This manipulation can result in the creation of folders in unintended and potentially malicious locations.\n\nIt is important to note that this vulnerability is specific to Windows users who install Node.js using the .msi installer. Users who opt for other installation methods are not affected by this particular issue.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "16.20.2+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "NodeJS_16_jll",
+                "purl": "pkg:julia/NodeJS_16_jll?uuid=a4b94fbf-73f5-58ff-888d-48a8396e17f6"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "18.16.1+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "NodeJS_18_jll",
+                "purl": "pkg:julia/NodeJS_18_jll?uuid=c1e1d063-8311-5f52-a749-c7b05e91ae37"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "16.14.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "libnode_jll",
+                "purl": "pkg:julia/libnode_jll?uuid=76d26698-d9ba-5ca1-ae24-4ac9393d02a0"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-4r2r-cf85-vmc7"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nodejs.org/en/blog/vulnerability/june-2023-security-releases"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-30585"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20241101-0011"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20241101-0011/"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2023-30585",
+                "imported": "2026-12-02T14:45:39.862Z",
+                "modified": "2026-10-08T22:17:23.563Z",
+                "published": "2023-11-28T02:15:42.077Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2023-30585",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2023-30585",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "nodejs:node.js": [
+                        ">= 16.0.0, < 16.20.1",
+                        ">= 18.0.0, < 18.16.1",
+                        ">= 20.0.0, < 20.3.1"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-4r2r-cf85-vmc7",
+                "imported": "2026-12-02T14:50:34.460Z",
+                "modified": "2025-11-04T00:30:42Z",
+                "published": "2023-11-28T03:30:21Z",
+                "url": "https://api.github.com/advisories/GHSA-4r2r-cf85-vmc7",
+                "html_url": "https://github.com/advisories/GHSA-4r2r-cf85-vmc7"
+            },
+            {
+                "id": "EUVD-2023-34966",
+                "imported": "2026-12-02T14:45:41.716Z",
+                "modified": "2026-10-08T21:13:54Z",
+                "published": "2023-11-28T01:23:08Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2023-34966",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2023-34966"
+            }
+        ]
+    }
+}

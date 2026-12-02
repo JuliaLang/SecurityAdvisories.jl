@@ -1,0 +1,153 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1938",
+    "modified": "2026-12-02T15:31:00.452Z",
+    "published": "2026-12-02T15:31:00.452Z",
+    "upstream": [
+        "CVE-2023-32006",
+        "GHSA-356r-x8g9-vh8c",
+        "EUVD-2023-36294"
+    ],
+    "summary": "The use of `module.constructor.createRequire()` can bypass the policy mechanism and require...",
+    "details": "The use of `module.constructor.createRequire()` can bypass the policy mechanism and require modules outside of the policy.json definition for a given module.\n\nThis vulnerability affects all users using the experimental policy mechanism in all active release lines: 16.x, 18.x, and, 20.x.\n\nPlease note that at the time this CVE was issued, the policy is an experimental feature of Node.js.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "16.20.2+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "NodeJS_16_jll",
+                "purl": "pkg:julia/NodeJS_16_jll?uuid=a4b94fbf-73f5-58ff-888d-48a8396e17f6"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "NodeJS_18_jll",
+                "purl": "pkg:julia/NodeJS_18_jll?uuid=c1e1d063-8311-5f52-a749-c7b05e91ae37"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "16.14.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "libnode_jll",
+                "purl": "pkg:julia/libnode_jll?uuid=76d26698-d9ba-5ca1-ae24-4ac9393d02a0"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-356r-x8g9-vh8c"
+        },
+        {
+            "type": "WEB",
+            "url": "https://hackerone.com/reports/2043807"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/JQPELKG2LVTADSB7ME73AV4DXQK47PWK"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/JQPELKG2LVTADSB7ME73AV4DXQK47PWK/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PBOZE2QZIBLFFTYWYN23FGKN6HULZ6HX"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce@lists.fedoraproject.org/message/PBOZE2QZIBLFFTYWYN23FGKN6HULZ6HX/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-32006"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20230915-0009"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20230915-0009/"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2023-32006",
+                "imported": "2026-12-02T14:45:39.816Z",
+                "modified": "2026-06-17T05:57:50.003Z",
+                "published": "2023-08-15T16:15:11.460Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2023-32006",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2023-32006",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "nodejs:node.js": [
+                        ">= 16.0.0, <= 16.20.1",
+                        ">= 18.0.0, <= 18.17.0",
+                        ">= 20.0.0, <= 20.5.0"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-356r-x8g9-vh8c",
+                "imported": "2026-12-02T14:50:53.093Z",
+                "modified": "2025-05-08T18:30:30Z",
+                "published": "2023-08-15T18:31:32Z",
+                "url": "https://api.github.com/advisories/GHSA-356r-x8g9-vh8c",
+                "html_url": "https://github.com/advisories/GHSA-356r-x8g9-vh8c"
+            },
+            {
+                "id": "EUVD-2023-36294",
+                "imported": "2026-12-02T14:45:41.785Z",
+                "modified": "2025-05-08T16:07:02Z",
+                "published": "2023-08-15T15:10:09Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2023-36294",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2023-36294"
+            }
+        ]
+    }
+}

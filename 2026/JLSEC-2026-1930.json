@@ -1,0 +1,136 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1930",
+    "modified": "2026-12-02T15:31:00.452Z",
+    "published": "2026-12-02T15:31:00.452Z",
+    "upstream": [
+        "CVE-2023-23920",
+        "GHSA-fj8r-46q3-hp4r",
+        "EUVD-2023-28002"
+    ],
+    "summary": "An untrusted search path vulnerability exists in Node.js. <19.6.1, <18.14.1, <16.19.1, and <14.21...",
+    "details": "An untrusted search path vulnerability exists in Node.js. <19.6.1, <18.14.1, <16.19.1, and <14.21.3 that could allow an attacker to search and potentially load ICU data when running with elevated privileges.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:H/UI:R/S:U/C:N/I:H/A:N",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "16.20.2+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "NodeJS_16_jll",
+                "purl": "pkg:julia/NodeJS_16_jll?uuid=a4b94fbf-73f5-58ff-888d-48a8396e17f6"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "libnode_jll",
+                "purl": "pkg:julia/libnode_jll?uuid=76d26698-d9ba-5ca1-ae24-4ac9393d02a0"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-fj8r-46q3-hp4r"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.debian.org/debian-lts-announce/2023/02/msg00038.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nodejs.org/en/blog/vulnerability/february-2023-security-releases"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nodejs.org/en/blog/vulnerability/february-2023-security-releases/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-23920"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20230316-0008"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20230316-0008/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.debian.org/security/2023/dsa-5395"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2023-23920",
+                "imported": "2026-12-02T14:45:39.798Z",
+                "modified": "2026-06-17T05:38:17.210Z",
+                "published": "2023-02-23T20:15:14.047Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2023-23920",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2023-23920",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "nodejs:node.js": [
+                        ">= 14.0.0, < 14.21.3",
+                        ">= 14.0.0, <= 14.14.0",
+                        ">= 16.0.0, < 16.19.1",
+                        ">= 16.0.0, <= 16.12.0",
+                        ">= 18.0.0, < 18.14.1",
+                        ">= 18.0.0, <= 18.11.0",
+                        ">= 19.0.0, < 19.6.1"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-fj8r-46q3-hp4r",
+                "imported": "2026-12-02T14:47:42.234Z",
+                "modified": "2025-03-17T21:31:26Z",
+                "published": "2023-02-23T21:30:16Z",
+                "url": "https://api.github.com/advisories/GHSA-fj8r-46q3-hp4r",
+                "html_url": "https://github.com/advisories/GHSA-fj8r-46q3-hp4r"
+            },
+            {
+                "id": "EUVD-2023-28002",
+                "imported": "2026-12-02T14:45:41.788Z",
+                "modified": "2025-04-30T05:57:24Z",
+                "published": "2023-02-23T00:00:00Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2023-28002",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2023-28002"
+            }
+        ]
+    }
+}

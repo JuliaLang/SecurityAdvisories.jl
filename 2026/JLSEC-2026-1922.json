@@ -1,0 +1,137 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1922",
+    "modified": "2026-12-02T15:31:00.452Z",
+    "published": "2026-12-02T15:31:00.452Z",
+    "upstream": [
+        "CVE-2022-32214",
+        "GHSA-q5vx-44v4-gch4",
+        "EUVD-2022-6393"
+    ],
+    "summary": "llhttp allows HTTP Request Smuggling via Improper Delimiting of Header Fields",
+    "details": "The llhttp parser in the http module in Node.js does not strictly use the CRLF sequence to delimit HTTP requests. The LF character (without CR) is sufficient to delimit HTTP header fields in the lihttp parser. According to RFC7230 section 3, only the CRLF sequence should delimit each header-field. This can lead to HTTP Request Smuggling (HRS).",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "16.20.2+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "NodeJS_16_jll",
+                "purl": "pkg:julia/NodeJS_16_jll?uuid=a4b94fbf-73f5-58ff-888d-48a8396e17f6"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "16.17.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "libnode_jll",
+                "purl": "pkg:julia/libnode_jll?uuid=76d26698-d9ba-5ca1-ae24-4ac9393d02a0"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://datatracker.ietf.org/doc/html/rfc7230#section-3"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-q5vx-44v4-gch4"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/nodejs/llhttp/commit/18a4afc7ffb4e49dc9e2daebc50588199a6d1dbb"
+        },
+        {
+            "type": "WEB",
+            "url": "https://hackerone.com/reports/1524692"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nodejs.org/en/blog/vulnerability/july-2022-security-releases/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2022-32214"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20220915-0001/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.debian.org/security/2023/dsa-5326"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2022-32214",
+                "imported": "2026-12-02T14:45:39.622Z",
+                "modified": "2026-06-17T04:46:53.167Z",
+                "published": "2022-07-14T15:15:08.337Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2022-32214",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2022-32214",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "nodejs:node.js": [
+                        ">= 14.0.0, <= 14.14.0",
+                        ">= 14.15.0, < 14.20.0",
+                        ">= 16.0.0, <= 16.12.0",
+                        ">= 16.13.0, < 16.16.0",
+                        ">= 18.0.0, < 18.5.0"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-q5vx-44v4-gch4",
+                "imported": "2026-12-02T14:49:04.030Z",
+                "modified": "2023-07-11T00:18:18Z",
+                "published": "2022-07-15T00:00:18Z",
+                "url": "https://api.github.com/advisories/GHSA-q5vx-44v4-gch4",
+                "html_url": "https://github.com/advisories/GHSA-q5vx-44v4-gch4"
+            },
+            {
+                "id": "EUVD-2022-6393",
+                "imported": "2026-12-02T14:45:41.787Z",
+                "modified": "2025-04-30T22:24:43Z",
+                "published": "2022-07-14T00:00:00Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2022-6393",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2022-6393"
+            }
+        ]
+    }
+}

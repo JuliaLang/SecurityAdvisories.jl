@@ -1,0 +1,140 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1932",
+    "modified": "2026-12-02T15:31:00.452Z",
+    "published": "2026-12-02T15:31:00.452Z",
+    "upstream": [
+        "CVE-2023-30581",
+        "GHSA-86v4-9wq7-fx97",
+        "EUVD-2023-34962"
+    ],
+    "summary": "The use of __proto__ in process.mainModule.__proto__.require() can bypass the policy mechanism...",
+    "details": "The use of `__proto__` in `process.mainModule.__proto__.require()` can bypass the policy mechanism and require modules outside of the policy.json definition. This vulnerability affects all users using the experimental policy mechanism in all active release lines: v16, v18 and, v20.\n\nPlease note that at the time this CVE was issued, the policy is an experimental feature of Node.js",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "16.20.2+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "NodeJS_16_jll",
+                "purl": "pkg:julia/NodeJS_16_jll?uuid=a4b94fbf-73f5-58ff-888d-48a8396e17f6"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "18.16.1+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "NodeJS_18_jll",
+                "purl": "pkg:julia/NodeJS_18_jll?uuid=c1e1d063-8311-5f52-a749-c7b05e91ae37"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "16.14.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "libnode_jll",
+                "purl": "pkg:julia/libnode_jll?uuid=76d26698-d9ba-5ca1-ae24-4ac9393d02a0"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-86v4-9wq7-fx97"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nodejs.org/en/blog/vulnerability/june-2023-security-releases"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-30581"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20241101-0011"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20241101-0011/"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2023-30581",
+                "imported": "2026-12-02T14:45:39.855Z",
+                "modified": "2026-06-17T05:55:03.993Z",
+                "published": "2023-11-23T00:15:07.980Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2023-30581",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2023-30581",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "nodejs:node.js": [
+                        ">= 16.0.0, < 16.20.1",
+                        ">= 18.0.0, < 18.16.1",
+                        ">= 20.0.0, < 20.3.1"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-86v4-9wq7-fx97",
+                "imported": "2026-12-02T14:45:52.044Z",
+                "modified": "2025-11-04T00:30:42Z",
+                "published": "2023-11-23T00:30:58Z",
+                "url": "https://api.github.com/advisories/GHSA-86v4-9wq7-fx97",
+                "html_url": "https://github.com/advisories/GHSA-86v4-9wq7-fx97"
+            },
+            {
+                "id": "EUVD-2023-34962",
+                "imported": "2026-12-02T14:45:41.785Z",
+                "modified": "2025-11-03T21:48:01Z",
+                "published": "2023-11-22T23:28:30Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2023-34962",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2023-34962"
+            }
+        ]
+    }
+}

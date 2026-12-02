@@ -1,0 +1,125 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1942",
+    "modified": "2026-12-02T15:31:00.452Z",
+    "published": "2026-12-02T15:31:00.452Z",
+    "upstream": [
+        "CVE-2024-22019",
+        "GHSA-prhj-8562-p8gj",
+        "EUVD-2024-19625"
+    ],
+    "summary": "A vulnerability in Node.js HTTP servers allows an attacker to send a specially crafted HTTP...",
+    "details": "A vulnerability in Node.js HTTP servers allows an attacker to send a specially crafted HTTP request with chunked encoding, leading to resource exhaustion and denial of service (DoS). The server reads an unbounded number of bytes from a single connection, exploiting the lack of limitations on chunk extension bytes. The issue can cause CPU and network bandwidth exhaustion, bypassing standard safeguards like timeouts and body size limits.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.0/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "NodeJS_18_jll",
+                "purl": "pkg:julia/NodeJS_18_jll?uuid=c1e1d063-8311-5f52-a749-c7b05e91ae37"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "18.12.1+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "libnode_jll",
+                "purl": "pkg:julia/libnode_jll?uuid=76d26698-d9ba-5ca1-ae24-4ac9393d02a0"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "http://www.openwall.com/lists/oss-security/2024/03/11/1"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-prhj-8562-p8gj"
+        },
+        {
+            "type": "WEB",
+            "url": "https://hackerone.com/reports/2233486"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.debian.org/debian-lts-announce/2024/09/msg00029.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2024-22019"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20240315-0004"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20240315-0004/"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2024-22019",
+                "imported": "2026-12-02T14:45:39.898Z",
+                "modified": "2026-06-17T07:10:33.057Z",
+                "published": "2024-02-20T02:15:50.983Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2024-22019",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2024-22019",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "nodejs:node.js": [
+                        ">= 18.0.0, < 18.19.1",
+                        ">= 20.0.0, < 20.11.1",
+                        ">= 21.0.0, < 21.6.2"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-prhj-8562-p8gj",
+                "imported": "2026-12-02T14:48:19.619Z",
+                "modified": "2025-11-04T18:31:48Z",
+                "published": "2024-02-20T03:30:57Z",
+                "url": "https://api.github.com/advisories/GHSA-prhj-8562-p8gj",
+                "html_url": "https://github.com/advisories/GHSA-prhj-8562-p8gj"
+            },
+            {
+                "id": "EUVD-2024-19625",
+                "imported": "2026-12-02T14:45:41.784Z",
+                "modified": "2025-11-04T16:11:10Z",
+                "published": "2024-02-20T01:31:08Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2024-19625",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2024-19625"
+            }
+        ]
+    }
+}

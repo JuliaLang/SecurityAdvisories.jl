@@ -1,0 +1,148 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-1936",
+    "modified": "2026-12-02T15:31:00.452Z",
+    "published": "2026-12-02T15:31:00.452Z",
+    "upstream": [
+        "CVE-2023-30590",
+        "GHSA-v63h-9gvh-2x49",
+        "EUVD-2023-34970"
+    ],
+    "summary": "The generateKeys() API function returned from crypto.createDiffieHellman() only generates missing...",
+    "details": "The generateKeys() API function returned from crypto.createDiffieHellman() only generates missing (or outdated) keys, that is, it only generates a private key if none has been set yet, but the function is also needed to compute the corresponding public key after calling setPrivateKey(). However, the documentation says this API call: \"Generates private and public Diffie-Hellman key values\".\n\nThe documented behavior is very different from the actual behavior, and this difference could easily lead to security issues in applications that use these APIs as the DiffieHellman may be used as the basis for application-level security, implications are consequently broad.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "16.20.2+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "NodeJS_16_jll",
+                "purl": "pkg:julia/NodeJS_16_jll?uuid=a4b94fbf-73f5-58ff-888d-48a8396e17f6"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "18.16.1+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "NodeJS_18_jll",
+                "purl": "pkg:julia/NodeJS_18_jll?uuid=c1e1d063-8311-5f52-a749-c7b05e91ae37"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "16.14.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "libnode_jll",
+                "purl": "pkg:julia/libnode_jll?uuid=76d26698-d9ba-5ca1-ae24-4ac9393d02a0"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-v63h-9gvh-2x49"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.debian.org/debian-lts-announce/2024/03/msg00029.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.debian.org/debian-lts-announce/2024/09/msg00029.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nodejs.org/en/blog/vulnerability/june-2023-security-releases"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2023-30590"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20241101-0011"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20241101-0011/"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2023-30590",
+                "imported": "2026-12-02T14:45:39.875Z",
+                "modified": "2026-10-08T22:17:24.300Z",
+                "published": "2023-11-28T20:15:07.480Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2023-30590",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2023-30590",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "nodejs:node.js": [
+                        ">= 16.0.0, < 16.20.1",
+                        ">= 18.0.0, < 18.16.1",
+                        ">= 20.0.0, < 20.3.1"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-v63h-9gvh-2x49",
+                "imported": "2026-12-02T14:46:18.964Z",
+                "modified": "2025-11-04T18:31:48Z",
+                "published": "2023-11-28T21:30:25Z",
+                "url": "https://api.github.com/advisories/GHSA-v63h-9gvh-2x49",
+                "html_url": "https://github.com/advisories/GHSA-v63h-9gvh-2x49"
+            },
+            {
+                "id": "EUVD-2023-34970",
+                "imported": "2026-12-02T14:45:41.716Z",
+                "modified": "2026-10-08T21:13:52Z",
+                "published": "2023-11-28T19:15:19Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2023-34970",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2023-34970"
+            }
+        ]
+    }
+}
