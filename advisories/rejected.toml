@@ -3,270 +3,145 @@
 # id, with optional `aliases`, `packages`, and `reason` fields; a rejection only
 # applies to the packages it lists. See CONTRIBUTING.md for details.
 
-[CVE-2025-71475]
-aliases = ["GHSA-jv46-q485-cvp4", "EUVD-2025-211377"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+[CVE-2022-45703]
+packages = ["GCCBootstrap_jll"]
+reason = "The .gdb_index regression is absent from the shipped 2.29.1 and 2.38 sources and fixed in 2.43.1. Reviewed in #455."
 
-[CVE-2025-71476]
-aliases = ["GHSA-r956-xxr7-xr8c", "EUVD-2025-211376"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+[CVE-2022-47673]
+packages = ["Binutils_jll", "GCCBootstrap_jll"]
+reason = "Affects the Alpha/VMS BFD backend, absent from the relevant Binutils_jll and GCCBootstrap_jll artifacts. Reviewed in #455."
 
-[CVE-2026-135703]
-aliases = ["GHSA-29g7-xh8h-qwj6", "EUVD-2026-133646"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+[CVE-2022-47695]
+packages = ["Binutils_jll", "GCCBootstrap_jll"]
+reason = "The reported objdump failure requires the Mach-O BFD backend, absent from the relevant Binutils_jll and GCCBootstrap_jll artifacts. Reviewed in #455."
 
-[CVE-2026-135704]
-aliases = ["GHSA-7c98-rcvh-jjmh", "EUVD-2026-133645"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+[CVE-2022-47696]
+packages = ["Binutils_jll", "GCCBootstrap_jll"]
+reason = "The reported objdump failure requires the Mach-O BFD backend, absent from the relevant Binutils_jll and GCCBootstrap_jll artifacts. Reviewed in #455."
 
-[CVE-2026-135705]
-aliases = ["GHSA-qrx8-4cxm-2wqw", "EUVD-2026-133644"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+[CVE-2023-25584]
+packages = ["Binutils_jll", "GCCBootstrap_jll"]
+reason = "Affects the Alpha/VMS BFD backend, absent from the relevant Binutils_jll and GCCBootstrap_jll artifacts. Reviewed in #455."
 
-[CVE-2026-135706]
-aliases = ["GHSA-5gx5-7mpg-28m5", "EUVD-2026-133643"]
-packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
-reason = "The ModPlug demuxer requires libmodplug, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+[CVE-2025-11082]
+aliases = ["GHSA-4whc-3xqp-jprr", "EUVD-2025-31442"]
+packages = ["Binutils_jll"]
+reason = "The affected .eh_frame parser is called only from ELF linking code; the reported Binutils_jll 2.45 release disables GNU ld. Reviewed in #455."
 
-[CVE-2026-135707]
-aliases = ["GHSA-ggc6-jhhv-84qh", "EUVD-2026-133642"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+[CVE-2025-11495]
+aliases = ["GHSA-q93h-5j3x-2h4v", "EUVD-2025-33282"]
+packages = ["Binutils_jll"]
+reason = "The fix changes x86 ELF TLS relocation during linking; the reported Binutils_jll 2.45 release disables GNU ld. Reviewed in #455."
 
-[CVE-2026-135708]
-aliases = ["GHSA-qpr5-c4fj-wmgp", "EUVD-2026-133641"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+[CVE-2025-11412]
+aliases = ["GHSA-fw6m-h9wv-4759", "EUVD-2025-31867"]
+packages = ["Binutils_jll"]
+reason = "Affects ELF linker garbage collection; the Binutils_jll 2.45 release corresponding to the reported version disables GNU ld. Reviewed in #455."
 
-[CVE-2026-135709]
-aliases = ["GHSA-8q7x-399m-x4rm", "EUVD-2026-133640"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+[CVE-2025-11413]
+aliases = ["GHSA-w337-wphv-g4vh", "EUVD-2025-31864"]
+packages = ["Binutils_jll"]
+reason = "Affects the ELF linker symbol table; the Binutils_jll 2.45 release corresponding to the reported version disables GNU ld. Reviewed in #455."
 
-[CVE-2026-135710]
-aliases = ["GHSA-rjxv-7q78-x39r", "EUVD-2026-133639"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+[CVE-2025-11414]
+aliases = ["GHSA-77mm-f2xg-rwg2", "EUVD-2025-31869"]
+packages = ["Binutils_jll"]
+reason = "Affects the ELF linker hash table; the Binutils_jll 2.45 release corresponding to the reported version disables GNU ld. Reviewed in #455."
 
-[CVE-2026-135711]
-aliases = ["GHSA-3hqc-r3wp-5g4x", "EUVD-2026-133638"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+[CVE-2025-1148]
+aliases = ["GHSA-gqj6-fppc-vr34", "EUVD-2025-2023"]
+packages = ["Binutils_jll"]
+reason = "Affects the GNU ld executable; the Binutils_jll recipe for Binutils 2.43 builds with --disable-ld. Reviewed in #455."
 
-[CVE-2026-135712]
-aliases = ["GHSA-rw2g-gjp9-8mpr", "EUVD-2026-133637"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+[CVE-2025-11494]
+aliases = ["GHSA-g3q3-pmmg-p6p8", "EUVD-2025-33284"]
+packages = ["Binutils_jll"]
+reason = "Affects x86 ELF linker layout; the Binutils_jll 2.45 release corresponding to the reported version disables GNU ld. Reviewed in #455."
 
-[CVE-2026-135713]
-aliases = ["GHSA-v6pf-mr5g-v5p8", "EUVD-2026-133636"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+[CVE-2025-1153]
+aliases = ["GHSA-3frg-24qp-xxv2", "EUVD-2025-2028"]
+packages = ["Binutils_jll"]
+reason = "The fix changes only GNU ld emulation scripts; the Binutils_jll 2.43 and 2.44 releases corresponding to the reported versions disable GNU ld. Reviewed in #455."
 
-[CVE-2026-135714]
-aliases = ["GHSA-fjf2-3gr9-j348", "EUVD-2026-133635"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+[CVE-2025-1176]
+aliases = ["GHSA-9373-29x4-fjwq", "EUVD-2025-2050"]
+packages = ["Binutils_jll"]
+reason = "Affects ELF linker garbage collection; the Binutils_jll 2.43 release corresponding to the reported version disables GNU ld. Reviewed in #455."
 
-[CVE-2026-135715]
-aliases = ["GHSA-h52r-ghcg-gx4v", "EUVD-2026-133634"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+[CVE-2025-1178]
+aliases = ["GHSA-6cwx-2fwm-4jvm", "EUVD-2025-2052"]
+packages = ["Binutils_jll"]
+reason = "Affects dynamic relocation generation during linking; the Binutils_jll 2.43 release corresponding to the reported version disables GNU ld. Reviewed in #455."
 
-[CVE-2026-135716]
-aliases = ["GHSA-xr55-r994-qgh4", "EUVD-2026-133633"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+[CVE-2025-1180]
+aliases = ["GHSA-jr58-4685-v24f", "EUVD-2025-2054"]
+packages = ["Binutils_jll"]
+reason = "Affects GNU ld's ELF exception-frame writing path; the Binutils_jll 2.43 release corresponding to the reported version disables GNU ld. Reviewed in #455."
 
-[CVE-2026-135717]
-aliases = ["GHSA-g4fw-9v5j-jx25", "EUVD-2026-133632"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+[CVE-2025-1181]
+aliases = ["GHSA-pm93-pg55-r2jm", "EUVD-2025-2055"]
+packages = ["Binutils_jll"]
+reason = "Affects ELF linker garbage collection; the Binutils_jll 2.43 release corresponding to the reported version disables GNU ld. Reviewed in #455."
 
-[CVE-2026-135718]
-aliases = ["GHSA-r7xh-f87c-m4m8", "EUVD-2026-133631"]
-packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
-reason = "The DVD-Video demuxer requires libdvdnav and libdvdread, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+[CVE-2025-1182]
+aliases = ["GHSA-86cq-pffv-q5h2", "EUVD-2025-2056"]
+packages = ["Binutils_jll"]
+reason = "Affects GNU ld's ELF relocation processing; the Binutils_jll 2.43 release corresponding to the reported version disables GNU ld. Reviewed in #455."
 
-[CVE-2026-135719]
-aliases = ["GHSA-59gj-ghp5-x6r2", "EUVD-2026-133630"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+[CVE-2025-11840]
+aliases = ["GHSA-jp92-pqpq-f69p", "EUVD-2025-34771"]
+packages = ["Binutils_jll"]
+reason = "Affects ldmisc.c in the GNU ld executable; the Binutils_jll recipe for Binutils 2.45 builds with --disable-ld. Reviewed in #455."
 
-[CVE-2026-135720]
-aliases = ["GHSA-hf67-vjv7-g5rj", "EUVD-2026-133629"]
-packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
-reason = "The DASH demuxer requires libxml2, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+[CVE-2026-90803]
+aliases = ["GHSA-fw55-q7rw-84f9", "EUVD-2026-77633"]
+packages = ["Binutils_jll"]
+reason = "Affects GNU ld's x86-64 ELF relocation processing; the Binutils_jll 2.47 release corresponding to the reported version disables GNU ld. Reviewed in #455."
 
-[CVE-2026-135721]
-aliases = ["GHSA-m253-frqm-5cwf", "EUVD-2026-133628"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+[CVE-2026-90828]
+aliases = ["GHSA-fx9g-rhcq-63jg", "EUVD-2026-78171"]
+packages = ["Binutils_jll"]
+reason = "Affects the GNU ld executable; the Binutils_jll recipe for Binutils 2.47 builds with --disable-ld. Reviewed in #455."
 
-[CVE-2026-135722]
-aliases = ["GHSA-6g37-r68h-8wh2", "EUVD-2026-133627"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+[CVE-2026-91780]
+aliases = ["GHSA-9vhp-r9qm-xf9x", "EUVD-2026-78327"]
+packages = ["Binutils_jll"]
+reason = "Affects the ELF linker symbol table; the Binutils_jll 2.47 release corresponding to the reported version disables GNU ld. Reviewed in #455."
 
-[CVE-2026-135723]
-aliases = ["GHSA-qm6w-jhc3-94g4", "EUVD-2026-133626"]
-packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
-reason = "The IMF demuxer requires libxml2, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+[CVE-2026-91782]
+aliases = ["GHSA-vqfr-4h6g-3q8x", "EUVD-2026-78335"]
+packages = ["Binutils_jll"]
+reason = "Affects dynamic relocation allocation during linking; the Binutils_jll 2.47 release corresponding to the reported version disables GNU ld. Reviewed in #455."
 
-[CVE-2026-135724]
-aliases = ["GHSA-9hxv-xfh8-w694", "EUVD-2026-133625"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+[CVE-2026-90802]
+aliases = ["GHSA-9587-j488-f7h3", "EUVD-2026-77632"]
+packages = ["Binutils_jll"]
+reason = "The reported Binutils 2.47 failure occurs when GNU ld attempts to append x86-64 ELF relocations during final linking. The corresponding Binutils_jll build disables GNU ld; the shipped utilities do not use that path. Reviewed in #455."
 
-[CVE-2026-135725]
-aliases = ["GHSA-crqc-2c84-mx98", "EUVD-2026-133624"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+[CVE-2026-90804]
+aliases = ["GHSA-45j6-5xqm-57mq", "EUVD-2026-77642"]
+packages = ["Binutils_jll"]
+reason = "The reported Binutils 2.47 failure occurs when GNU ld attempts to write linker-processed ELF exception frame data. The corresponding Binutils_jll build disables GNU ld; the shipped utilities do not use that path. Reviewed in #455."
 
-[CVE-2026-135726]
-aliases = ["GHSA-j777-rq4x-whvq", "EUVD-2026-133623"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+[CVE-2026-90829]
+aliases = ["GHSA-chxw-w34g-8w5c", "EUVD-2026-78212"]
+packages = ["Binutils_jll"]
+reason = "The reported Binutils 2.47 failure occurs when GNU ld attempts to resolve deferred ELF group signatures during linking, not ordinary ELF group copying. The corresponding Binutils_jll build disables GNU ld; the shipped utilities do not use that path. Reviewed in #455."
 
-[CVE-2026-135727]
-aliases = ["GHSA-g576-99g2-f9cp", "EUVD-2026-133622"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+[CVE-2026-90830]
+aliases = ["GHSA-4xpf-8h39-fxrf", "EUVD-2026-78215"]
+packages = ["Binutils_jll"]
+reason = "The reported Binutils 2.47 failure occurs when GNU ld attempts to write sections merged by the ELF linker. The corresponding Binutils_jll build disables GNU ld; the shipped utilities do not use that path. Reviewed in #455."
 
-[CVE-2026-135728]
-aliases = ["GHSA-6jhh-p4hg-4xf9", "EUVD-2026-133621"]
-packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
-reason = "The affected DASH demuxer requires libxml2, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+[CVE-2026-90831]
+aliases = ["GHSA-fjw7-r654-jjmq", "EUVD-2026-78216"]
+packages = ["Binutils_jll"]
+reason = "The reported Binutils 2.47 failure occurs when GNU ld attempts to remove dynamic string table references while processing ELF linker symbol visibility. The corresponding Binutils_jll build disables GNU ld; the shipped utilities do not use that path. Reviewed in #455."
 
-[CVE-2026-135729]
-aliases = ["GHSA-85g7-rfmm-8wgh", "EUVD-2026-133620"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
-
-[CVE-2026-135730]
-aliases = ["GHSA-fxjf-4qmw-88m5", "EUVD-2026-133619"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
-
-[CVE-2026-135731]
-aliases = ["GHSA-v786-rfcc-26w8", "EUVD-2026-133618"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
-
-[CVE-2026-135732]
-aliases = ["GHSA-v6xg-8962-66xm", "EUVD-2026-133617"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
-
-[CVE-2026-135733]
-aliases = ["GHSA-599h-324j-wf7p", "EUVD-2026-133616"]
-packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
-reason = "The zmq and azmq filters require libzmq, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
-
-[CVE-2026-135734]
-aliases = ["GHSA-cqcq-2765-gxmf", "EUVD-2026-133615"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
-
-[CVE-2026-135735]
-aliases = ["GHSA-g728-395q-5hgm", "EUVD-2026-133614"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
-
-[CVE-2026-135736]
-aliases = ["GHSA-ww54-63h3-j24w", "EUVD-2026-133613"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
-
-[CVE-2026-135737]
-aliases = ["GHSA-mm4j-8862-hxxv", "EUVD-2026-133612"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
-
-[CVE-2026-135738]
-aliases = ["GHSA-vc3g-9689-99g4", "EUVD-2026-133611"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
-
-[CVE-2026-135739]
-aliases = ["GHSA-r425-gp28-77j5", "EUVD-2026-133610"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
-
-[CVE-2026-135740]
-aliases = ["GHSA-mrgq-3vwh-575j", "EUVD-2026-133609"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
-
-[CVE-2026-135741]
-aliases = ["GHSA-p526-743r-58j3", "EUVD-2026-133608"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
-
-[CVE-2026-135742]
-aliases = ["GHSA-25vr-c4hm-7mch", "EUVD-2026-133607"]
-packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
-reason = "The zmq and azmq filters require libzmq, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
-
-[CVE-2026-135743]
-aliases = ["GHSA-h3g4-39w6-fgf2", "EUVD-2026-133606"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
-
-[CVE-2026-135744]
-aliases = ["GHSA-99h9-m7h4-57ph", "EUVD-2026-133605"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
-
-[CVE-2026-135745]
-aliases = ["GHSA-jc5r-75p4-jgvq", "EUVD-2026-133604"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
-
-[CVE-2026-137076]
-aliases = ["GHSA-c49g-x5g9-vx2m", "EUVD-2026-135770"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
-
-[CVE-2026-137905]
-aliases = ["GHSA-fp5x-5fvq-6gpw", "EUVD-2026-137200"]
-packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
-reason = "The IMF demuxer requires libxml2, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
-
-[CVE-2026-137906]
-aliases = ["GHSA-gvfc-qj66-2vfq", "EUVD-2026-137201"]
-packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
-reason = "The IMF demuxer requires libxml2, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
-
-[CVE-2026-137907]
-aliases = ["GHSA-523v-x426-g267", "EUVD-2026-137202"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
-
-[CVE-2026-137908]
-aliases = ["GHSA-84vh-6w94-rcqw", "EUVD-2026-137203"]
-packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
-reason = "The SVT-AV1 encoder requires libsvtav1, which neither FFmpeg JLL enables. FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
-
-[CVE-2026-137909]
-aliases = ["GHSA-47wp-p33q-xrxm", "EUVD-2026-137204"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
-
-[CVE-2026-137910]
-aliases = ["GHSA-3wrg-xc52-xf53", "EUVD-2026-137205"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
-
-[CVE-2026-137911]
-aliases = ["GHSA-xgxc-wj9p-wmwj", "EUVD-2026-137206"]
-packages = ["FFplay_jll"]
-reason = "FFplay_jll ships only the player and uses the separately packaged FFmpeg libraries."
+[CVE-2026-91779]
+aliases = ["GHSA-9ww6-c2m6-3277", "EUVD-2026-78325"]
+packages = ["Binutils_jll"]
+reason = "The reported Binutils 2.47 failure occurs when GNU ld attempts to translate ELF exception frame offsets during final linking. The corresponding Binutils_jll build disables GNU ld; the shipped utilities do not use that path. Reviewed in #455."
 
 [CVE-2018-20671]
 packages = ["GCCBootstrap_jll"]
@@ -277,8 +152,8 @@ packages = ["GCCBootstrap_jll"]
 reason = "Upstream bug 99188 confirms the c++filt issue was fixed in Binutils 2.27. The artifacts ship Binutils 2.29.1 or 2.38. Reviewed in #456."
 
 [CVE-2021-43618]
-packages = ["GCCBootstrap_jll", "LibStdCxx_jll"]
-reason = "Affects 32-bit GMP builds. All GCCBootstrap_jll archives ship x86_64 host compilers, even those with 32-bit targets. LibStdCxx_jll ships only x86_64 C++ runtime artifacts, not GMP. Reviewed in #456."
+packages = ["GCCBootstrap_jll", "LibStdCxx_jll", "GCCBootstrapManual_jll", "GCCToolchain_jll"]
+reason = "Affects 32-bit GMP builds. All GCCBootstrap_jll archives ship x86_64 host compilers, even those with 32-bit targets. LibStdCxx_jll ships only x86_64 C++ runtime artifacts, not GMP. Reviewed in #456. GCCBootstrapManual_jll and GCCToolchain_jll build GMP in-tree as a static library and ship no libgmp; nothing in GCC, MPFR, MPC or ISL calls mpz_inp_raw, so the vulnerable code is not linked into the compilers (GCCBootstrapManual_jll hosts are also x86_64 only). Reviewed in #732."
 
 [CVE-2020-21490]
 packages = ["GCCBootstrap_jll"]
@@ -331,14 +206,70 @@ aliases = ["GHSA-9mj4-rrc3-gjcx"]
 packages = ["systemd_jll"]
 reason = "Affects systemd-nspawn, which systemd_jll does not ship. Reviewed in #475."
 
+[CVE-2026-103653]
+aliases = ["EUVD-2026-115724", "GHSA-hj4c-cp68-82hw"]
+packages = ["Qt5Base_jll", "Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll", "Qt_jll"]
+reason = "Affects the Qt CoAP module (qtcoap), which none of these packages builds; Qt_jll's Qt 5.15 qt-everywhere source does not include it. Reviewed in #727."
+
+[CVE-2026-107457]
+aliases = ["EUVD-2026-115111", "GHSA-g94w-7rpc-xf8m"]
+packages = ["Qt5Base_jll", "Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll", "Qt_jll"]
+reason = "Affects the Qt MQTT module (qtmqtt), which none of these packages builds; Qt_jll's Qt 5.15 qt-everywhere source does not include it. Reviewed in #727."
+
+[CVE-2026-13326]
+aliases = ["EUVD-2026-75974", "GHSA-83vf-f8f4-pj48"]
+packages = ["Qt5Base_jll", "Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll", "Qt_jll"]
+reason = "Affects Qt NFC in the Qt Connectivity module (qtconnectivity), which none of these packages builds; Qt_jll configures with -skip qtconnectivity. Reviewed in #727."
+
+[CVE-2026-79680]
+aliases = ["EUVD-2026-85846", "GHSA-wc8f-vjgx-jxrw"]
+packages = ["Qt65Compat_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects the commercial Qt VNC Server module (tqtc-qtvncserver), which none of these packages builds. Qt6Base_jll's qvnc platform plugin is separate code. Reviewed in #727."
+
 [CVE-2010-0207]
 aliases = ["GHSA-3274-8h4c-g6q9", "EUVD-2010-0238"]
 packages = ["Poppler_jll"]
 reason = "This 2010-era xpdf infinite loop was fixed long before any Poppler_jll build existed; NVD only lists an unmappable distribution-style version (0.26.5-2), producing a spurious unbounded match. Reviewed in #353."
 
+[CVE-2020-15523]
+packages = ["Python_jll"]
+reason = "Windows embedded CPython DLL loading only; no Windows artifact. Reviewed in #686."
+
+[CVE-2020-15801]
+packages = ["Python_jll"]
+reason = "Affects Windows DLL-relative path initialization; Python_jll does not ship Windows artifacts. Reviewed in #686."
+
+[CVE-2020-8315]
+packages = ["Python_jll"]
+reason = "Windows 7 DLL loading only; no Windows artifact. Reviewed in #686."
+
+[CVE-2022-26488]
+packages = ["Python_jll"]
+reason = "Affects the upstream Windows installer and repair flow, neither of which is shipped. Reviewed in #686."
+
+[CVE-2026-3087]
+packages = ["Python_jll"]
+reason = "PSF explicitly limits this issue to Windows, which Python_jll does not ship. Reviewed in #686."
+
+[CVE-2018-25032]
+packages = ["Python_jll"]
+reason = "Python_jll does not ship the Windows build that bundles zlib. It links to Zlib_jll, which is tracked separately in JLSEC-2026-477. Reviewed in #740."
+
 [CVE-2018-20217]
 packages = ["Kerberos_krb5_jll"]
 reason = "Fixed in krb5 1.17, predating the earliest krb5 packaged as Kerberos_krb5_jll (1.19.3). It only matched because NVD folds the '5' of krb5 into its version numbers, preventing a bounded mapping. Reviewed in #354."
+
+[CVE-2022-33064]
+packages = ["libsndfile_jll"]
+reason = "The reported cue accesses are within the dynamically allocated array. Upstream fixed fixed-size-array indexing that triggered UBSan, not the claimed write past the allocation (https://github.com/libsndfile/libsndfile/pull/1168). Reviewed in #534."
+
+[CVE-2024-50613]
+packages = ["libsndfile_jll"]
+reason = "The released artifacts do not ship the optional MPEG encoder implicated in this advisory. Reviewed in #534."
+
+[CVE-2025-56226]
+packages = ["libsndfile_jll"]
+reason = "The released artifacts do not ship the optional MPEG encoder implicated in this advisory. Reviewed in #534."
 
 [CVE-2018-5709]
 packages = ["Kerberos_krb5_jll"]
@@ -376,15 +307,20 @@ reason = "Affects the Mosquitto broker; mosquitto_client_jll builds with WITH_BR
 packages = ["SLICOT_jll", "ReferenceBLAS32_jll", "ReferenceBLAS_jll"]
 reason = "These packages do not build or redistribute the vulnerable `*ARRV` family. Ref https://github.com/JuliaPackaging/Yggdrasil/blob/31d7ae44c2fc697b3d53d08dd6b02c69d46b69bd/S/SLICOT/build_tarballs.jl#L30-L31 and https://github.com/JuliaPackaging/Yggdrasil/blob/fc9bcdfd56ec869e741bc4c7e1866c287bfbfd01/R/ReferenceBLAS/common.jl#L48-52"
 
+[CVE-2026-43906]
+aliases = ["GHSA-gmrp-x952-3m66"]
+packages = ["OpenImageIO_jll"]
+reason = "Affects the HEIF input plugin; the OpenImageIO_jll recipes do not provide libheif and do not build the HEIF plugin. Reviewed in #516."
+
 [CVE-2025-6141]
 aliases = ["GHSA-wfwf-ggr2-rpjf", "EUVD-2025-18429"]
 packages = ["GCCBootstrap_jll"]
-reason = "GCCBootstrap_jll does not ship the affected ncurses components; ncurses is a build input. Reviewed in #456."
+reason = "GCCBootstrap_jll does not ship the affected ncurses components (the ncurses library or tools); ncurses is a build input. Reviewed in #456 and #713."
 
 [CVE-2025-69720]
 aliases = ["GHSA-9952-mrqj-h4jh", "EUVD-2025-208879"]
 packages = ["GCCBootstrap_jll"]
-reason = "GCCBootstrap_jll does not ship the affected ncurses components; ncurses is a build input. Reviewed in #456."
+reason = "GCCBootstrap_jll does not ship the affected ncurses components (including infocmp); ncurses is a build input. Reviewed in #456 and #713."
 
 [CVE-2019-1010204]
 packages = ["GCCBootstrap_jll"]
@@ -393,6 +329,116 @@ reason = "Affects GNU gold, which none of the released GCCBootstrap_jll archives
 [CVE-2023-52353]
 packages = ["MbedTLS_jll"]
 reason = "Only applies when TLS 1.3 is enabled, per the Debian security team; MbedTLS_jll ships the 2.x series, which does not support TLS 1.3. Reviewed in #202 and #465."
+
+[CVE-2023-0664]
+packages = ["Qemu_jll", "Qemu_static_jll"]
+reason = "Affects the Windows QEMU Guest Agent installer, which neither package ships. Reviewed in #446."
+
+[CVE-2024-7730]
+packages = ["Qemu_jll", "Qemu_static_jll"]
+reason = "Affects virtio-snd code introduced in QEMU 8.2; both packages currently ship QEMU 7.2.9 or earlier. Reviewed in #446."
+
+[CVE-2025-54566]
+aliases = ["GHSA-399m-rf4f-w5x4", "EUVD-2025-22566"]
+packages = ["Qemu_jll", "Qemu_static_jll"]
+reason = "The affected code was introduced in QEMU 10.0; both packages currently ship QEMU 7.2.9 or earlier. Reviewed in #446."
+
+[CVE-2021-20255]
+packages = ["Qemu_static_jll"]
+reason = "Affects QEMU system emulation, which Qemu_static_jll excludes by building only Linux user-mode emulators. Reviewed in #446."
+
+[CVE-2022-2962]
+packages = ["Qemu_static_jll"]
+reason = "Affects QEMU system emulation, which Qemu_static_jll excludes by building only Linux user-mode emulators. Reviewed in #446."
+
+[CVE-2022-3165]
+packages = ["Qemu_static_jll"]
+reason = "Affects QEMU system emulation, which Qemu_static_jll excludes by building only Linux user-mode emulators. Reviewed in #446."
+
+[CVE-2022-3872]
+packages = ["Qemu_static_jll"]
+reason = "Affects QEMU system emulation, which Qemu_static_jll excludes by building only Linux user-mode emulators. Reviewed in #446."
+
+[CVE-2022-4144]
+packages = ["Qemu_jll", "Qemu_static_jll"]
+reason = "Affects QXL, which Qemu_jll does not build without SPICE. Qemu_static_jll builds only Linux user-mode emulators. Reviewed in #446."
+
+[CVE-2023-1386]
+packages = ["Qemu_jll", "Qemu_static_jll"]
+reason = "Affects the 9p passthrough server; Qemu_jll builds without VirtFS and Qemu_static_jll builds only Linux user-mode emulators. Reviewed in #446."
+
+[CVE-2023-1544]
+packages = ["Qemu_jll", "Qemu_static_jll"]
+reason = "Affects VMware PVRDMA, which Qemu_jll does not build. Qemu_static_jll builds only Linux user-mode emulators. Reviewed in #446."
+
+[CVE-2023-2861]
+packages = ["Qemu_jll", "Qemu_static_jll"]
+reason = "Affects the 9p passthrough server; Qemu_jll builds without VirtFS and Qemu_static_jll builds only Linux user-mode emulators. Reviewed in #446."
+
+[CVE-2023-3019]
+packages = ["Qemu_static_jll"]
+reason = "Affects QEMU system emulation, which Qemu_static_jll excludes by building only Linux user-mode emulators. Reviewed in #446."
+
+[CVE-2023-3180]
+packages = ["Qemu_static_jll"]
+reason = "Affects QEMU system emulation, which Qemu_static_jll excludes by building only Linux user-mode emulators. Reviewed in #446."
+
+[CVE-2023-3255]
+packages = ["Qemu_static_jll"]
+reason = "Affects QEMU system emulation, which Qemu_static_jll excludes by building only Linux user-mode emulators. Reviewed in #446."
+
+[CVE-2023-3301]
+packages = ["Qemu_static_jll"]
+reason = "Affects QEMU system emulation, which Qemu_static_jll excludes by building only Linux user-mode emulators. Reviewed in #446."
+
+[CVE-2023-3354]
+packages = ["Qemu_jll", "Qemu_static_jll"]
+reason = "Affects TLS handshakes in QEMU's VNC server; Qemu_jll builds without GnuTLS. Qemu_static_jll builds only Linux user-mode emulators. Reviewed in #446."
+
+[CVE-2023-42467]
+packages = ["Qemu_static_jll"]
+reason = "Affects QEMU system emulation, which Qemu_static_jll excludes by building only Linux user-mode emulators. Reviewed in #446."
+
+[CVE-2023-5088]
+packages = ["Qemu_static_jll"]
+reason = "Affects QEMU system emulation, which Qemu_static_jll excludes by building only Linux user-mode emulators. Reviewed in #446."
+
+[CVE-2023-6683]
+packages = ["Qemu_static_jll"]
+reason = "Affects QEMU system emulation, which Qemu_static_jll excludes by building only Linux user-mode emulators. Reviewed in #446."
+
+[CVE-2023-6693]
+packages = ["Qemu_static_jll"]
+reason = "Affects QEMU system emulation, which Qemu_static_jll excludes by building only Linux user-mode emulators. Reviewed in #446."
+
+[CVE-2024-24474]
+packages = ["Qemu_static_jll"]
+reason = "Affects QEMU system emulation, which Qemu_static_jll excludes by building only Linux user-mode emulators. Reviewed in #446."
+
+[CVE-2024-26327]
+packages = ["Qemu_static_jll"]
+reason = "Affects QEMU system emulation, which Qemu_static_jll excludes by building only Linux user-mode emulators. Reviewed in #446."
+
+[CVE-2024-26328]
+packages = ["Qemu_static_jll"]
+reason = "Affects QEMU system emulation, which Qemu_static_jll excludes by building only Linux user-mode emulators. Reviewed in #446."
+
+[CVE-2024-3447]
+packages = ["Qemu_static_jll"]
+reason = "Affects QEMU system emulation, which Qemu_static_jll excludes by building only Linux user-mode emulators. Reviewed in #446."
+
+[CVE-2025-54567]
+aliases = ["GHSA-c2q6-w8rj-wvhw", "EUVD-2025-22565"]
+packages = ["Qemu_jll", "Qemu_static_jll"]
+reason = "The affected code was introduced in QEMU 10.0; both packages currently ship QEMU 7.2.9 or earlier. Reviewed in #446."
+
+[CVE-2024-50614]
+packages = ["TinyXML_jll"]
+reason = "Affects TinyXML2; TinyXML_jll builds the original TinyXML, a separate project. Reviewed in #502."
+
+[CVE-2024-50615]
+packages = ["TinyXML_jll"]
+reason = "Affects TinyXML2; TinyXML_jll builds the original TinyXML, a separate project. Reviewed in #502."
 
 [CVE-2025-25468]
 packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
@@ -405,6 +451,11 @@ reason = "This memory leak in libavutil/iamf.c only affected FFmpeg's git master
 [CVE-2026-13595]
 packages = ["Libuuid_jll"]
 reason = "Libuuid_jll does not build or distribute the vulnerable libblkid library"
+
+[CVE-2026-70606]
+aliases = ["GHSA-r4w5-6pfg-jxp5"]
+packages = ["Electron_jll"]
+reason = "Electron's advisory starts at 40.0.0-alpha.1; all currently registered Electron_jll builds ship Electron 38.2.0. Reviewed in #447."
 
 # Protobuf uses a large monorepo for all its bindings and advisories are tagged against
 # the entire monorepo but often just affect a single language binding
@@ -1860,6 +1911,51 @@ aliases = ["GHSA-9xmv-j327-gw5g", "EUVD-2026-7768"]
 packages = ["XLA_Tools_jll"]
 reason = "Affects Keras HDF5 model loading in the Python layer, which is not shipped with the six standalone XLA tools that XLA_Tools_jll builds from TensorFlow 2.2.1 (XLA core plus the interpreter backend only). Reviewed in #615."
 
+[CVE-2021-4206]
+packages = ["Qemu_jll"]
+reason = "Affects the QXL display device; every Qemu_jll build (4.1.0 through 7.2.9) is configured without SPICE (no spice-server dependency; the 6.2.0 x86_64 binary reports 'spice support is disabled' and lacks QXL device properties), and QXL depends on SPICE. Qemu_static_jll is Linux user-mode only. Reviewed in #409."
+
+[CVE-2021-4207]
+packages = ["Qemu_jll"]
+reason = "Affects the QXL display device; every Qemu_jll build (4.1.0 through 7.2.9) is configured without SPICE (no spice-server dependency; the 6.2.0 x86_64 binary reports 'spice support is disabled' and lacks QXL device properties), and QXL depends on SPICE. Qemu_static_jll is Linux user-mode only. Reviewed in #409."
+
+[CVE-2026-107928]
+aliases = ["GHSA-4c9f-c4pg-phw4", "EUVD-2026-105357"]
+packages = ["CURL_jll", "LibCURL_jll"]
+reason = "Requires the GnuTLS backend, which neither JLL builds or redistributes."
+
+[CVE-2026-13608]
+aliases = ["GHSA-3968-82gf-vhpr", "EUVD-2026-72164"]
+packages = ["CURL_jll", "LibCURL_jll"]
+reason = "Requires the OpenLDAP backend; the Yggdrasil builds disable LDAP and LDAPS."
+
+[CVE-2026-82208]
+aliases = ["GHSA-8rq8-f59m-9cjg", "EUVD-2026-72152"]
+packages = ["CURL_jll", "LibCURL_jll"]
+reason = "Requires the wolfSSL backend, which neither JLL builds or redistributes."
+
+[CVE-2026-82209]
+aliases = ["GHSA-3hpw-4mfr-9f85", "EUVD-2026-72153"]
+packages = ["CURL_jll", "LibCURL_jll"]
+reason = "Requires libpsl support, which neither JLL enables."
+
+[CVE-2026-87866]
+aliases = ["GHSA-wq9f-qmpx-2cc8", "EUVD-2026-105314"]
+packages = ["CURL_jll", "LibCURL_jll"]
+reason = "Requires the wolfSSL backend, which neither JLL builds or redistributes."
+
+[CVE-2026-14670]
+packages = ["LibPQ_jll"]
+reason = "LibPQ_jll does not build or ship PostgreSQL's PL/Perl extension."
+
+[CVE-2026-14677]
+packages = ["LibPQ_jll"]
+reason = "LibPQ_jll does not build or ship PostgreSQL's PL/Perl or PL/Tcl extensions."
+
+[CVE-2026-16238]
+packages = ["LibPQ_jll"]
+reason = "The PostgreSQL vendor advisory limits affected versions to PostgreSQL 18 before 18.6. LibPQ_jll does not ship PostgreSQL 18."
+
 [CVE-2026-35093]
 packages = ["libinput_jll"]
 reason = "Affects libinput's Lua plugin system, which first appears in the libinput 1.30 series (`lua-plugins` meson option); libinput_jll's releases (1.18.0, 1.28.1) predate it and are built without Lua. Reviewed in #434."
@@ -1922,6 +2018,10 @@ reason = "Affects telnetd; every telnet_jll build is configured with --disable-s
 packages = ["telnet_jll"]
 reason = "Affects ftpd, rcp, rlogin, rsh, rshd and uucpd; every telnet_jll build is configured with --disable-servers --disable-clients --enable-telnet and ships only the telnet client. Reviewed in #358."
 
+[CVE-2026-6069]
+packages = ["NASM_jll"]
+reason = "The upstream report (netwide-assembler/nasm#217) does not apply to the shipped ndisasm executable. In every registered build, ndisasm is the only disasm() caller and provides a buffer large enough for its output; the reported case used a custom caller. The JLL does not ship a callable disassembler library. Reviewed in #720."
+
 [CVE-2025-15569]
 aliases = ["GHSA-8qc5-j3h9-pmjh", "EUVD-2025-207353"]
 packages = ["MuPDF_jll"]
@@ -1931,3 +2031,760 @@ reason = "Affects the standalone Windows viewer, which MuPDF_jll does not build 
 aliases = ["GHSA-pxvr-c538-2crq", "EUVD-2026-80896"]
 packages = ["MuPDF_jll"]
 reason = "Affects external PDF stream handling on the upstream development branch. The sole registered MuPDF_jll build (1.28.6+0) uses the upstream 1.28.6 release, whose pdf_open_filter does not contain that code path. Reviewed in #726."
+
+[CVE-2025-9231]
+aliases = ["EUVD-2025-31728", "GHSA-9mrx-mqmg-gwj9"]
+packages = ["Openresty_jll"]
+reason = "Older Openresty builds embed an OpenSSL version outside the affected branches or before the affected patch release; the 3.5.5 build includes the fix."
+
+[CVE-2025-9232]
+aliases = ["EUVD-2025-31727", "GHSA-76r2-c3cg-f5r9"]
+packages = ["Openresty_jll"]
+reason = "Older Openresty builds embed an OpenSSL version outside the affected branches or before the affected patch release; the 3.5.5 build includes the fix."
+
+[CVE-2026-107494]
+aliases = ["EUVD-2026-128601", "GHSA-9x26-7724-x23j"]
+packages = ["AppBundler", "Openresty_jll"]
+reason = "The affected OpenSSL code is QUIC-only; Openresty does not enable HTTP/3 in the embedded build and AppBundler uses its pinned CLI only for MSIX certificate operations."
+
+[CVE-2026-107496]
+aliases = ["EUVD-2026-121711", "GHSA-vv67-6crp-mvmp"]
+packages = ["Openresty_jll"]
+reason = "The published binaries do not link the affected CMS encryption entry points CMS_encrypt or CMS_encrypt_ex, and the artifacts do not ship a separate OpenSSL library or CLI."
+
+[CVE-2026-124709]
+aliases = ["EUVD-2026-126928", "GHSA-v2xh-2vwr-xq7g"]
+packages = ["AppBundler", "Openresty_jll"]
+reason = "The affected OpenSSL code is QUIC-only; Openresty does not enable HTTP/3 in the embedded build and AppBundler uses its pinned CLI only for MSIX certificate operations."
+
+[CVE-2026-14456]
+aliases = ["EUVD-2026-57919", "GHSA-9x89-v382-mjh7"]
+packages = ["AppBundler", "Openresty_jll"]
+reason = "The affected OpenSSL code is QUIC-only; Openresty does not enable HTTP/3 in the embedded build and AppBundler uses its pinned CLI only for MSIX certificate operations."
+
+[CVE-2026-18798]
+aliases = ["EUVD-2026-65480", "GHSA-3j55-qf57-hqc2"]
+packages = ["AppBundler", "Openresty_jll"]
+reason = "The affected OpenSSL code is QUIC-only; Openresty does not enable HTTP/3 in the embedded build and AppBundler uses its pinned CLI only for MSIX certificate operations."
+
+[CVE-2026-35191]
+aliases = ["EUVD-2026-89002", "GHSA-5p85-47cf-3663"]
+packages = ["AppBundler", "Openresty_jll"]
+reason = "The affected OpenSSL code is QUIC-only; Openresty does not enable HTTP/3 in the embedded build and AppBundler uses its pinned CLI only for MSIX certificate operations."
+
+[CVE-2026-42772]
+aliases = ["EUVD-2026-89003", "GHSA-5r49-x3jp-qp9h"]
+packages = ["AppBundler", "Openresty_jll"]
+reason = "The affected OpenSSL code is QUIC-only; Openresty does not enable HTTP/3 in the embedded build and AppBundler uses its pinned CLI only for MSIX certificate operations."
+
+[CVE-2026-54873]
+aliases = ["EUVD-2026-89005", "GHSA-8jj8-6qjx-8659"]
+packages = ["AppBundler", "Openresty_jll"]
+reason = "The affected OpenSSL code is QUIC-only; Openresty does not enable HTTP/3 in the embedded build and AppBundler uses its pinned CLI only for MSIX certificate operations."
+
+[CVE-2026-54875]
+aliases = ["EUVD-2026-89006", "GHSA-q4gq-r6f8-q6q9"]
+packages = ["Openresty_jll"]
+reason = "The package does not ship the affected OpenSSL version on an affected architecture."
+
+[CVE-2026-63073]
+aliases = ["GHSA-826x-qg76-xqjx", "EUVD-2026-65483"]
+packages = ["Openresty_jll"]
+reason = "The affected CMP implementation (ossl_cmp_msg_check_update) is not linked into the published GNU or musl binaries; the CMP logging helpers that are linked do not include it. Reviewed in #685."
+
+[CVE-2026-63074]
+aliases = ["GHSA-2q27-mpm9-44m4", "EUVD-2026-65484"]
+packages = ["Openresty_jll"]
+reason = "Neither affected release links the affected CMP function (ossl_cmp_msg_check_update) or ships a separate OpenSSL library. Reviewed in #685."
+
+[CVE-2026-63075]
+aliases = ["EUVD-2026-65485", "GHSA-cj75-r57j-r5v8"]
+packages = ["AppBundler", "Openresty_jll"]
+reason = "The affected OpenSSL code is QUIC-only; Openresty does not enable HTTP/3 in the embedded build and AppBundler uses its pinned CLI only for MSIX certificate operations."
+
+[CVE-2026-63076]
+aliases = ["GHSA-r3hf-pf7x-wgqg", "EUVD-2026-65487"]
+packages = ["Openresty_jll"]
+reason = "The affected CMP implementation (ossl_cmp_calc_protection) is not linked into either release’s GNU or musl binaries. Reviewed in #685."
+
+[CVE-2026-75804]
+aliases = ["EUVD-2026-89009", "GHSA-gjmh-wx93-r4pw"]
+packages = ["AppBundler", "Openresty_jll"]
+reason = "The affected OpenSSL code is QUIC-only; Openresty does not enable HTTP/3 in the embedded build and AppBundler uses its pinned CLI only for MSIX certificate operations."
+
+[CVE-2026-75805]
+aliases = ["GHSA-gpg3-m652-f2vc", "EUVD-2026-89010"]
+packages = ["Openresty_jll"]
+reason = "The affected CMP client revocation API (OSSL_CMP_exec_RR_ses) is not linked into either release’s GNU or musl binaries. Reviewed in #685."
+
+[CVE-2026-84784]
+aliases = ["EUVD-2026-89015", "GHSA-4fx9-95x6-pq4q"]
+packages = ["AppBundler", "Openresty_jll"]
+reason = "The affected OpenSSL code is QUIC-only; Openresty does not enable HTTP/3 in the embedded build and AppBundler uses its pinned CLI only for MSIX certificate operations."
+
+[CVE-2026-84785]
+aliases = ["EUVD-2026-133833", "GHSA-p7pj-vwgw-498c"]
+packages = ["AppBundler", "Openresty_jll"]
+reason = "The affected OpenSSL code is QUIC-only; Openresty does not enable HTTP/3 in the embedded build and AppBundler uses its pinned CLI only for MSIX certificate operations."
+
+[CVE-2026-88822]
+aliases = ["EUVD-2026-121591", "GHSA-m2vh-6qf5-47p9"]
+packages = ["AppBundler", "Openresty_jll"]
+reason = "The affected OpenSSL code is QUIC-only; Openresty does not enable HTTP/3 in the embedded build and AppBundler uses its pinned CLI only for MSIX certificate operations."
+
+[CVE-2026-95691]
+aliases = ["EUVD-2026-121636", "GHSA-q8c3-jq6j-fc5f"]
+packages = ["AppBundler", "Openresty_jll"]
+reason = "The affected OpenSSL code is QUIC-only; Openresty does not enable HTTP/3 in the embedded build and AppBundler uses its pinned CLI only for MSIX certificate operations."
+
+[CVE-2026-120666]
+aliases = ["EUVD-2026-140417"]
+packages = ["AppBundler"]
+reason = "AppBundler uses its pinned OpenSSL CLI only for MSIX certificate operations, which do not use the affected AES-SIV API."
+
+[CVE-2025-48431]
+aliases = ["GHSA-ppv5-592p-g5q4", "EUVD-2025-209581"]
+packages = ["Thrift_jll"]
+reason = "Affects only Apache Thrift's c_glib bindings; Thrift_jll builds only the Thrift compiler and the C++ library (BUILD_CPP=ON; Python, JavaScript and Node.js are disabled and its only dependency is boost, so no c_glib, Go, Java, Ruby or Rust bindings are built). Reviewed in #433."
+
+[CVE-2026-48144]
+aliases = ["GHSA-367h-9jj5-w29f", "EUVD-2026-49148"]
+packages = ["Thrift_jll"]
+reason = "Affects only Apache Thrift's c_glib bindings; Thrift_jll builds only the Thrift compiler and the C++ library (BUILD_CPP=ON; Python, JavaScript and Node.js are disabled and its only dependency is boost, so no c_glib, Go, Java, Ruby or Rust bindings are built). Reviewed in #433."
+
+[CVE-2026-58023]
+aliases = ["GHSA-7rjc-4234-rgwm", "EUVD-2026-49156"]
+packages = ["Thrift_jll"]
+reason = "Affects only Apache Thrift's c_glib bindings; Thrift_jll builds only the Thrift compiler and the C++ library (BUILD_CPP=ON; Python, JavaScript and Node.js are disabled and its only dependency is boost, so no c_glib, Go, Java, Ruby or Rust bindings are built). Reviewed in #433."
+
+[CVE-2026-41602]
+aliases = ["GHSA-wf45-q9ch-q8gh", "EUVD-2026-26020"]
+packages = ["Thrift_jll"]
+reason = "Affects only Apache Thrift's Go bindings; Thrift_jll builds only the Thrift compiler and the C++ library (BUILD_CPP=ON; Python, JavaScript and Node.js are disabled and its only dependency is boost, so no c_glib, Go, Java, Ruby or Rust bindings are built). Reviewed in #433."
+
+[CVE-2026-41608]
+aliases = ["GHSA-6pjx-3pjc-mrj8", "EUVD-2026-49145", "PYSEC-2026-3925"]
+packages = ["Thrift_jll"]
+reason = "Affects only Apache Thrift's Python bindings; Thrift_jll builds only the Thrift compiler and the C++ library (BUILD_CPP=ON; Python, JavaScript and Node.js are disabled and its only dependency is boost, so no c_glib, Go, Java, Ruby or Rust bindings are built). Reviewed in #433."
+
+[CVE-2026-66053]
+aliases = ["GHSA-hwrj-9rr4-24xh", "EUVD-2026-49159", "PYSEC-2026-3927"]
+packages = ["Thrift_jll"]
+reason = "Affects only Apache Thrift's Python bindings; Thrift_jll builds only the Thrift compiler and the C++ library (BUILD_CPP=ON; Python, JavaScript and Node.js are disabled and its only dependency is boost, so no c_glib, Go, Java, Ruby or Rust bindings are built). Reviewed in #433."
+
+[CVE-2026-41636]
+aliases = ["GHSA-r67j-r569-jrwp", "EUVD-2026-26026"]
+packages = ["Thrift_jll"]
+reason = "Affects only Apache Thrift's Node.js bindings; Thrift_jll builds only the Thrift compiler and the C++ library (BUILD_CPP=ON; Python, JavaScript and Node.js are disabled and its only dependency is boost, so no c_glib, Go, Java, Ruby or Rust bindings are built). Reviewed in #433."
+
+[CVE-2026-55968]
+aliases = ["GHSA-8cj2-994r-9fpq", "EUVD-2026-49152"]
+packages = ["Thrift_jll"]
+reason = "Affects only Apache Thrift's Node.js bindings; Thrift_jll builds only the Thrift compiler and the C++ library (BUILD_CPP=ON; Python, JavaScript and Node.js are disabled and its only dependency is boost, so no c_glib, Go, Java, Ruby or Rust bindings are built). Reviewed in #433."
+
+[CVE-2026-43870]
+aliases = ["GHSA-526f-jxpj-jmg2", "EUVD-2026-27245"]
+packages = ["Thrift_jll"]
+reason = "Affects only Apache Thrift's Node.js bindings (the fix, apache/thrift@80184dd, touches only lib/nodejs); Thrift_jll builds only the Thrift compiler and the C++ library (BUILD_CPP=ON; Python, JavaScript and Node.js are disabled and its only dependency is boost, so no c_glib, Go, Java, Ruby or Rust bindings are built). Reviewed in #433."
+
+[CVE-2026-45112]
+aliases = ["GHSA-g9fj-fh28-776p", "EUVD-2026-49147"]
+packages = ["Thrift_jll"]
+reason = "Affects only Apache Thrift's Java bindings; Thrift_jll builds only the Thrift compiler and the C++ library (BUILD_CPP=ON; Python, JavaScript and Node.js are disabled and its only dependency is boost, so no c_glib, Go, Java, Ruby or Rust bindings are built). Reviewed in #433."
+
+[CVE-2026-43869]
+aliases = ["GHSA-7pwc-h2j2-rjgj", "EUVD-2026-27237"]
+packages = ["Thrift_jll"]
+reason = "Affects only Apache Thrift's Java bindings (the fix, apache/thrift@0919c3d, touches only lib/java); Thrift_jll builds only the Thrift compiler and the C++ library (BUILD_CPP=ON; Python, JavaScript and Node.js are disabled and its only dependency is boost, so no c_glib, Go, Java, Ruby or Rust bindings are built). Reviewed in #433."
+
+[CVE-2026-49158]
+aliases = ["GHSA-jcj7-w43p-gjh8", "EUVD-2026-49151"]
+packages = ["Thrift_jll"]
+reason = "Affects only Apache Thrift's Ruby bindings; Thrift_jll builds only the Thrift compiler and the C++ library (BUILD_CPP=ON; Python, JavaScript and Node.js are disabled and its only dependency is boost, so no c_glib, Go, Java, Ruby or Rust bindings are built). Reviewed in #433."
+
+[CVE-2026-58389]
+aliases = ["GHSA-jx7g-767m-86hp", "EUVD-2026-49157"]
+packages = ["Thrift_jll"]
+reason = "Affects only Apache Thrift's Rust bindings; Thrift_jll builds only the Thrift compiler and the C++ library (BUILD_CPP=ON; Python, JavaScript and Node.js are disabled and its only dependency is boost, so no c_glib, Go, Java, Ruby or Rust bindings are built). Reviewed in #433."
+
+[CVE-2026-43871]
+aliases = ["GHSA-8wv5-x4w7-5gww", "EUVD-2026-49146", "PYSEC-2026-3926"]
+packages = ["Thrift_jll"]
+reason = "Affects only Apache Thrift's Python, Go, PHP and Java bindings; Thrift_jll builds only the Thrift compiler and the C++ library (BUILD_CPP=ON; Python, JavaScript and Node.js are disabled and its only dependency is boost, so no c_glib, Go, Java, Ruby or Rust bindings are built). Reviewed in #433."
+
+[CVE-2026-43868]
+aliases = ["GHSA-2f9f-gq7v-9h6m", "EUVD-2026-27243"]
+packages = ["Thrift_jll"]
+reason = "Affects only Apache Thrift's Dart, Delphi, Erlang, Go, Haxe, Java, Lua, .NET, PHP, Python, Ruby, Rust and Swift bindings (the fix, apache/thrift@d515221, does not touch lib/cpp); Thrift_jll builds only the Thrift compiler and the C++ library (BUILD_CPP=ON; Python, JavaScript and Node.js are disabled and its only dependency is boost, so no c_glib, Go, Java, Ruby or Rust bindings are built). Reviewed in #433."
+
+[CVE-2026-111497]
+packages = ["Arrow_jll"]
+reason = "Arrow_jll does not vendor Brotli: it is built with ARROW_WITH_BROTLI against the separate brotli_jll dependency, which carries this advisory itself. Reviewed in #419."
+
+[CVE-2021-38593]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll"]
+reason = "Affects Qt GUI's raster paint engine (QOutlineMapper); these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2022-25634]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll"]
+reason = "Affects the Qt GUI Windows platform plugin (qwindows); these packages do not ship it."
+
+[CVE-2023-24607]
+packages = ["Qt5Base_jll", "Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Base_jll", "Qt6Declarative_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Wayland_jll", "Qt_jll"]
+reason = "Affects the Qt SQL ODBC driver plugin, which is absent from non-Windows Qt artifacts. Where shipped in the Windows artifacts, MinGW uses a two-byte SQLWCHAR (or a one-byte SQLCHAR without Unicode), not the affected four-byte SQLTCHAR."
+
+[CVE-2025-5683]
+aliases = ["EUVD-2025-16968", "GHSA-5mw2-w8pc-m6p6"]
+packages = ["Qt65Compat_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "The affected Qt Image Formats ICNS plugin (qicns) is absent from the published Qt 6 artifacts."
+
+[CVE-2025-6338]
+aliases = ["EUVD-2025-34743", "GHSA-m4hj-jpxf-jhjp"]
+packages = ["Qt5Base_jll", "Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll", "Qt_jll"]
+reason = "These packages do not ship the affected Qt Network Schannel TLS backend. The older Qt Windows artifacts use OpenSSL or do not ship a TLS backend."
+
+[CVE-2026-105923]
+aliases = ["EUVD-2026-107159", "GHSA-fqj5-mj9g-cmjj"]
+packages = ["Qt65Compat_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "These packages do not ship the affected Qt Base QTriangulator implementation. Qt6Declarative_jll supplies the VectorImage QML type, not the vulnerable code."
+
+[CVE-2021-45930]
+packages = ["Qt5Base_jll", "Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Tools_jll", "Qt6Base_jll"]
+reason = "Affects Qt SVG; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2022-25255]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll"]
+reason = "Affects Qt Core's QProcess; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2023-32573]
+packages = ["Qt5Base_jll", "Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Base_jll", "Qt6Declarative_jll", "Qt6ShaderTools_jll", "Qt6Wayland_jll"]
+reason = "Affects Qt SVG's SVG font handling; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2023-32762]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Declarative_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Wayland_jll"]
+reason = "Affects Qt Network's HTTP Strict Transport Security (HSTS) handling; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2023-32763]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Declarative_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Wayland_jll"]
+reason = "Affects Qt GUI's QTextLayout and fixed-point rendering code, triggered while rendering SVG; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2023-33285]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Declarative_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Wayland_jll"]
+reason = "Affects Qt Network's QDnsLookup; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2023-34410]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Declarative_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Wayland_jll"]
+reason = "Affects Qt Network's TLS certificate validation; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2023-37369]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Declarative_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Wayland_jll"]
+reason = "Affects Qt Core's QXmlStreamReader; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2023-38197]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Declarative_jll", "Qt6Positioning_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt Core's QXmlStreamReader entity expansion; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2023-43114]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Base_jll", "Qt6Declarative_jll", "Qt6Positioning_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt GUI's Windows GDI font engine; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2023-51714]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Declarative_jll", "Qt6Positioning_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt Network's HTTP/2 HPACK handling; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2024-25580]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Declarative_jll", "Qt6Positioning_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt GUI's KTX texture handler; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2024-36048]
+packages = ["Qt5Base_jll", "Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Base_jll", "Qt6Declarative_jll", "Qt6Positioning_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll", "Qt_jll"]
+reason = "Qt Network Authorization is not built by these packages."
+
+[CVE-2024-39936]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Declarative_jll", "Qt6Positioning_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt Network's HTTP/2 handling; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2025-10728]
+aliases = ["EUVD-2025-32487", "GHSA-x6f6-j278-6544"]
+packages = ["Qt65Compat_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt SVG's pattern renderer; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2025-10729]
+aliases = ["EUVD-2025-32489", "GHSA-cprv-rgr4-v7vh"]
+packages = ["Qt65Compat_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt SVG's pattern parser; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2025-12385]
+aliases = ["EUVD-2025-201103", "GHSA-x9vj-67g7-457m"]
+packages = ["Qt5Base_jll", "Qt5Charts_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt Quick's Text component (Qt Declarative); these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2025-14575]
+aliases = ["EUVD-2025-209891", "GHSA-f8w9-p7h4-f9jm"]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt Network's OpenSSL TLS backend; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2025-14576]
+aliases = ["EUVD-2025-209594", "GHSA-4hpm-v49g-rq7q"]
+packages = ["Qt65Compat_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt Quick's VectorImage component (Qt Declarative); these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2025-23050]
+aliases = ["EUVD-2025-37272", "GHSA-pj6p-fx56-wq5h"]
+packages = ["Qt5Base_jll", "Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Base_jll", "Qt6Declarative_jll", "Qt6Positioning_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll", "Qt_jll"]
+reason = "These packages do not build the affected Qt Bluetooth module."
+
+[CVE-2025-30348]
+aliases = ["EUVD-2025-7261", "GHSA-hc3c-6xqp-r265"]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Declarative_jll", "Qt6Positioning_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt XML's QDom serializer; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2025-3512]
+aliases = ["EUVD-2025-10735", "GHSA-794f-v4rm-x7r5"]
+packages = ["Qt65Compat_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt GUI's QTextMarkdownImporter; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2025-4211]
+aliases = ["EUVD-2025-28000", "GHSA-8cgq-rf3m-gjm4"]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Base_jll", "Qt6Declarative_jll", "Qt6Positioning_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt Core's Windows QFileSystemEngine; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2025-5455]
+aliases = ["EUVD-2025-16625", "GHSA-5cfg-qhv9-4842"]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt Core's data URL decoder (qDecodeDataUrl); these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2025-5991]
+aliases = ["EUVD-2025-18092", "GHSA-xv5c-vg59-hj7x"]
+packages = ["Qt5Base_jll", "Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll", "Qt_jll"]
+reason = "The issue was specific to upstream Qt 6.9.0; none of these packages shipped that version of Qt Network."
+
+[CVE-2025-5992]
+aliases = ["EUVD-2025-21120", "GHSA-45wh-m547-4rh9"]
+packages = ["Qt65Compat_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt GUI's QColorSpace ICC profile handling; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2026-100140]
+aliases = ["EUVD-2026-115135", "GHSA-7695-pqx4-vc24"]
+packages = ["Qt5Base_jll", "Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll", "Qt_jll"]
+reason = "Affects QXmlSimpleReader in the Qt 5 Core Compatibility APIs module (Qt 6); these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2026-101201]
+aliases = ["EUVD-2026-104838", "GHSA-7cv7-2mxj-57c6"]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects binary JSON parsing in Qt Core (Qt 5) and the Qt 5 Core Compatibility APIs module (Qt 6); these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2026-103645]
+aliases = ["EUVD-2026-125217", "GHSA-c62h-jfxc-cpph"]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects QTextCodec in Qt Core (Qt 5) and the Qt 5 Core Compatibility APIs module (Qt 6); these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2026-105924]
+aliases = ["EUVD-2026-113895", "GHSA-xcm5-mmcf-jwvm"]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt Core's QCborValue-to-JSON conversion; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2026-105925]
+aliases = ["EUVD-2026-126182", "GHSA-x4rw-337w-q28j"]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects QXmlSimpleReader in Qt XML (Qt 5) and the Qt 5 Core Compatibility APIs module (Qt 6); these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2021-3497]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2021-3498]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2021-3522]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects ID3v2 tag handling in gst-plugins-base up to 1.18.3. GstPluginsBase_jll only ships 1.20.3, which includes the fix, and GStreamer_jll does not ship the Base tag library. Reviewed in #483."
+
+[CVE-2022-1920]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2022-1921]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the AVI demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2022-1922]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2022-1923]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2022-1924]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2022-1925]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska parser in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2022-2122]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2023-37327]
+aliases = ["EUVD-2023-41231", "GHSA-v4pv-qppv-w4xf"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the FLAC plugin in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2023-37328]
+aliases = ["EUVD-2023-41232", "GHSA-cvqg-h5hx-c2m4"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the PGS subtitle overlay decoder in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2023-40474]
+aliases = ["EUVD-2023-45045", "GHSA-j2wr-x8cm-vx8p"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MXF demuxer in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2023-40475]
+aliases = ["EUVD-2023-45046", "GHSA-r6qp-3cmm-v7xj"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MXF demuxer in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2023-40476]
+aliases = ["EUVD-2023-45047", "GHSA-jh94-w345-vcxj"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the H.265 codec parser in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2023-44429]
+aliases = ["EUVD-2023-48769", "GHSA-6f7w-hx2c-cxpj"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the AV1 codec parser in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2023-44446]
+aliases = ["EUVD-2023-48786", "GHSA-fvq3-q67w-ph83"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MXF demuxer in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2023-50186]
+aliases = ["EUVD-2023-55008", "GHSA-4rp4-77f3-px46"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the AV1 codec parser in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-0444]
+aliases = ["EUVD-2024-16239", "GHSA-35hr-69cj-v3x3"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the AV1 codec parser in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47537]
+aliases = ["EUVD-2024-42797"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47538]
+aliases = ["EUVD-2024-42798"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Vorbis decoder in gst-plugins-base. GStreamer_jll ships core only, and none of the GstPluginsBase_jll 1.20.3+0 artifacts ships the Vorbis decoder plugin. Reviewed in #483."
+
+[CVE-2024-47539]
+aliases = ["EUVD-2024-42799"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47540]
+aliases = ["EUVD-2024-42800"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47543]
+aliases = ["EUVD-2024-42803"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47544]
+aliases = ["EUVD-2024-42804"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47545]
+aliases = ["EUVD-2024-42805"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47546]
+aliases = ["EUVD-2024-42806"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47596]
+aliases = ["EUVD-2024-42815"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47597]
+aliases = ["EUVD-2024-42816"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47598]
+aliases = ["EUVD-2024-42817"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47599]
+aliases = ["EUVD-2024-42818"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the JPEG decoder in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47601]
+aliases = ["EUVD-2024-42820"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47602]
+aliases = ["EUVD-2024-42821"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47603]
+aliases = ["EUVD-2024-42822"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47613]
+aliases = ["EUVD-2024-42825"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the GdkPixbuf decoder in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47615]
+aliases = ["EUVD-2024-42826"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects Vorbis setup parsing in the gst-plugins-base Ogg demuxer. GStreamer_jll ships core only, and none of the GstPluginsBase_jll 1.20.3+0 artifacts ships the Ogg demuxer plugin. Reviewed in #483."
+
+[CVE-2024-47774]
+aliases = ["EUVD-2024-42832"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the AVI demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47775]
+aliases = ["EUVD-2024-42833"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the WAV parser in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47776]
+aliases = ["EUVD-2024-42834"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the WAV parser in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47777]
+aliases = ["EUVD-2024-42835"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the WAV parser in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47778]
+aliases = ["EUVD-2024-42836"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the WAV parser in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2024-47834]
+aliases = ["EUVD-2024-42838"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the Matroska demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2025-2759]
+aliases = ["EUVD-2025-16101", "GHSA-83gq-j832-3543"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the upstream GStreamer installer, which neither JLL ships. Reviewed in #483."
+
+[CVE-2025-3887]
+aliases = ["EUVD-2025-16092", "GHSA-vm2x-3jwq-mv8x"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the H.265 codec parser in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2025-47183]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2025-47219]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-111183]
+aliases = ["EUVD-2026-107395", "GHSA-62fg-53h6-6f68"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the RTP L16 depayloader in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-18295]
+aliases = ["EUVD-2026-63444", "GHSA-jfrx-5cmc-xpfv"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV moov recovery tool in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-18296]
+aliases = ["EUVD-2026-63445", "GHSA-3h9q-557w-x4r6"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV moov recovery tool in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-18298]
+aliases = ["EUVD-2026-63447", "GHSA-5gr2-2c8f-ph26"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the GdkPixbuf decoder in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-18299]
+aliases = ["EUVD-2026-63448", "GHSA-7xww-j5h2-23gh"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the RTP SBC depayloader in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-1940]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the WAV parser in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-2920]
+aliases = ["EUVD-2026-12113"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the ASF demuxer in gst-plugins-ugly, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-2922]
+aliases = ["EUVD-2026-12117"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the RealMedia demuxer in gst-plugins-ugly, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-2923]
+aliases = ["EUVD-2026-12119", "GHSA-52ch-r2h3-gxrq"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the DVB subtitle overlay in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-3081]
+aliases = ["EUVD-2026-12121", "GHSA-mr45-f8m3-hv65"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the H.266 codec parser in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-3082]
+aliases = ["EUVD-2026-12123", "GHSA-5377-m765-56mv"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the JPEG codec parser in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-3083]
+aliases = ["EUVD-2026-12125"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the RTP QDM2 depayloader in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-3084]
+aliases = ["EUVD-2026-12127"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the H.266 codec parser in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-3085]
+aliases = ["EUVD-2026-12129", "GHSA-8wvg-qc85-jr5c"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the RTP QDM2 depayloader in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-3086]
+aliases = ["EUVD-2026-12131"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the H.266 codec parser in gst-plugins-bad, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-5056]
+aliases = ["EUVD-2026-50497", "GHSA-w72g-mjg9-9cfg"]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the MP4/MOV demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-73433]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the AVI demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-73434]
+packages = ["GStreamer_jll", "GstPluginsBase_jll"]
+reason = "Affects the AVI demuxer in gst-plugins-good, which neither JLL ships. Reviewed in #483."
+
+[CVE-2026-105946]
+aliases = ["EUVD-2026-110615", "GHSA-99v5-r742-mrm9"]
+packages = ["Qt65Compat_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt Network's QAuthenticator NTLM handling; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2026-107157]
+aliases = ["EUVD-2026-109801", "GHSA-mx6g-jjx2-8wfm"]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt Core's QCborValue::fromCbor; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2026-107472]
+aliases = ["EUVD-2026-110622", "GHSA-v47w-qwhq-fc6f"]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects QTextCodec's TSCII codec in Qt Core (Qt 5) and the Qt 5 Core Compatibility APIs module (Qt 6); these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2026-107479]
+aliases = ["EUVD-2026-116890", "GHSA-q929-xhmp-hf8w"]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects QTextCodec conversions in Qt Core (Qt 5) and the Qt 5 Core Compatibility APIs module (Qt 6); these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2026-107590]
+aliases = ["EUVD-2026-110826", "GHSA-6m7p-vvj6-5527"]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects QTextCodec's iconv codec in Qt Core (Qt 5) and the Qt 5 Core Compatibility APIs module (Qt 6); these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2026-11573]
+aliases = ["EUVD-2026-72717", "GHSA-m72v-p257-4w4p"]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Declarative_jll", "Qt6Positioning_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt XML's QDom serializer; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2026-15037]
+aliases = ["EUVD-2026-48254", "GHSA-7xx4-xq65-r6v3"]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt XML's QDom serializer; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2026-16762]
+aliases = ["EUVD-2026-108655", "GHSA-3gxv-qxph-7hg3"]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt Core's QXmlStreamReader; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2026-19248]
+aliases = ["EUVD-2026-80223", "GHSA-j2w2-j66p-cjg6"]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt XML's QDomDocument parser; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2026-6210]
+aliases = ["EUVD-2026-27681", "GHSA-mh4x-qpf6-hr3q"]
+packages = ["Qt65Compat_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt SVG's marker renderer; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2026-76151]
+aliases = ["EUVD-2026-80385", "GHSA-32mm-x94q-6h38"]
+packages = ["Qt65Compat_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt Network's HTTP Cache-Control parser; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2026-78253]
+aliases = ["EUVD-2026-85238", "GHSA-cpqc-q57w-7c2q"]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt Core's QXmlStreamReader::readElementText; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2026-79616]
+aliases = ["EUVD-2026-85183", "GHSA-mfr5-m9x8-wvjw"]
+packages = ["Qt5Base_jll", "Qt5Charts_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt Quick's SVG path parsing (Qt Declarative); these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2026-8168]
+aliases = ["EUVD-2026-104329", "GHSA-4f98-277j-6qvj"]
+packages = ["Qt5Base_jll", "Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt SVG's parser and renderer; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2026-82292]
+aliases = ["EUVD-2026-124324", "GHSA-3pjh-ff5g-h85m"]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt XML's QDomDocument::setContent; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2026-9499]
+aliases = ["EUVD-2026-46257", "GHSA-8cm2-5hwv-mhv9"]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects QTextCodec::codecForName in Qt Core (Qt 5) and the Qt 5 Core Compatibility APIs module (Qt 6); these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2026-95620]
+aliases = ["EUVD-2026-108708", "GHSA-qcfg-4m2w-6vm7"]
+packages = ["Qt65Compat_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Wayland_jll"]
+reason = "Affects Qt Network's HTTP/2 client support in QNetworkAccessManager; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2026-96432]
+aliases = ["EUVD-2026-109779", "GHSA-8hqc-789f-9chh"]
+packages = ["Qt65Compat_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt Network's HTTP/2 client handling; these packages do not ship the affected component in the affected upstream versions."
+
+[CVE-2026-97845]
+aliases = ["EUVD-2026-124396", "GHSA-qm3v-vpq6-gc2v"]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects QXmlSimpleReader in Qt XML (Qt 5) and the Qt 5 Core Compatibility APIs module (Qt 6); these packages do not ship the affected component in the affected upstream versions."
