@@ -41,6 +41,28 @@ A rejection is scoped to its `packages` field. This means an advisory can be rej
 
 To deliberately import a rejected advisory, run the "Search for upstream advisories" workflow with the filter disabled (and remove or adjust its `rejected.toml` entry in the resulting pull request).
 
+## Overriding an upstream claim about affected versions
+
+Upstream databases sometimes misstate which versions of a component are affected. NVD might list only a release candidate when the flaw is actually present in every release, for example. Most of the time, correcting the advisory's `affected` ranges during review is enough. An override is needed only when a later search for the same advisory would propose undoing that correction. That happens when the upstream claim maps to:
+
+* a package that the reviewed `affected` doesn't list, or
+* a range with an upper bound where the reviewed range has none, as when a claim of `= 3.02-rc5` maps to `>= 3.1.0+0, < 3.2.0+0` but review determined that every build (`*`) is affected.
+
+In those cases, record the upstream claim under `jlsec_overridden_affected`, exactly as it appears in the advisory's `jlsec_sources.affected`:
+
+```toml
+[[affected]]
+pkg = "NASM_jll"
+ranges = ["*"]
+
+[jlsec_overridden_affected]
+"nasm:netwide_assembler" = ["= 3.02-rc5"]
+```
+
+Don't add an override when review only narrows or bounds a range that the upstream data leaves open, because searches keep those corrections. If review finds that a package isn't affected at all, use a package-scoped [rejection](#rejecting-an-upstream-advisory) instead. A manual "Fetch updates for all advisories" run uses a somewhat broader rule. It may also propose replacing a reviewed range that has no upper bound with a different upstream range, for example `*` with `>= 3.1.0+0`. Reject that change when reviewing the run's pull request, or add an override if it keeps coming back.
+
+The override applies only while a source makes that exact claim. If the source later changes its claim, the new claim is considered as usual and may be proposed for review. The tests then flag the stale `jlsec_overridden_affected` entry, which should be removed or updated in that pull request.
+
 ## FAQ
 
 **Q:** Do I need to be the owner or maintainer of a package to file an advisory?
