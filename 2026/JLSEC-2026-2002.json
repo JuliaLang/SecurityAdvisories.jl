@@ -1,0 +1,120 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2002",
+    "modified": "2026-12-02T19:14:06.115Z",
+    "published": "2026-12-02T19:14:06.115Z",
+    "upstream": [
+        "CVE-2026-89160",
+        "GHSA-cv45-8fc2-7w58",
+        "EUVD-2026-75945"
+    ],
+    "summary": "PCRE2 before 10.48 has a pcre2_match out-of-bounds read during the PCRE2_MATCH_INVALID_UTF...",
+    "details": "PCRE2 before 10.48 has a `pcre2_match` out-of-bounds read during the `PCRE2_MATCH_INVALID_UTF` matching of an invalid UTF subject.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:L",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "1.29.203+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Openresty_jll",
+                "purl": "pkg:julia/Openresty_jll?uuid=87da34d4-7b1b-5a94-8376-8cb65bf3132c"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "10.34.0+0"
+                        },
+                        {
+                            "fixed": "10.48.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "PCRE2_jll",
+                "purl": "pkg:julia/PCRE2_jll?uuid=efcefdf7-47ab-520b-bdef-62a2eaa19f15"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/PCRE2Project/pcre2/releases/tag/pcre2-10.48"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/PCRE2Project/pcre2/security/advisories/GHSA-9qww-pwc4-77qq"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-cv45-8fc2-7w58"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-89160"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-89160",
+                "imported": "2026-12-01T23:06:21.207Z",
+                "modified": "2026-09-16T19:15:29.443Z",
+                "published": "2026-09-11T04:18:04.343Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-89160",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-89160",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "pcre:pcre2": [
+                        "= 10.48-rc1",
+                        ">= 10.34, < 10.48"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-cv45-8fc2-7w58",
+                "imported": "2026-12-01T23:08:33.921Z",
+                "modified": "2026-09-11T06:31:14Z",
+                "published": "2026-09-11T06:31:13Z",
+                "url": "https://api.github.com/advisories/GHSA-cv45-8fc2-7w58",
+                "html_url": "https://github.com/advisories/GHSA-cv45-8fc2-7w58"
+            },
+            {
+                "id": "EUVD-2026-75945",
+                "imported": "2026-12-01T23:06:30.274Z",
+                "modified": "2026-09-15T15:37:48Z",
+                "published": "2026-09-11T04:09:06Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-75945",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-75945",
+                "affected": {
+                    "PCRE:pcre2": [
+                        "10.34 <10.48"
+                    ]
+                }
+            }
+        ]
+    }
+}

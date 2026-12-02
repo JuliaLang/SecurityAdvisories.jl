@@ -1,0 +1,103 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2001",
+    "modified": "2026-12-02T19:14:06.115Z",
+    "published": "2026-12-02T19:14:06.115Z",
+    "upstream": [
+        "CVE-2026-89158",
+        "GHSA-9v67-x694-f2jr",
+        "EUVD-2026-75944"
+    ],
+    "summary": "PCRE2 before 10.48, on 32-bit platforms, has a pcre2_compile_32 integer overflow and resultant...",
+    "details": "PCRE2 before 10.48, on 32-bit platforms, has a `pcre2_compile_32` integer overflow and resultant out-of-bounds write.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:L",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "10.48.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "PCRE2_jll",
+                "purl": "pkg:julia/PCRE2_jll?uuid=efcefdf7-47ab-520b-bdef-62a2eaa19f15"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/PCRE2Project/pcre2/releases/tag/pcre2-10.48"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/PCRE2Project/pcre2/security/advisories/GHSA-fmgr-6ggq-9859"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-9v67-x694-f2jr"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-89158"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-89158",
+                "imported": "2026-12-01T23:06:21.207Z",
+                "modified": "2026-09-16T19:23:41.450Z",
+                "published": "2026-09-11T04:18:03.970Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-89158",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-89158",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "pcre:pcre2": [
+                        "< 10.48",
+                        "= 10.48-rc1"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-9v67-x694-f2jr",
+                "imported": "2026-12-01T23:07:43.262Z",
+                "modified": "2026-09-11T06:31:14Z",
+                "published": "2026-09-11T06:31:13Z",
+                "url": "https://api.github.com/advisories/GHSA-9v67-x694-f2jr",
+                "html_url": "https://github.com/advisories/GHSA-9v67-x694-f2jr"
+            },
+            {
+                "id": "EUVD-2026-75944",
+                "imported": "2026-12-01T23:06:30.275Z",
+                "modified": "2026-09-11T14:09:19Z",
+                "published": "2026-09-11T04:07:21Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-75944",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-75944",
+                "affected": {
+                    "PCRE:pcre2": [
+                        "0 <10.48"
+                    ]
+                }
+            }
+        ]
+    }
+}

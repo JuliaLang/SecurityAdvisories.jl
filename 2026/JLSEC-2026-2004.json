@@ -1,0 +1,103 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2004",
+    "modified": "2026-12-02T19:14:06.115Z",
+    "published": "2026-12-02T19:14:06.115Z",
+    "upstream": [
+        "CVE-2026-89162",
+        "GHSA-mv4q-849q-vg78",
+        "EUVD-2026-75947"
+    ],
+    "summary": "In PCRE2 before 10.48, pcre2_serialize_encode might disclose two bytes to an adversary, typically...",
+    "details": "In PCRE2 before 10.48, `pcre2_serialize_encode` might disclose two bytes to an adversary, typically in a situation where the access available to the adversary is already unsafe.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "10.45.0+0"
+                        },
+                        {
+                            "fixed": "10.48.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "PCRE2_jll",
+                "purl": "pkg:julia/PCRE2_jll?uuid=efcefdf7-47ab-520b-bdef-62a2eaa19f15"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/PCRE2Project/pcre2/releases/tag/pcre2-10.48"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/PCRE2Project/pcre2/security/advisories/GHSA-q7rw-r7qq-2hx6"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-mv4q-849q-vg78"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-89162"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-89162",
+                "imported": "2026-12-01T23:06:21.208Z",
+                "modified": "2026-09-16T18:56:28.643Z",
+                "published": "2026-09-11T05:16:38.697Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-89162",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-89162",
+                "database_specific": {
+                    "status": "Undergoing Analysis"
+                },
+                "affected": {
+                    "pcre:pcre2": [
+                        "= 10.48-rc1",
+                        ">= 10.45, < 10.48"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-mv4q-849q-vg78",
+                "imported": "2026-12-01T23:09:36.323Z",
+                "modified": "2026-09-11T06:31:21Z",
+                "published": "2026-09-11T06:31:14Z",
+                "url": "https://api.github.com/advisories/GHSA-mv4q-849q-vg78",
+                "html_url": "https://github.com/advisories/GHSA-mv4q-849q-vg78"
+            },
+            {
+                "id": "EUVD-2026-75947",
+                "imported": "2026-12-01T23:06:30.274Z",
+                "modified": "2026-09-14T18:18:12Z",
+                "published": "2026-09-11T04:15:04Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-75947",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-75947",
+                "affected": {
+                    "PCRE:pcre2": [
+                        "10.45 <10.48"
+                    ]
+                }
+            }
+        ]
+    }
+}
