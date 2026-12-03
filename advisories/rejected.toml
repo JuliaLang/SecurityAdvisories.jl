@@ -3828,6 +3828,41 @@ aliases = ["GHSA-3584-5r39-4gm3", "EUVD-2026-11160"]
 packages = ["GCCBootstrap_jll", "Glibc_jll"]
 reason = "Affects the optimized x86-64 SSE2 memcmp introduced after the glibc 2.35 release tag. Glibc_jll uses the 2.35 release tarball without that change; the only GCCBootstrap 2.35 sysroot is for riscv64."
 
+[CVE-2026-106553]
+aliases = ["GHSA-2xxv-m3rc-rvrm", "EUVD-2026-93997"]
+packages = ["OpenSSH_jll"]
+reason = "The GSSAPI credential-handling issue affects sshd; OpenSSH_jll installs only SSH client tools and the agent, not sshd. Reviewed in #789."
+
+[CVE-2026-106555]
+aliases = ["GHSA-j45v-7hgc-xv9x", "EUVD-2026-93998"]
+packages = ["OpenSSH_jll"]
+reason = "The GSSAPI authentication-state issue affects sshd; OpenSSH_jll does not build or install sshd. Reviewed in #789."
+
+[CVE-2026-106586]
+aliases = ["GHSA-jrjw-pc9r-c624", "EUVD-2026-94016"]
+packages = ["OpenSSH_jll"]
+reason = "The authorized_keys tunnel-forwarding restriction is enforced by sshd; OpenSSH_jll does not ship sshd. Reviewed in #789."
+
+[CVE-2026-106587]
+aliases = ["GHSA-8fmq-pfxf-6hmc", "EUVD-2026-94048"]
+packages = ["OpenSSH_jll"]
+reason = "The configuration sentinel issue is in sshd; OpenSSH_jll does not ship sshd. Reviewed in #789."
+
+[CVE-2026-106588]
+aliases = ["GHSA-74g8-x9g6-gwmc", "EUVD-2026-94050"]
+packages = ["OpenSSH_jll"]
+reason = "The macOS SDK sandboxing issue affects sshd; the macOS OpenSSH_jll artifacts ship only client tools and the agent, not sshd. Reviewed in #789."
+
+[CVE-2026-106589]
+aliases = ["GHSA-8wpc-x9xg-9q94", "EUVD-2026-94055"]
+packages = ["OpenSSH_jll"]
+reason = "The forwarding privilege issue affects sshd-session; OpenSSH_jll ships neither sshd nor sshd-session. Reviewed in #789."
+
+[CVE-2026-123158]
+aliases = ["GHSA-4fcc-vm97-gx3x", "EUVD-2026-117552"]
+packages = ["OpenSSH_jll"]
+reason = "The Linux musl password-authentication issue affects sshd; the musl OpenSSH_jll artifacts ship only client tools and the agent, not sshd. Reviewed in #789."
+
 [CVE-2026-88035]
 packages = ["MongoC_jll"]
 reason = "Affects Cyrus SASL username canonicalization; MongoC_jll builds with ENABLE_SASL=OFF and does not ship the Cyrus SASL backend. Reviewed in #788."
@@ -3898,6 +3933,22 @@ reason = "glibc 2.33 predates the affected syslog implementation; the JLL's Debi
 aliases = ["GHSA-h9fw-9v74-m2cr", "EUVD-2026-126032"]
 packages = ["CyrusSASL_jll"]
 reason = "Affects the optional SRP server mechanism. SRP is off by default, no CyrusSASL_jll build passes --enable-srp, and no registered artifact ships the SRP plugin. Reviewed in #772."
+
+[CVE-2022-24767]
+packages = ["Git_jll"]
+reason = "Affects the Git for Windows uninstaller; Git_jll unpacks the portable Git-*-{32,64}-bit.tar.bz2 archive and never ships the installer or uninstaller. Reviewed in #784."
+
+[CVE-2022-31012]
+packages = ["Git_jll"]
+reason = "Affects the Git for Windows installer during a fresh install; Git_jll unpacks the portable Git-*-{32,64}-bit.tar.bz2 archive and never ships or runs the installer. Reviewed in #784."
+
+[CVE-2023-22743]
+packages = ["Git_jll"]
+reason = "Affects the Git for Windows installer executable (DLL side-loading next to the installer); Git_jll unpacks the portable Git-*-{32,64}-bit.tar.bz2 archive and never ships or runs the installer. Reviewed in #784."
+
+[CVE-2023-29012]
+packages = ["Git_jll"]
+reason = "Affects Git CMD (git-cmd.exe) prior to Git for Windows 2.40.1; all Git_jll releases prior to 2.40.1 (2.23.0+0 through 2.36.1+2) copied only mingw{32,64}/* from the archive and did not ship git-cmd.exe. Reviewed in #784."
 
 [CVE-2018-19591]
 packages = ["GCCBootstrap_jll", "Glibc_jll"]
