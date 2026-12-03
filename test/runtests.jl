@@ -435,6 +435,77 @@ end
     end
 end
 
+# Run `f()` with GeneralMetadata's latest registration dates replaced by the fixture `dates`
+function with_last_registered(f, dates)
+    SecurityAdvisories.package_last_registered("_") # populate the real cache to restore it afterwards
+    lr = SecurityAdvisories.LAST_REGISTERED
+    old = lr[]
+    lr[] = dates
+    try
+        return f()
+    finally
+        lr[] = old
+    end
+end
+@testset "stale overrides" begin
+    using SecurityAdvisories: combine, update, stale_override_packages, active_overridden_affected, print_stale_overrides
+    using Dates: Dates
+    nasm = "nasm:netwide_assembler"
+    bad_claim = ["= 3.02-rc5"]
+    bad_range = PackageVulnerability("NASM_jll", [VR{VersionNumber}(">= 3.1.0+0, < 3.2.0+0")])
+    reviewed = PackageVulnerability("NASM_jll", [VR{VersionNumber}("*")])
+    reviewed_at = DateTime(2026,3,1)
+    existing = Advisory(id="JLSEC-2026-0001", modified=reviewed_at, upstream=["CVE-2025-99999"], affected=[reviewed],
+                        jlsec_overridden_affected=Dict(nasm => bad_claim),
+                        jlsec_sources=[test_source(affected=Dict(nasm => bad_claim))])
+    same = Advisory(upstream=["CVE-2025-99999"], affected=[bad_range],
+        jlsec_sources=[test_source(imported=DateTime(2026,4,1), affected=Dict(nasm => bad_claim))])
+    before, after = reviewed_at - Dates.Day(1), reviewed_at + Dates.Day(1)
+
+    with_component_maps(projects=Dict(("nasm", "netwide_assembler") => ["nasm"]),
+                        packages=Dict("nasm" => ["NASM_jll", "NASM2_jll"])) do
+        # Nothing registered since the review: the override holds
+        with_last_registered(Dict("NASM_jll" => before, "NASM2_jll" => before, "Other_jll" => after)) do
+            @test isempty(stale_override_packages(existing))
+            @test active_overridden_affected(existing) == existing.jlsec_overridden_affected
+            @test update(existing, same) === existing
+        end
+        # A newer version of an affected package makes it stale, as does one of a package the
+        # overridden claim maps to, even though the reviewed ranges don't list it
+        with_last_registered(Dict("NASM_jll" => after, "NASM2_jll" => before)) do
+            @test stale_override_packages(existing) == ["NASM_jll"]
+        end
+        with_last_registered(Dict("NASM_jll" => before, "NASM2_jll" => after)) do
+            @test stale_override_packages(existing) == ["NASM2_jll"]
+        end
+        # Packages unknown to GeneralMetadata are ignored
+        with_last_registered(Dict{String,DateTime}()) do
+            @test isempty(stale_override_packages(existing))
+        end
+        # Once stale, the overridden claim is considered anew and the override is dropped
+        with_last_registered(Dict("NASM_jll" => after)) do
+            @test isempty(active_overridden_affected(existing))
+            updated = update(existing, same)
+            @test updated.affected == [bad_range]
+            @test isempty(updated.jlsec_overridden_affected)
+            @test !occursin("[jlsec_overridden_affected]", sprint(print, updated))
+
+            # ...and the pull request explains why it came back
+            msg = sprint(io -> print_stale_overrides(io, [(; advisory=updated, old_advisory=existing)]))
+            @test occursin("1 reviewed override was dropped", msg)
+            @test occursin("`JLSEC-2026-0001`: **NASM_jll** (last registered 2026-03-02)", msg)
+            # Not for advisories that keep their overrides or never had any
+            @test isempty(sprint(io -> print_stale_overrides(io, [(; advisory=existing, old_advisory=existing)])))
+            @test isempty(sprint(io -> print_stale_overrides(io, [(; advisory=updated, old_advisory=nothing)])))
+        end
+        # Re-reviewing (which bumps `modified`) makes it hold again
+        with_last_registered(Dict("NASM_jll" => after)) do
+            rereviewed = Advisory(; (f => getfield(existing, f) for f in fieldnames(Advisory))..., modified=after + Dates.Hour(1))
+            @test active_overridden_affected(rereviewed) == existing.jlsec_overridden_affected
+        end
+    end
+end
+
 @testset "search targets" begin
     using SecurityAdvisories: search_targets, owns
     with_component_maps(projects=Dict(("nasm", "netwide_assembler") => ["nasm"], ("example", "other") => ["other", "other2"]),
