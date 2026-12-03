@@ -6,9 +6,9 @@
 #     are considered
 #   * a package name, whose own advisories are considered — and with `components`, those of
 #     every upstream project it bundles
-#   * a datetime (like `2026-08-01` or `2026-08-01T12:00:00Z`) or a relative time (anything
-#     GNU `date -d` accepts, like `3 days ago`), after which the changed upstream advisories
-#     are considered, along with those of the packages registered since then (as above)
+#   * a datetime (like `2026-08-01` or `2026-08-01T12:00:00Z`) or a relative time (like
+#     `3 days ago`, or anything else GNU `date -d` accepts), after which the changed upstream
+#     advisories are considered, along with those of the packages registered since then (as above)
 # The considered advisories are grouped by the search that owns each and fleshes it out into a
 # complete pull request — a package search for the advisories against a Julia package itself,
 # or a component search for those against an upstream project, naming every package that
@@ -27,14 +27,20 @@ is_package_name(s) = haskey(GeneralMetadata.metadata(), s)
 """
     parse_datetime(s) -> Union{Dates.DateTime, Nothing}
 
-Parse an ISO 8601 date or UTC datetime, or else anything GNU `date -d` accepts (like
-`3 days ago`), as a UTC `DateTime`; `nothing` if neither can.
+Parse an ISO 8601 date or UTC datetime, a relative time like `3 days ago` (in minutes,
+hours, days, or weeks), or else anything GNU `date -d` accepts, as a UTC `DateTime`;
+`nothing` if none can.
 """
 function parse_datetime(s)
     dt = tryparse(Dates.DateTime, chopsuffix(s, "Z"))
     isnothing(dt) || return dt
     d = tryparse(Dates.Date, s)
     isnothing(d) || return Dates.DateTime(d)
+    m = match(r"^(\d+)\s*(minute|hour|day|week)s?\s+ago$"i, s)
+    if !isnothing(m)
+        unit = Dict("minute" => Dates.Minute, "hour" => Dates.Hour, "day" => Dates.Day, "week" => Dates.Week)[lowercase(m[2])]
+        return Dates.now(Dates.UTC) - unit(parse(Int, m[1]))
+    end
     out = IOBuffer()
     success(pipeline(ignorestatus(`date -u -d $s +%Y-%m-%dT%H:%M:%S`), stdout=out, stderr=devnull)) || return nothing
     return tryparse(Dates.DateTime, strip(String(take!(out))))
