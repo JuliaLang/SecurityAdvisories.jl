@@ -116,6 +116,16 @@ jobs:
         gh auth setup-git
         git remote add fork "https://github.com/$FORK.git"
         failed=()
+        # The searches reconsider open pull requests, and so name the same recipe updates
+        # again and again. Urdarbrunnr's runs are titled by what they update and succeed
+        # once that is settled (a pull request is open, or it takes a person), so only make
+        # the requests it hasn't settled lately; failed ones are simply made again.
+        settled=""
+        if [[ -n "$URDR_TOKEN" ]]; then
+          settled=$(GH_TOKEN="$URDR_TOKEN" gh run list --repo JuliaPackaging/Urdarbrunnr.jl --workflow update-recipe.yml \
+            --status success --created ">=$(date -u -d '7 days ago' +%F)" --limit 1000 --json displayTitle --jq '.[].displayTitle') ||
+            echo "::warning::Could not list Urdarbrunnr's recent runs; requesting every recipe update"
+        fi
         # Each branch is independent: report a failure and carry on with the rest
         publish() {
           local result=$1 branch title pr number url
@@ -139,6 +149,10 @@ jobs:
           while read -r update; do
             name=$(jq -r '.name' <<< "$update")
             version=$(jq -r '.version' <<< "$update")
+            if grep -qxF "Update $name to $version" <<< "$settled"; then
+              echo "Urdarbrunnr has already settled updating $name to v$version"
+              continue
+            fi
             echo "Requesting a recipe update for $name to v$version"
             GH_TOKEN="$URDR_TOKEN" gh workflow run update-recipe.yml --repo JuliaPackaging/Urdarbrunnr.jl -f name="$name" -f version="$version" -f context="$url" || return 1
           done < <(jq -c '.recipe_updates[]' <<< "$result")

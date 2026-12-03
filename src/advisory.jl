@@ -284,13 +284,18 @@ is_direct(a::Advisory) = isempty(a.upstream)
 
 Return `name => version` pairs describing Yggdrasil recipe updates that could resolve
 unbounded JLL vulnerabilities in the given advisory: cases where a vulnerable `_jll`
-package has no known fixed version, yet an upstream range has an exclusive upper
-bound — meaning the upstream project has published a fixed version that simply hasn't
-been built into a JLL release yet. The `name` is the Yggdrasil recipe name (the package
-name without its `_jll` suffix) and the version is the largest such upstream fixed
-version across all the sources' affected components, as a [`VersionString`](@ref) of that
-upstream project. A package with fixed versions from several upstream projects gets one
-candidate per project.
+package has no known fixed version, yet the upstream version it currently builds falls
+within an upstream range that has an exclusive upper bound — meaning the upstream
+project has published a fixed version that simply hasn't been built into a JLL release
+yet. The `name` is the Yggdrasil recipe name (the package name without its `_jll`
+suffix) and the version is the first upstream version after the one the package
+currently builds that is outside all such ranges, as a [`VersionString`](@ref) of that
+upstream project: the fix within the package's own release series, where upstream
+maintains several.
+
+Only the upstream project that a package's own version follows is a candidate (see
+[`tracked_upstream_version`](@ref)): a recipe update moves the package to a new version
+of that project, and cannot fix a component that the package merely bundles.
 Ranges that don't identify a fixed version (unbounded, inclusively-bounded, exact, or
 unparseable ones) are simply ignored.
 
@@ -301,24 +306,75 @@ function recipe_update_candidates(a::Advisory)
     candidates = Pair{String, VersionString}[]
     for vuln in a.affected
         endswith(vuln.pkg, "_jll") && is_vulnerable(vuln) && !has_upper_bound(vuln) || continue
-        # Versions of different upstream projects can't be compared, so find the largest fixed version per project
-        fixed = Dict{String, VersionString}()
-        for src in a.jlsec_sources, (vp, ranges) in src.affected
+        # Versions of different upstream projects can't be compared, so gather the ranges per project
+        ranges = Dict{String, Vector{VersionRange{VersionString}}}()
+        for src in a.jlsec_sources, (vp, strs) in src.affected
             contains(vp, ":") || continue
             for proj in upstream_projects_by_cpe(vp)
                 vuln.pkg in packages_with_project(proj) || continue
                 project = chopprefix(proj, "repology.org/project/")
-                for v in ranges
+                for v in strs
                     r = tryparse(VersionRange, v; project)
                     # Only ranges with exclusive upper bounds tell us the upstream's fixed version
                     !isnothing(r) && has_upper_bound(r) && !r.ubinclusive || continue
-                    fixed[project] = max(get(fixed, project, r.ub), r.ub)
+                    push!(get!(Vector{VersionRange{VersionString}}, ranges, proj), r)
                 end
             end
         end
-        append!(candidates, [chopsuffix(vuln.pkg, "_jll") => v for (_, v) in sort!(collect(fixed), by=first)])
+        for proj in sort!(collect(keys(ranges)))
+            current = tracked_upstream_version(vuln.pkg, proj)
+            isnothing(current) && continue
+            fixed = first_fixed_version(current, ranges[proj])
+            # A fix that is only identified by something like a commit hash is not a version to update to
+            (isnothing(fixed) || !occursin(r"^\d", fixed.str)) && continue
+            push!(candidates, chopsuffix(vuln.pkg, "_jll") => fixed)
+        end
     end
     return unique!(candidates)
+end
+
+"""
+    tracked_upstream_version(pkg, proj)
+
+Return the version of the upstream project `proj` that the newest release of `pkg` with
+component tracking builds, as a [`VersionString`](@ref) — but only if the package's own
+version follows it, agreeing on the major and (where upstream has one) minor version
+numbers, as `Zstd_jll` 1.5.7+1 does for zstd 1.5.7. Return `nothing` otherwise: for a
+component that the package merely bundles (the OpenSSL inside `Openresty_jll`), or for a
+project whose versions the package doesn't follow (dates, say).
+"""
+function tracked_upstream_version(pkg, proj)
+    project = chopprefix(proj, "repology.org/project/")
+    versions = collect(get(package_components(), pkg, Dict{String,Any}()))
+    i = findlast(((_, components),) -> haskey(components, proj), versions)
+    isnothing(i) && return nothing
+    pkgver, components = versions[i]
+    pkgver = tryparse(VersionNumber, pkgver)
+    isnothing(pkgver) && return nothing
+    tracked = VersionString[]
+    for upstream in components[proj]
+        m = match(r"^v?(\d+)(?:\.(\d+))?", upstream)
+        isnothing(m) && continue
+        parse(BigInt, m[1]) == pkgver.major && (isnothing(m[2]) || parse(BigInt, m[2]) == pkgver.minor) || continue
+        push!(tracked, VersionString(upstream, project))
+    end
+    return isempty(tracked) ? nothing : maximum(tracked)
+end
+
+"""
+    first_fixed_version(current, ranges)
+
+Return the first version after `current` that is outside all of the (exclusively
+upper-bounded) vulnerable `ranges`, or `nothing` if `current` isn't within any of them.
+"""
+function first_fixed_version(current::VersionString, ranges)
+    fixed = current
+    while true
+        bounds = [r.ub for r in ranges if fixed in r]
+        isempty(bounds) && break
+        fixed = maximum(bounds)
+    end
+    return fixed == current ? nothing : fixed
 end
 
 """
