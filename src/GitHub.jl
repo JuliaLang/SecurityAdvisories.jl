@@ -8,7 +8,6 @@ using DataStructures: OrderedDict as Dict # watch out
 using ..SecurityAdvisories: SecurityAdvisories, exists, VersionRange, VersionString, Credit, Reference, Severity, Advisory, AdvisorySource, PREFIX
 
 const GITHUB_API_BASE = "https://api.github.com"
-const DEFAULT_HOURS = 25
 
 function build_headers(; content_type="application/vnd.github+json")
     headers = [
@@ -103,15 +102,14 @@ function fetch_all_pages(base_url::String, headers::Vector{Pair{String, String}}
     return all_advisories
 end
 
-function fetch_advisories(hours::Int = DEFAULT_HOURS)
-    published_since = Dates.now(UTC) - Dates.Hour(hours)
-    published_since_str = Dates.format(published_since, "yyyy-mm-ddTHH:MM:SSZ")
+function fetch_advisories(since::Dates.DateTime)
+    since_str = Dates.format(since, "yyyy-mm-ddTHH:MM:SS") * "Z"
 
     base_url = "$GITHUB_API_BASE/advisories"
     headers = build_headers()
 
     params = [
-        "published" => ">=$published_since_str",
+        "modified" => ">=$since_str",
         "per_page" => "100"
     ]
 
@@ -209,8 +207,9 @@ end
 function fetch_package_advisories(pkg)
     # First look up the pkg's GitHub repository from the registry
     repos = SecurityAdvisories.registry_repositories()
-    uuid = only(SecurityAdvisories.uuids_from_name(pkg))
-    isnothing(uuid) && error("Package $pkg not found in registry")
+    uuids = SecurityAdvisories.uuids_from_name(pkg)
+    length(uuids) == 1 || error("Package $pkg has $(length(uuids)) entries in the registry; it may need an update")
+    uuid = only(uuids)
     repo = get(repos, uuid, nothing)
     isnothing(repo) && error("No repository found for package $pkg with UUID $uuid")
     m = match(r"^https://github.com/([^/]+)/([^/]+)$", repo)

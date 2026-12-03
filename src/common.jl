@@ -394,8 +394,8 @@ function upstream_projects_for_package(pkg)
     return Set(Iterators.flatten(keys(verinfo) for (_, verinfo) in get(package_components(), pkg, Dict())))
 end
 
-function vendor_products_for_package(pkg)
-    return unique(split(cpe, ":", limit=2) for proj in upstream_projects_for_package(pkg) for cpe in get(SecurityAdvisories.upstream_projects(), proj, String[]))
+function vendor_products_for_project(proj)
+    return unique(split(cpe, ":", limit=2) for cpe in get(upstream_projects(), proj, String[]))
 end
 
 "Map each version of `pkg` to its `proj` versions that are only heuristic guesses from source URLs"
@@ -623,20 +623,34 @@ function find_existing_jlsec(id, aliases=String[]; path=joinpath(@__DIR__, "..",
     startswith(id, string(PREFIX, "-2")) && return fetch_advisory(id) # lol y3k problems
     isdir(path) || return nothing
     ids = Set(Iterators.flatten(([id], aliases)))
-    @info "looking for $ids in existing jlsecs"
-    for (root, _, files) in walkdir(path)
-        for file in joinpath.(root, files)
-            is_jlsec_advisory_path(file) || continue
-            candidate = parsefile(file)
-            for alias in Iterators.flatten(([candidate.id], candidate.aliases, candidate.upstream))
-                if alias in ids
-                    @info "found $alias"
-                    return candidate
-                end
-            end
+    @debug "looking for $ids in existing jlsecs"
+    index = published_alias_index(path)
+    # Prefer the first match in walk order, as a scan through the files would
+    matches = [index[alias] for alias in ids if haskey(index, alias)]
+    isempty(matches) && return nothing
+    (_, file, alias) = minimum(matches)
+    @info "found $alias"
+    return parsefile(file)
+end
+
+# Every id, alias, and upstream of the published advisories under a path, mapped to the
+# (walk order, file, matched id) where it's first found. Searches look up thousands of
+# advisories, so the files are parsed once and parsed again only when one changes.
+const PUBLISHED_ALIAS_INDEX = Dict{String, Tuple{Any, Dict{String, Tuple{Int, String, String}}}}()
+function published_alias_index(path)
+    files = [joinpath(root, file) for (root, _, fs) in walkdir(path) for file in fs if is_jlsec_advisory_path(joinpath(root, file))]
+    stamp = (files, maximum(mtime, files; init=0.0))
+    cached = get(PUBLISHED_ALIAS_INDEX, path, nothing)
+    !isnothing(cached) && first(cached) == stamp && return last(cached)
+    index = Dict{String, Tuple{Int, String, String}}()
+    for (i, file) in enumerate(files)
+        candidate = parsefile(file)
+        for alias in Iterators.flatten(([candidate.id], candidate.aliases, candidate.upstream))
+            haskey(index, alias) || (index[alias] = (i, file, alias))
         end
     end
-    return nothing
+    PUBLISHED_ALIAS_INDEX[path] = (stamp, index)
+    return index
 end
 
 """
@@ -733,12 +747,93 @@ function fetch_package_matches(pkg)
     ))
 end
 
-function fetch_package_upstreams(pkg)
-    vps = vendor_products_for_package(pkg)
+function fetch_component_matches(proj)
+    vps = vendor_products_for_project(proj)
     nvds = unique(x->x.cve.id, Iterators.flatten(NVD.fetch_cpe_matches("cpe:2.3:a:$vendor:$product") for (vendor, product) in vps))
     euvds = unique(x->x.id, Iterators.flatten(EUVD.fetch_product_matches(vendor, product) for (vendor, product) in vps))
 
     return fetch_combinations(vcat(NVD.advisory.(nvds), EUVD.advisory.(euvds)))
+end
+
+"""
+    fetch_recent_advisories(; since)
+
+The upstream advisories that changed after `since`: modifications in GHSA and NVD, but only
+newly published advisories in EUVD (its API cannot filter by modification date). These are
+imported individually, without combining their aliases across the databases.
+"""
+function fetch_recent_advisories(; since::Dates.DateTime)
+    ghsas = @async GitHub.fetch_advisories(since)
+    nvds = @async NVD.fetch_nvd_vulnerabilities(since)
+    euvds = @async EUVD.fetch_vulnerabilities(since)
+    advisories = Advisory[]
+    for (mod, vulns) in ((GitHub, fetch(ghsas)), (NVD, fetch(nvds)), (EUVD, fetch(euvds)))
+        for vuln in vulns
+            try
+                push!(advisories, mod.advisory(vuln))
+            catch ex
+                @error "Error importing a $(nameof(mod)) advisory" ex
+            end
+        end
+    end
+    return advisories
+end
+
+# A package's most recent version registration date, per GeneralMetadata
+last_registered(pkginfo) = maximum(v->get(v, "registered", typemin(Dates.DateTime)), values(pkginfo))
+
+"""
+    packages_updated_since(since)
+
+Return the names of the packages with at least one version registered after `since`,
+per GeneralMetadata's registration dates.
+"""
+function packages_updated_since(since::Dates.DateTime)
+    return [pkg for (pkg, info) in GeneralMetadata.metadata() if last_registered(info) > since]
+end
+
+"""
+    search_targets(advisory) -> (; packages, projects)
+    search_targets(advisories) -> (; packages, projects)
+
+The searches that own an advisory (or a batch of them), sorted: those that would flesh each
+out into a complete pull request. A direct advisory belongs to the package searches of the packages it
+names, and an upstream advisory to the component searches of the projects (like
+`repology.org/project/curl`) of the components that identified it.
+"""
+function search_targets(adv)
+    is_direct(adv) && return (; packages=sort!(unique(vulnerable_packages(adv))), projects=String[])
+    projects = String[proj for src in adv.jlsec_sources for (vp, _) in src.affected
+        if contains(vp, ":") for proj in upstream_projects_by_cpe(vp)]
+    return (; packages=String[], projects=sort!(unique!(projects)))
+end
+function search_targets(advisories::AbstractVector)
+    targets = search_targets.(advisories)
+    return (; packages=sort!(unique(Iterators.flatmap(t -> t.packages, targets))),
+              projects=sort!(unique(Iterators.flatmap(t -> t.projects, targets))))
+end
+
+"""
+    owns(target, advisory)
+
+Whether the package or upstream project `target` (see [`search_targets`](@ref)) owns the `advisory`.
+"""
+owns(target, adv) = let (; packages, projects) = search_targets(adv)
+    target in packages || target in projects
+end
+
+"""
+    pending_search_branches()
+
+The branch names of jlsec-bot's pending pull requests: the packages and upstream projects
+whose searches already await review.
+"""
+function pending_search_branches()
+    url = "$(GitHub.GITHUB_API_BASE)/repos/JuliaLang/SecurityAdvisories.jl/pulls?state=open&per_page=100"
+    prs = GitHub.fetch_all_pages(url, GitHub.build_headers())
+    # A pull request's head repository is null once its fork is deleted
+    from_bot(pr) = (repo = pr["head"]["repo"]; !isnothing(repo) && repo["full_name"] == "jlsec-bot/SecurityAdvisories.jl")
+    return Set(String(pr["head"]["ref"]) for pr in prs if from_bot(pr))
 end
 
 """
@@ -812,40 +907,73 @@ function fetch_combinations(batch)
         end
         push!(advisories, advisory)
     end
-
+    # The alias sets should be disjoint, but combine any advisories that turn out to be aliases anyway
+    n_sets = length(advisories)
+    combine_aliases!(advisories)
+    length(advisories) < n_sets && @warn "combined $(n_sets - length(advisories)) advisories through alias information!"
     return advisories
 end
 
 """
-    search_package(pkg, filter_results)
+    strip_reviewed!(advisory)
 
-Search for advisories matching a given package name, both by directly searching for the package name and by looking for upstream components.
-If `filter_results` is true, only return advisories that are new or have significan updates compared to existing JLSEC advisories;
-otherwise, return all matches.
+Remove the assessments that a human already reviewed: those rejected in
+`advisories/rejected.toml` (see [`strip_rejected!`](@ref)) and the upstream claims that its
+existing JLSEC advisory overrides (see [`drop_overridden_affected!`](@ref)).
 """
-function search_package(pkg, filter_results)
-    advisories = vcat(fetch_package_matches(pkg), fetch_package_upstreams(pkg))
-    if filter_results
-        foreach(strip_rejected!, advisories)
-        filter!(advisories) do advisory
-            existing = find_existing_jlsec(advisory.id, vcat(advisory.upstream, advisory.aliases))
-            # Don't re-propose claims that were already reviewed and overridden
-            isnothing(existing) || drop_overridden_affected!(advisory, existing.jlsec_overridden_affected)
-            pkgs = vulnerable_packages(advisory)
-            vuln_with_upper_bound(x) = has_upper_bound(x) && is_vulnerable(x)
-            return pkg in pkgs && # only consider advisories that actually affect the requested package
-                minimum(x.published for x in advisory.jlsec_sources) > Dates.Date(2018,8,8) && # only consider advisories since Julia 1.0
-                (!isnothing(existing) ? (
-                    # An update to an existing advisory; only suggest it if the new one:
-                    !isempty(setdiff(pkgs, vulnerable_packages(existing))) || # contains new packages
-                    count(vuln_with_upper_bound, advisory.affected) > count(vuln_with_upper_bound, existing.affected) || # sets additional upper bounds
-                    (!is_valid(advisory) && is_valid(existing)) # or is no longer valid
-                ) : (
-                    # A new advisory; suggest it if it's both valid and still contains some
-                    # vulnerable range after stripping reviewed-and-rejected assessments
-                    (is_valid(advisory) && is_vulnerable(advisory))
-                ))
-        end
-    end
-    return advisories
+function strip_reviewed!(advisory)
+    strip_rejected!(advisory)
+    existing = find_existing_jlsec(advisory.id, vcat(advisory.upstream, advisory.aliases))
+    isnothing(existing) || drop_overridden_affected!(advisory, existing.jlsec_overridden_affected)
+    return advisory
 end
+
+"""
+    is_relevant(advisory)
+
+Whether an advisory is worth suggesting: published since Julia 1.0 and either new — valid
+and still vulnerable after [`strip_reviewed!`](@ref) — or a material update to its existing
+JLSEC advisory (new packages, additional upper bounds, or no longer valid).
+"""
+function is_relevant(advisory)
+    existing = find_existing_jlsec(advisory.id, vcat(advisory.upstream, advisory.aliases))
+    pkgs = vulnerable_packages(advisory)
+    vuln_with_upper_bound(x) = has_upper_bound(x) && is_vulnerable(x)
+    published = [x.published for x in advisory.jlsec_sources if !isnothing(x.published)]
+    return (isempty(published) || minimum(published) > Dates.Date(2018,8,8)) && # only consider advisories since Julia 1.0
+        (!isnothing(existing) ? (
+            # An update to an existing advisory; only suggest it if the new one:
+            !isempty(setdiff(pkgs, vulnerable_packages(existing))) || # contains new packages
+            count(vuln_with_upper_bound, advisory.affected) > count(vuln_with_upper_bound, existing.affected) || # sets additional upper bounds
+            (!is_valid(advisory) && is_valid(existing)) # or is no longer valid
+        ) : (
+            # A new advisory; suggest it if it's both valid and still contains some
+            # vulnerable range after stripping reviewed-and-rejected assessments
+            (is_valid(advisory) && is_vulnerable(advisory))
+        ))
+end
+
+# Strip the reviewed assessments, then keep the relevant advisories
+function filter_relevant!(advisories)
+    foreach(strip_reviewed!, advisories)
+    return filter!(is_relevant, advisories)
+end
+
+"""
+    search_package(pkg, matches=fetch_package_matches(pkg))
+
+The relevant advisories against the package `pkg` itself among its `matches` (which are
+filtered in place): those on its repository and those mentioning it by name that are
+direct advisories naming it. Advisories against the upstream components it bundles are
+found by [`search_component`](@ref) instead.
+"""
+search_package(pkg, matches=fetch_package_matches(pkg)) = filter!(adv -> owns(pkg, adv), filter_relevant!(matches))
+
+"""
+    search_component(proj, matches=fetch_component_matches(proj))
+
+The relevant advisories against the components provided by the upstream project `proj` (an
+id like `repology.org/project/curl`, as tracked in GeneralMetadata) among its `matches`
+(which are filtered in place), naming every package that bundles them.
+"""
+search_component(proj, matches=fetch_component_matches(proj)) = filter!(adv -> owns(proj, adv), filter_relevant!(matches))
