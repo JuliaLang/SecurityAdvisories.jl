@@ -2313,7 +2313,7 @@ packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5
 reason = "Affects Qt Core's QXmlStreamReader entity expansion; these packages do not ship the affected component in the affected upstream versions."
 
 [CVE-2023-43114]
-packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Base_jll", "Qt6Declarative_jll", "Qt6Positioning_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Declarative_jll", "Qt6Positioning_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
 reason = "Affects Qt GUI's Windows GDI font engine; these packages do not ship the affected component in the affected upstream versions."
 
 [CVE-2023-51714]
@@ -2354,8 +2354,8 @@ reason = "Affects Qt Network's OpenSSL TLS backend; these packages do not ship t
 
 [CVE-2025-14576]
 aliases = ["EUVD-2025-209594", "GHSA-4hpm-v49g-rq7q"]
-packages = ["Qt65Compat_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
-reason = "Affects Qt Quick's VectorImage component (Qt Declarative); these packages do not ship the affected component in the affected upstream versions."
+packages = ["Qt65Compat_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt Quick's VectorImage component. Qt6Declarative_jll's affected 6.8.2 builds do not build it because Qt SVG is not a recipe dependency; the other listed packages do not contain Qt Declarative's VectorImage component."
 
 [CVE-2025-23050]
 aliases = ["EUVD-2025-37272", "GHSA-pj6p-fx56-wq5h"]
@@ -2374,13 +2374,13 @@ reason = "Affects Qt GUI's QTextMarkdownImporter; these packages do not ship the
 
 [CVE-2025-4211]
 aliases = ["EUVD-2025-28000", "GHSA-8cgq-rf3m-gjm4"]
-packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Base_jll", "Qt6Declarative_jll", "Qt6Positioning_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Declarative_jll", "Qt6Positioning_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
 reason = "Affects Qt Core's Windows QFileSystemEngine; these packages do not ship the affected component in the affected upstream versions."
 
 [CVE-2025-5455]
 aliases = ["EUVD-2025-16625", "GHSA-5cfg-qhv9-4842"]
-packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
-reason = "Affects Qt Core's data URL decoder (qDecodeDataUrl); these packages do not ship the affected component in the affected upstream versions."
+packages = ["Qt5Base_jll", "Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll", "Qt_jll"]
+reason = "Affects Qt Core's qDecodeDataUrl only when built with assertions enabled. Qt_jll and Qt5Base_jll build Qt Core in release mode without forced assertions; the other listed packages do not ship the affected assertion."
 
 [CVE-2025-5991]
 aliases = ["EUVD-2025-18092", "GHSA-xv5c-vg59-hj7x"]
@@ -2801,8 +2801,8 @@ reason = "Affects QTextCodec conversions in Qt Core (Qt 5) and the Qt 5 Core Com
 
 [CVE-2026-107590]
 aliases = ["EUVD-2026-110826", "GHSA-6m7p-vvj6-5527"]
-packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
-reason = "Affects QTextCodec's iconv codec in Qt Core (Qt 5) and the Qt 5 Core Compatibility APIs module (Qt 6); these packages do not ship the affected component in the affected upstream versions."
+packages = ["Qt5Base_jll", "Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects QTextCodec's QIconvCodec implementation in Qt 5 Core and Qt 6 Core5Compat. Qt5Base_jll does not compile QIconvCodec into any registered artifact; the other listed packages do not ship either affected implementation."
 
 [CVE-2026-11573]
 aliases = ["EUVD-2026-72717", "GHSA-m72v-p257-4w4p"]
