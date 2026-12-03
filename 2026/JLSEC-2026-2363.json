@@ -1,0 +1,128 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2363",
+    "modified": "2026-12-03T16:31:40.608Z",
+    "published": "2026-12-03T16:31:40.608Z",
+    "upstream": [
+        "CVE-2026-93312",
+        "GHSA-mm25-wh7f-mmv7",
+        "EUVD-2026-82613"
+    ],
+    "summary": "A flaw has been found in Freedesktop Poppler 26.07.0. Impacted is the function JBIG2Stream:...",
+    "details": "A flaw has been found in Freedesktop Poppler 26.07.0. Impacted is the function JBIG2Stream::rewind of the file `poppler/JBIG2Stream.cc`. This manipulation causes null pointer dereference. It is possible to initiate the attack remotely. The exploit has been published and may be used. Upgrading to version 26.08.0 is recommended to address this issue. Patch name: 5e49250f13b0390edeb3f90eb4c02c9941f97067. Upgrading the affected component is advised.",
+    "severity": [
+        {
+            "type": "CVSS_V2",
+            "score": "AV:N/AC:L/Au:N/C:N/I:N/A:P",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Poppler_jll",
+                "purl": "pkg:julia/Poppler_jll?uuid=9c32591e-4766-534b-9725-b71a8799265b"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-mm25-wh7f-mmv7"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/r1ck9-2q/cve_summit/blob/main/Null-pointer-offset-undefined-behavior-in-JBIG2Stream-rewind-JBIG2Stream.cc-1229.md"
+        },
+        {
+            "type": "WEB",
+            "url": "https://gitlab.freedesktop.org/poppler/poppler/-/commit/5e49250f13b0390edeb3f90eb4c02c9941f97067"
+        },
+        {
+            "type": "WEB",
+            "url": "https://gitlab.freedesktop.org/poppler/poppler/-/merge_requests/2314"
+        },
+        {
+            "type": "WEB",
+            "url": "https://gitlab.freedesktop.org/poppler/poppler/-/work_items/1759"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-93312"
+        },
+        {
+            "type": "WEB",
+            "url": "https://vuldb.com/cve/CVE-2026-93312"
+        },
+        {
+            "type": "WEB",
+            "url": "https://vuldb.com/submit/942345"
+        },
+        {
+            "type": "WEB",
+            "url": "https://vuldb.com/vuln/406610"
+        },
+        {
+            "type": "WEB",
+            "url": "https://vuldb.com/vuln/406610/cti"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-93312",
+                "imported": "2026-12-03T15:26:26.252Z",
+                "modified": "2026-09-22T19:16:57.607Z",
+                "published": "2026-09-18T01:16:56.710Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-93312",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-93312",
+                "database_specific": {
+                    "status": "Deferred"
+                }
+            },
+            {
+                "id": "GHSA-mm25-wh7f-mmv7",
+                "imported": "2026-12-03T15:27:04.693Z",
+                "modified": "2026-09-18T03:30:33Z",
+                "published": "2026-09-18T03:30:25Z",
+                "url": "https://api.github.com/advisories/GHSA-mm25-wh7f-mmv7",
+                "html_url": "https://github.com/advisories/GHSA-mm25-wh7f-mmv7"
+            },
+            {
+                "id": "EUVD-2026-82613",
+                "imported": "2026-12-03T15:26:18.080Z",
+                "modified": "2026-09-22T18:23:02Z",
+                "published": "2026-09-18T00:45:12Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-82613",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-82613",
+                "affected": {
+                    "Freedesktop:poppler": [
+                        "26.07.0"
+                    ]
+                }
+            }
+        ]
+    }
+}

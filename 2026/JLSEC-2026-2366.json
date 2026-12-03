@@ -1,0 +1,93 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2366",
+    "modified": "2026-12-03T16:31:40.608Z",
+    "published": "2026-12-03T16:31:40.608Z",
+    "upstream": [
+        "CVE-2026-94287",
+        "GHSA-ggh5-2m6x-59xg",
+        "EUVD-2026-88179"
+    ],
+    "summary": "A denial of service via unsigned underflow in libXpm's write path in libXpm before 3.5.19 could...",
+    "details": "A denial of service via unsigned underflow in libXpm's write path in libXpm before 3.5.19 could be used by local attackers to cause unbounded CPU usage and memory exhaustion.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "3.5.20+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Xorg_libXpm_jll",
+                "purl": "pkg:julia/Xorg_libXpm_jll?uuid=1a3ddb2d-74e3-57f3-a27b-e9b16291b4f2"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-ggh5-2m6x-59xg"
+        },
+        {
+            "type": "WEB",
+            "url": "https://gitlab.freedesktop.org/xorg/lib/libxpm/-/merge_requests/32/diffs?commit_id=3a68f818b1628d7ad96245b0f4d15a32a015b0ab"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94287"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-94287",
+                "imported": "2026-12-03T14:17:47.070Z",
+                "modified": "2026-09-29T21:32:59.833Z",
+                "published": "2026-09-28T09:17:08.577Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-94287",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94287",
+                "database_specific": {
+                    "status": "Awaiting Analysis"
+                }
+            },
+            {
+                "id": "GHSA-ggh5-2m6x-59xg",
+                "imported": "2026-12-03T14:17:47.453Z",
+                "modified": "2026-09-28T09:30:40Z",
+                "published": "2026-09-28T09:30:32Z",
+                "url": "https://api.github.com/advisories/GHSA-ggh5-2m6x-59xg",
+                "html_url": "https://github.com/advisories/GHSA-ggh5-2m6x-59xg"
+            },
+            {
+                "id": "EUVD-2026-88179",
+                "imported": "2026-12-03T14:17:46.904Z",
+                "modified": "2026-09-28T13:31:29Z",
+                "published": "2026-09-28T08:57:24Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-88179",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-88179",
+                "affected": {
+                    "X.org:libXpm": [
+                        "0 <3.5.19"
+                    ]
+                }
+            }
+        ]
+    }
+}

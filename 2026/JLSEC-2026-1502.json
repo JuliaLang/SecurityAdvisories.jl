@@ -1,14 +1,14 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-1502",
-    "modified": "2026-11-23T20:39:51.905Z",
+    "modified": "2026-12-03T16:31:40.608Z",
     "published": "2026-11-23T20:39:51.905Z",
     "upstream": [
         "CVE-2026-103226",
         "GHSA-f9vm-qh24-w7rf",
         "EUVD-2026-89962"
     ],
-    "summary": "A vulnerability was identified in Artifex Ghostscript up to 10.09.0. Affected is the function...",
+    "summary": "A vulnerability was identified in Artifex Ghostscript up to 10.07.0. Affected is the function...",
     "details": "A vulnerability was identified in Artifex Ghostscript up to 10.07.0. Affected is the function `type1_callsubr` of the file `devices/vector/gdevpsfx.c` of the component Pdfwrite. The manipulation leads to stack-based buffer overflow. Remote exploitation of the attack is possible. The exploit is publicly available and might be used. Upgrading to version 10.08.0 is able to address this issue. It is suggested to upgrade the affected component. A solution was implemented: \"I've chosen to fix this slightly differently by using the defined macro in the font parsing loop rather than in the callsubr function, because this better matches the pattern of 'normal' usage.\"",
     "severity": [
         {
@@ -35,6 +35,9 @@
                     "events": [
                         {
                             "introduced": "0"
+                        },
+                        {
+                            "fixed": "10.8.0+0"
                         }
                     ]
                 }

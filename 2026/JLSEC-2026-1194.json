@@ -1,15 +1,15 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-1194",
-    "modified": "2026-08-07T17:08:02.500Z",
+    "modified": "2026-12-03T16:31:40.608Z",
     "published": "2026-08-07T17:08:02.500Z",
     "upstream": [
         "CVE-2025-50422",
         "GHSA-6f98-2v97-grfv",
         "EUVD-2025-23528"
     ],
-    "summary": "An issue was discovered in freedesktop poppler v25.04.0. The heap memory containing PDF stream...",
-    "details": "An issue was discovered in freedesktop poppler v25.04.0. The heap memory containing PDF stream objects is not cleared upon program exit, allowing attackers to obtain sensitive PDF content via a memory dump.",
+    "summary": "Cairo through 1.18.4, as used in Poppler through 25.08.0, has an \"unscaled->face == NULL\" assertion...",
+    "details": "Cairo through 1.18.4, as used in Poppler through 25.08.0, has an \"unscaled->face == NULL\" assertion failure for _cairo_ft_unscaled_font_fini in cairo-ft-font.c.",
     "severity": [
         {
             "type": "CVSS_V3",
@@ -42,6 +42,9 @@
                     "events": [
                         {
                             "introduced": "0"
+                        },
+                        {
+                            "fixed": "1.18.8+0"
                         }
                     ]
                 }
@@ -92,7 +95,7 @@
         "sources": [
             {
                 "id": "CVE-2025-50422",
-                "imported": "2026-08-06T14:01:06.500Z",
+                "imported": "2026-12-03T14:25:39.293Z",
                 "modified": "2026-06-17T09:35:04.097Z",
                 "published": "2025-08-04T17:15:30.813Z",
                 "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2025-50422",
@@ -103,7 +106,7 @@
             },
             {
                 "id": "GHSA-6f98-2v97-grfv",
-                "imported": "2026-08-06T14:01:06.257Z",
+                "imported": "2026-12-03T14:25:39.174Z",
                 "modified": "2025-08-10T03:31:36Z",
                 "published": "2025-08-04T18:30:37Z",
                 "url": "https://api.github.com/advisories/GHSA-6f98-2v97-grfv",
@@ -111,11 +114,16 @@
             },
             {
                 "id": "EUVD-2025-23528",
-                "imported": "2026-08-06T14:01:04.642Z",
+                "imported": "2026-12-03T14:25:38.881Z",
                 "modified": "2025-08-26T18:48:32Z",
                 "published": "2025-08-04T00:00:00Z",
                 "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2025-23528",
-                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-23528"
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-23528",
+                "affected": {
+                    "cairographics:Cairo": [
+                        "0 ≤1.18.4"
+                    ]
+                }
             }
         ]
     }

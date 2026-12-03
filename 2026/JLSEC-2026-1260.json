@@ -1,7 +1,7 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-1260",
-    "modified": "2026-08-12T14:41:02.997Z",
+    "modified": "2026-12-03T16:31:40.608Z",
     "published": "2026-08-12T14:41:02.997Z",
     "upstream": [
         "CVE-2026-56288",
@@ -30,6 +30,9 @@
                     "events": [
                         {
                             "introduced": "0"
+                        },
+                        {
+                            "fixed": "2.8.1+0"
                         }
                     ]
                 }
@@ -72,18 +75,23 @@
         "sources": [
             {
                 "id": "CVE-2026-56288",
-                "imported": "2026-08-12T14:25:16.666Z",
-                "modified": "2026-07-13T14:08:47.080Z",
+                "imported": "2026-12-03T14:12:50.514Z",
+                "modified": "2026-10-25T17:10:00.197Z",
                 "published": "2026-07-09T11:16:40.713Z",
                 "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-56288",
                 "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-56288",
                 "database_specific": {
                     "status": "Analyzed"
+                },
+                "affected": {
+                    "gnu:patch": [
+                        "<= 2.8.0"
+                    ]
                 }
             },
             {
                 "id": "GHSA-m3j2-9m66-r96h",
-                "imported": "2026-08-12T14:25:19.590Z",
+                "imported": "2026-12-03T14:12:50.836Z",
                 "modified": "2026-07-13T15:31:42Z",
                 "published": "2026-07-09T12:30:28Z",
                 "url": "https://api.github.com/advisories/GHSA-m3j2-9m66-r96h",
@@ -91,11 +99,16 @@
             },
             {
                 "id": "EUVD-2026-42556",
-                "imported": "2026-08-12T14:25:18.032Z",
+                "imported": "2026-12-03T14:12:50.514Z",
                 "modified": "2026-07-09T12:57:48Z",
                 "published": "2026-07-09T09:29:07Z",
                 "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-42556",
-                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-42556"
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-42556",
+                "affected": {
+                    "GNU:Patch": [
+                        "0 ≤2.8.0"
+                    ]
+                }
             }
         ]
     }

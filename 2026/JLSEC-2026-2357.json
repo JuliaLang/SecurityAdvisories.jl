@@ -1,0 +1,69 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2357",
+    "modified": "2026-12-03T16:31:40.608Z",
+    "published": "2026-12-03T16:31:40.608Z",
+    "upstream": [
+        "CVE-2026-84964"
+    ],
+    "details": "A double free in the OpenSSL-based TLS certificate revocation checking path of the MongoDB C Driver can be reached by a TLS endpoint that the client already trusts. During the handshake, specially formed certificate data can cause the same heap object to be released twice. An unauthenticated party acting as the trusted endpoint may cause the connecting client application to terminate unexpectedly.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "source": "NVD"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:N/AC:H/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "1.19.1+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "MongoC_jll",
+                "purl": "pkg:julia/MongoC_jll?uuid=90100e71-7732-535a-9be7-2e9affd1cfc1"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://jira.mongodb.org/browse/CDRIVER-6409"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-84964",
+                "imported": "2026-12-03T15:22:14.640Z",
+                "modified": "2026-09-22T16:19:25.187Z",
+                "published": "2026-09-03T16:18:25.270Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-84964",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-84964",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "mongodb:c_driver": [
+                        ">= 1.17.0, < 1.30.9",
+                        ">= 2.0.0, < 2.5.2"
+                    ]
+                }
+            }
+        ]
+    }
+}

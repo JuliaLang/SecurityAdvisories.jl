@@ -1,0 +1,69 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2346",
+    "modified": "2026-12-03T16:31:40.608Z",
+    "published": "2026-12-03T16:31:40.608Z",
+    "upstream": [
+        "CVE-2026-106431"
+    ],
+    "details": "An off-by-one error in the BSON bulk document writer in the MongoDB C Driver can write one zero byte immediately past a heap allocation when a document ends at a specific buffer boundary. An actor who can influence the size of documents serialized by an embedding application can corrupt adjacent process memory or terminate the process. Reaching this issue requires the application to use the BSON bulk-writer API and produce a precise cumulative document size.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:H",
+            "source": "NVD"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "MongoC_jll",
+                "purl": "pkg:julia/MongoC_jll?uuid=90100e71-7732-535a-9be7-2e9affd1cfc1"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://jira.mongodb.org/browse/CDRIVER-6418"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-106431",
+                "imported": "2026-12-03T15:22:14.643Z",
+                "modified": "2026-11-17T20:03:58.747Z",
+                "published": "2026-10-08T19:16:59.070Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-106431",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-106431",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "mongodb:c_driver": [
+                        ">= 0.5.0, < 1.30.13",
+                        ">= 2.0.0, < 2.5.6"
+                    ]
+                }
+            }
+        ]
+    }
+}

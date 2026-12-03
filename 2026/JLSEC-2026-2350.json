@@ -1,0 +1,107 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2350",
+    "modified": "2026-12-03T16:31:40.608Z",
+    "published": "2026-12-03T16:31:40.608Z",
+    "upstream": [
+        "CVE-2026-131842",
+        "GHSA-2vvg-qgv7-p92w",
+        "EUVD-2026-128338"
+    ],
+    "summary": "Poppler pdfdetach 24.03.0 through 26.11.0 contains a path traversal vulnerability in utils...",
+    "details": "Poppler pdfdetach 24.03.0 through 26.11.0 contains a path traversal vulnerability in `utils/pdfdetach.cc` that allows attackers to write files outside the output directory by bypassing a string-prefix containment check. Attackers can craft PDFs with embedded file names containing '..' sequences or absolute paths, so -saveall or -savefile extraction creates or overwrites files with the invoking user's privileges.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:N/I:H/A:N",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:N/VI:H/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "24.5.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Poppler_jll",
+                "purl": "pkg:julia/Poppler_jll?uuid=9c32591e-4766-534b-9725-b71a8799265b"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-2vvg-qgv7-p92w"
+        },
+        {
+            "type": "WEB",
+            "url": "https://gitlab.freedesktop.org/poppler/poppler/-/blob/poppler-26.11.0/utils/pdfdetach.cc#L221-227"
+        },
+        {
+            "type": "WEB",
+            "url": "https://gitlab.freedesktop.org/poppler/poppler/-/commit/d8e7a8a9dd4ddd642c35f5fd1538396be2a68aa9"
+        },
+        {
+            "type": "WEB",
+            "url": "https://gitlab.freedesktop.org/poppler/poppler/-/work_items/1826"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131842"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/poppler-pdfdetach-24.03.0-through-26.11.0-path-traversal-via-embedded-file-names"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-131842",
+                "imported": "2026-12-03T15:27:07.487Z",
+                "modified": "2026-11-18T17:17:42.460Z",
+                "published": "2026-11-18T00:18:41.440Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-131842",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131842",
+                "database_specific": {
+                    "status": "Received"
+                }
+            },
+            {
+                "id": "GHSA-2vvg-qgv7-p92w",
+                "imported": "2026-12-03T15:26:52.458Z",
+                "modified": "2026-11-18T00:33:37Z",
+                "published": "2026-11-18T00:33:28Z",
+                "url": "https://api.github.com/advisories/GHSA-2vvg-qgv7-p92w",
+                "html_url": "https://github.com/advisories/GHSA-2vvg-qgv7-p92w"
+            },
+            {
+                "id": "EUVD-2026-128338",
+                "imported": "2026-12-03T15:26:17.958Z",
+                "modified": "2026-11-18T16:22:25Z",
+                "published": "2026-11-17T23:42:35Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-128338",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-128338",
+                "affected": {
+                    "Freedesktop:poppler": [
+                        "24.03.0 ≤26.11.0"
+                    ]
+                }
+            }
+        ]
+    }
+}
