@@ -231,6 +231,16 @@ aliases = ["GHSA-3274-8h4c-g6q9", "EUVD-2010-0238"]
 packages = ["Poppler_jll"]
 reason = "This 2010-era xpdf infinite loop was fixed long before any Poppler_jll build existed; NVD only lists an unmappable distribution-style version (0.26.5-2), producing a spurious unbounded match. Reviewed in #353."
 
+[CVE-2026-131845]
+aliases = ["GHSA-2hv3-q4rm-q68w", "EUVD-2026-128335"]
+packages = ["Poppler_jll"]
+reason = "Affects document signing in FormWidgetSignature::signDocument. Poppler_jll 21.9.0+0 has no NSS dependency (required for signing in that release), and the recipes for 23.12.0+0 through 25.10.0+0 explicitly disable both NSS and GPGME. The JLL does not ship a signing backend or pdfsig. Reviewed in #790."
+
+[CVE-2026-131847]
+aliases = ["GHSA-7qmv-83g9-94qc", "EUVD-2026-128333"]
+packages = ["Poppler_jll"]
+reason = "Affects the NSS signature-verification backend. The 0.87.0 and 21.9.0 Poppler_jll builds do not provide NSS, and the recipes for 23.12.0+0 through 25.10.0+0 explicitly disable NSS. Reviewed in #790."
+
 [CVE-2020-15523]
 packages = ["Python_jll"]
 reason = "Windows embedded CPython DLL loading only; no Windows artifact. Reviewed in #686."
