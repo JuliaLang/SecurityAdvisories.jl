@@ -1,42 +1,53 @@
 name: Search for upstream advisories
 
+# Search the upstream databases (GHSA, NVD, and EUVD) for advisories and open a pull request
+# per search with findings. An advisory named in the haystack is published by itself. The
+# haystack's other items list what to consider — upstream projects, packages, or the changes
+# after a time — and each considered advisory is fleshed out by the search that owns it: a
+# package search for those against a Julia package itself, or a component search for those
+# against an upstream project, naming every package that bundles it. The scheduled runs
+# consider the changes since the last scheduled run.
+
 on:
   schedule:
-    # Run once a day
-    - cron: '0 5 */1 * *'
+    # Twice a day
+    - cron: '30 2 * * *'
+    - cron: '30 14 * * *'
   workflow_dispatch:
     inputs:
       haystack:
-        description: 'Advisory ID, package name, or list of package names'
+        description: 'Comma-separated advisory IDs (each published by itself), upstream project ids (like repology.org/project/curl), package names, or times to consider changes after (like 2026-08-01 or 3 days ago)'
         type: string
         default: ''
       filter:
         description: 'Filter results to only those that affect a Julia package or have significant updates'
         type: boolean
         default: true
+      components:
+        description: 'Also search the upstream projects that the named packages bundle'
+        type: boolean
+        default: true
 
 permissions:
   contents: read
+  actions: read
 
-# Only allow one search to run at a time; queue subsequent runs
+# Only allow one search to run at a time, sharing the NVD API key's rate limit; queue subsequent runs
 concurrency:
-  group: search-upstream-advisories
+  group: upstream-search
   cancel-in-progress: false
 
 jobs:
-  identify-advisories:
-    name: >-
-      ${{
-        github.event_name == 'schedule' && 'Ecosystem search (scheduled)'
-        || (github.event_name == 'workflow_dispatch' && (inputs.haystack == '' || inputs.haystack == null) && 'Ecosystem search (manual)')
-        || format('Search {0}', inputs.haystack)
-      }}
+  search:
+    name: ${{ github.event_name == 'schedule' && 'Search the changes since the last run' || format('Search {0}', inputs.haystack) }}
     runs-on: ubuntu-latest
     steps:
     - name: Checkout repository
       uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         persist-credentials: false
+        # The search branches are pushed to a fork, which needs the history they build on
+        fetch-depth: 0
 
     - uses: julia-actions/setup-julia@da908477b5db94c10ffce8cfea9f2b3b9d5db687 # v3.0.3
       id: julia
@@ -49,52 +60,44 @@ jobs:
         save-always: false
 
     - name: Install Julia dependencies
+      # The newest registrations are among the packages searched, so update a cached registry
       run: |
-        julia --project=. -e 'using Pkg; Pkg.instantiate()'
+        julia --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.Registry.update("General")'
 
-    - name: Run search script
-      id: identify
+    - name: Search and commit the findings to branches
+      id: search
       env:
-        HAYSTACK: ${{ inputs.haystack || '' }}
-        FILTER: ${{ inputs.filter == null || inputs.filter }}
+        HAYSTACK: ${{ inputs.haystack }}
+        FILTER: ${{ inputs.filter }}
+        COMPONENTS: ${{ inputs.components }}
+        RESULTS: ${{ runner.temp }}/search-results.json
+        GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
       run: |
-        julia --project=. scripts/search_upstream_advisories.jl "$HAYSTACK" "$FILTER"
-
-    - name: Check for changes
-      id: git-check
-      run: |
-        if [[ -n $(git ls-files --others --modified --exclude-standard) ]]; then
-          echo "changes=true" >> "$GITHUB_OUTPUT"
+        git config user.name 'JLSEC[bot]'
+        git config user.email '234068973+jlsec-bot@users.noreply.github.com'
+        if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+          # Consider the changes since this workflow's last successful scheduled run;
+          # GITHUB_WORKFLOW_REF is owner/repo/.github/workflows/file.yml@ref
+          WORKFLOW_FILE="${GITHUB_WORKFLOW_REF%%@*}"
+          WORKFLOW_FILE="${WORKFLOW_FILE##*/}"
+          HAYSTACK=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$WORKFLOW_FILE/runs?status=success&event=schedule&per_page=1" --jq '.workflow_runs[0].run_started_at // empty')
+          HAYSTACK="${HAYSTACK:-3 days ago}"
         fi
-
-    - name: Create Pull Request
-      id: create_pull_request
-      if: steps.git-check.outputs.changes == 'true'
-      uses: peter-evans/create-pull-request@5f6978faf089d4d20b00c7766989d076bb2fc7f1 # v8.1.1
-      with:
-        token: ${{ secrets.JLSEC_BOT_TOKEN }}
-        committer: JLSEC[bot] <234068973+jlsec-bot@users.noreply.github.com>
-        push-to-fork: jlsec-bot/SecurityAdvisories.jl
-        title: ${{ steps.identify.outputs.title }}
-        commit-message: |
-          ${{ steps.identify.outputs.title }}
-
-          `julia --project=. scripts/search_upstream_advisories.jl "${{ inputs.haystack || steps.identify.outputs.branch }}" "${{ inputs.filter == null || inputs.filter }}"`
-          ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        body: ${{ steps.identify.outputs.body }}
-        branch: ${{ steps.identify.outputs.branch }}
-        draft: true
+        # The pull requests target main, so search against main's advisories and build the
+        # branches on it, even when this workflow runs another ref's code
+        git restore --source=origin/main --staged --worktree -- advisories
+        export SEARCH_BASE=origin/main
+        julia --project=. scripts/search_upstream_advisories.jl "$HAYSTACK" "$FILTER" "$COMPONENTS" "$RESULTS"
+        echo "n_branches=$(jq 'length' "$RESULTS")" >> "$GITHUB_OUTPUT"
+        echo "recipe_updates=$(jq 'any(.[]; .recipe_updates | length > 0)' "$RESULTS")" >> "$GITHUB_OUTPUT"
 
     # Unbounded JLLs whose upstream fix version is known just need a new build;
     # ask Urdarbrunnr to open the corresponding Yggdrasil recipe update PRs
     - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
       id: urdr_token
-      if: >-
-        steps.git-check.outputs.changes == 'true' &&
-        steps.identify.outputs.recipe_updates != '' &&
-        steps.identify.outputs.recipe_updates != '[]'
+      if: steps.search.outputs.recipe_updates == 'true'
       with:
         app-id: ${{ secrets.URDARBRUNNR_APP_ID }}
         private-key: ${{ secrets.URDARBRUNNR_APP_KEY }}
@@ -102,16 +105,47 @@ jobs:
         repositories: Urdarbrunnr.jl
         permission-actions: write
 
-    - name: Request JLL recipe updates
-      if: steps.urdr_token.outcome == 'success'
+    - name: Push the branches and open pull requests
+      if: steps.search.outputs.n_branches != '0'
       env:
-        GH_TOKEN: ${{ steps.urdr_token.outputs.token }}
-        RECIPE_UPDATES: ${{ steps.identify.outputs.recipe_updates }}
-        PULL_REQUEST_URL: ${{ steps.create_pull_request.outputs.pull-request-url }}
+        GH_TOKEN: ${{ secrets.JLSEC_BOT_TOKEN }}
+        URDR_TOKEN: ${{ steps.urdr_token.outputs.token }}
+        RESULTS: ${{ runner.temp }}/search-results.json
+        FORK: jlsec-bot/SecurityAdvisories.jl
       run: |
-        jq -c '.[]' <<< "$RECIPE_UPDATES" | while read -r update; do
-          name=$(jq -r '.name' <<< "$update")
-          version=$(jq -r '.version' <<< "$update")
-          echo "Requesting a recipe update for $name to v$version"
-          gh workflow run update-recipe.yml --repo JuliaPackaging/Urdarbrunnr.jl -f name="$name" -f version="$version" -f context="${PULL_REQUEST_URL}"
-        done
+        gh auth setup-git
+        git remote add fork "https://github.com/$FORK.git"
+        failed=()
+        # Each branch is independent: report a failure and carry on with the rest
+        publish() {
+          local result=$1 branch title url
+          branch=$(jq -r '.branch' <<< "$result")
+          title=$(jq -r '.title' <<< "$result")
+          jq -r '.body' <<< "$result" > "$RUNNER_TEMP/body.md"
+          git push -q -f fork "refs/heads/$branch:refs/heads/$branch" || return 1
+          # `gh pr list --head` cannot filter by the fork's owner, but the REST API can
+          url=$(gh api -X GET "repos/$GITHUB_REPOSITORY/pulls" -f head="jlsec-bot:$branch" -f state=open --jq '.[0].html_url // empty') || return 1
+          if [[ -z "$url" ]]; then
+            url=$(gh pr create --repo "$GITHUB_REPOSITORY" --head "jlsec-bot:$branch" --base main --draft --title "$title" --body-file "$RUNNER_TEMP/body.md") || return 1
+            echo "Opened $url for $branch"
+          else
+            gh pr edit --repo "$GITHUB_REPOSITORY" "$url" --title "$title" --body-file "$RUNNER_TEMP/body.md" || return 1
+            echo "Updated $url for $branch"
+          fi
+          # Unbounded JLLs whose upstream fix version is known just need a new build;
+          # ask Urdarbrunnr to open the corresponding Yggdrasil recipe update PRs
+          while read -r update; do
+            name=$(jq -r '.name' <<< "$update")
+            version=$(jq -r '.version' <<< "$update")
+            echo "Requesting a recipe update for $name to v$version"
+            GH_TOKEN="$URDR_TOKEN" gh workflow run update-recipe.yml --repo JuliaPackaging/Urdarbrunnr.jl -f name="$name" -f version="$version" -f context="$url" || return 1
+          done < <(jq -c '.recipe_updates[]' <<< "$result")
+        }
+        while read -r result; do
+          # Redirect stdin so nothing in publish reads the list of results being looped over
+          publish "$result" < /dev/null || failed+=("$(jq -r '.branch' <<< "$result")")
+        done < <(jq -c '.[]' "$RESULTS")
+        if (( ${#failed[@]} )); then
+          echo "::error::Failed to publish ${failed[*]}"
+          exit 1
+        fi
