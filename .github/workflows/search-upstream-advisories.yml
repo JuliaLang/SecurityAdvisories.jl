@@ -85,6 +85,10 @@ jobs:
           HAYSTACK=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$WORKFLOW_FILE/runs?status=success&event=schedule&per_page=1" --jq '.workflow_runs[0].run_started_at // empty')
           HAYSTACK="${HAYSTACK:-3 days ago}"
         fi
+        # The pull requests target main, so search against main's advisories and build the
+        # branches on it, even when this workflow runs another ref's code
+        git restore --source=origin/main --staged --worktree -- advisories
+        export SEARCH_BASE=origin/main
         julia --project=. scripts/search_upstream_advisories.jl "$HAYSTACK" "$FILTER" "$COMPONENTS" "$RESULTS"
         echo "n_branches=$(jq 'length' "$RESULTS")" >> "$GITHUB_OUTPUT"
         echo "recipe_updates=$(jq 'any(.[]; .recipe_updates | length > 0)' "$RESULTS")" >> "$GITHUB_OUTPUT"

@@ -50,16 +50,16 @@ function commit_search_branch(branch, advisories, base; footer="")
 end
 
 """
-    commit_search_branches(results; footer=branch->"")
+    commit_search_branches(results; base="HEAD", footer=branch->"")
 
 Commit each `branch => advisories` pair in `results` with [`commit_search_branch`](@ref)
-(with the commit message body `footer(branch)`), starting each branch from the current
-commit and returning to it afterwards. An advisory committed to an earlier branch is left
+(with the commit message body `footer(branch)`), starting each branch from the commit
+`base` and leaving the tree at it afterwards. An advisory committed to an earlier branch is left
 out of the later ones, so one search's findings take precedence in the order given.
 Returns the pull request messages of the branches with changes.
 """
-function commit_search_branches(results; footer=branch->"")
-    base = readchomp(`git rev-parse HEAD`)
+function commit_search_branches(results; base="HEAD", footer=branch->"")
+    base = readchomp(`git rev-parse $base`)
     branches = []
     committed = Set{String}()
     for (branch, advisories) in results

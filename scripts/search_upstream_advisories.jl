@@ -16,6 +16,8 @@
 # or a component search for those against an upstream project, naming every package that
 # bundles it — and each group is searched afresh. When filtering, only the relevant considered
 # advisories warrant a search, and each search keeps only the relevant advisories it owns.
+# Each branch starts from the commit named by the `SEARCH_BASE` environment variable (by
+# default the current commit), whose advisories should be the ones searched against.
 # The committed branches are described in the JSON list written to the `results` path.
 using SecurityAdvisories: SecurityAdvisories, Advisory
 using GeneralMetadata: GeneralMetadata
@@ -163,7 +165,7 @@ end
 function main(haystack = get(ARGS, 1, ""), filter_results = get(ARGS, 2, "") != "false",
               components = get(ARGS, 3, "") != "false", results_path = get(ARGS, 4, "search-results.json"))
     results = search(haystack; filter_results, components)
-    branches = SecurityAdvisories.commit_search_branches(results; footer = branch -> commit_footer(branch; filter_results))
+    branches = SecurityAdvisories.commit_search_branches(results; base = get(ENV, "SEARCH_BASE", "HEAD"), footer = branch -> commit_footer(branch; filter_results))
     SecurityAdvisories.write_search_results(results_path, branches)
 end
 
