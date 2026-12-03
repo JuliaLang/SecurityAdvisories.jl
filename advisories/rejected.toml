@@ -3828,6 +3828,41 @@ aliases = ["GHSA-3584-5r39-4gm3", "EUVD-2026-11160"]
 packages = ["GCCBootstrap_jll"]
 reason = "Affects the x86-64 SSE2 implementation in glibc 2.35 and later; the only shipped glibc 2.35 sysroot is for riscv64."
 
+[CVE-2026-106553]
+aliases = ["GHSA-2xxv-m3rc-rvrm", "EUVD-2026-93997"]
+packages = ["OpenSSH_jll"]
+reason = "The GSSAPI credential-handling issue affects sshd; OpenSSH_jll installs only SSH client tools and the agent, not sshd. Reviewed in #789."
+
+[CVE-2026-106555]
+aliases = ["GHSA-j45v-7hgc-xv9x", "EUVD-2026-93998"]
+packages = ["OpenSSH_jll"]
+reason = "The GSSAPI authentication-state issue affects sshd; OpenSSH_jll does not build or install sshd. Reviewed in #789."
+
+[CVE-2026-106586]
+aliases = ["GHSA-jrjw-pc9r-c624", "EUVD-2026-94016"]
+packages = ["OpenSSH_jll"]
+reason = "The authorized_keys tunnel-forwarding restriction is enforced by sshd; OpenSSH_jll does not ship sshd. Reviewed in #789."
+
+[CVE-2026-106587]
+aliases = ["GHSA-8fmq-pfxf-6hmc", "EUVD-2026-94048"]
+packages = ["OpenSSH_jll"]
+reason = "The configuration sentinel issue is in sshd; OpenSSH_jll does not ship sshd. Reviewed in #789."
+
+[CVE-2026-106588]
+aliases = ["GHSA-74g8-x9g6-gwmc", "EUVD-2026-94050"]
+packages = ["OpenSSH_jll"]
+reason = "The macOS SDK sandboxing issue affects sshd; the macOS OpenSSH_jll artifacts ship only client tools and the agent, not sshd. Reviewed in #789."
+
+[CVE-2026-106589]
+aliases = ["GHSA-8wpc-x9xg-9q94", "EUVD-2026-94055"]
+packages = ["OpenSSH_jll"]
+reason = "The forwarding privilege issue affects sshd-session; OpenSSH_jll ships neither sshd nor sshd-session. Reviewed in #789."
+
+[CVE-2026-123158]
+aliases = ["GHSA-4fcc-vm97-gx3x", "EUVD-2026-117552"]
+packages = ["OpenSSH_jll"]
+reason = "The Linux musl password-authentication issue affects sshd; the musl OpenSSH_jll artifacts ship only client tools and the agent, not sshd. Reviewed in #789."
+
 [CVE-2026-88035]
 packages = ["MongoC_jll"]
 reason = "Affects Cyrus SASL username canonicalization; MongoC_jll builds with ENABLE_SASL=OFF and does not ship the Cyrus SASL backend. Reviewed in #788."
