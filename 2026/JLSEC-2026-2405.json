@@ -1,0 +1,75 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2405",
+    "modified": "2026-12-03T23:13:31.771Z",
+    "published": "2026-12-03T23:13:31.771Z",
+    "upstream": [
+        "CVE-2021-46101"
+    ],
+    "details": "In Git for windows through 2.34.1 when using git pull to update the local warehouse, git.cmd can be run directly.",
+    "severity": [
+        {
+            "type": "CVSS_V2",
+            "score": "AV:N/AC:L/Au:N/C:N/I:P/A:N",
+            "source": "NVD"
+        },
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "2.36.1+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Git_jll",
+                "purl": "pkg:julia/Git_jll?uuid=f8c6e375-362e-5223-8a59-34ff63f689eb"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/0xADY/git_rce"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/0xADY/git_rce"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2021-46101",
+                "imported": "2026-12-03T20:12:29.143Z",
+                "modified": "2026-06-17T04:14:32.640Z",
+                "published": "2022-01-31T13:15:07.890Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2021-46101",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2021-46101",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "gitforwindows:git": [
+                        "<= 2.34.1"
+                    ]
+                }
+            }
+        ]
+    }
+}
