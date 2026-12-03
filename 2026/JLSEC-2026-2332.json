@@ -1,0 +1,124 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2332",
+    "modified": "2026-12-03T15:48:49.116Z",
+    "published": "2026-12-03T15:48:49.116Z",
+    "upstream": [
+        "CVE-2026-120436",
+        "GHSA-wj4q-h4hq-8gh7",
+        "EUVD-2026-115196"
+    ],
+    "summary": "Netpbm before 10.86.51, 11.x before 11.02.30, and 11.03 before 11.15.08 contains an integer...",
+    "details": "Netpbm before 10.86.51, 11.x before 11.02.30, and 11.03 before 11.15.08 contains an integer overflow in jbigtopnm that causes heap buffer overflow when computing output buffer size. Attackers can supply a crafted multi-plane JBIG file with large header dimensions so `jbg_dec_merge_planes()` overflows the undersized buffer, causing crashes or potentially code execution.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "10.86.51+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Netpbm_jll",
+                "purl": "pkg:julia/Netpbm_jll?uuid=98999733-62a0-5dba-8ad6-4caa993b519a"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-wj4q-h4hq-8gh7"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120436"
+        },
+        {
+            "type": "WEB",
+            "url": "https://sourceforge.net/p/netpbm/code/5324"
+        },
+        {
+            "type": "WEB",
+            "url": "https://sourceforge.net/p/netpbm/code/5324/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://svn.code.sf.net/p/netpbm/code/!svn/bc/5323/trunk/converter/other/jbig/jbigtopnm.c"
+        },
+        {
+            "type": "WEB",
+            "url": "https://svn.code.sf.net/p/netpbm/code/!svn/bc/5357/advanced/doc/HISTORY"
+        },
+        {
+            "type": "WEB",
+            "url": "https://svn.code.sf.net/p/netpbm/code/!svn/bc/5358/stable/doc/HISTORY"
+        },
+        {
+            "type": "WEB",
+            "url": "https://svn.code.sf.net/p/netpbm/code/!svn/bc/5371/super_stable/doc/HISTORY"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/netpbm-before-10.86.51-11.02.30-and-11.15.08-heap-overflow-via-jbigtopnm"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-120436",
+                "imported": "2026-12-03T07:58:00.182Z",
+                "modified": "2026-11-02T19:14:53.030Z",
+                "published": "2026-11-02T15:17:25.440Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-120436",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-120436",
+                "database_specific": {
+                    "status": "Awaiting Analysis"
+                }
+            },
+            {
+                "id": "GHSA-wj4q-h4hq-8gh7",
+                "imported": "2026-12-03T07:58:10.098Z",
+                "modified": "2026-11-02T15:31:39Z",
+                "published": "2026-11-02T15:31:39Z",
+                "url": "https://api.github.com/advisories/GHSA-wj4q-h4hq-8gh7",
+                "html_url": "https://github.com/advisories/GHSA-wj4q-h4hq-8gh7"
+            },
+            {
+                "id": "EUVD-2026-115196",
+                "imported": "2026-12-03T07:57:47.634Z",
+                "modified": "2026-11-02T17:34:08Z",
+                "published": "2026-11-02T14:28:59Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-115196",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-115196",
+                "affected": {
+                    "Netpbm:netpbm": [
+                        "0 <10.86.51",
+                        "11.0 <11.02.30",
+                        "11.03 <11.15.08"
+                    ]
+                }
+            }
+        ]
+    }
+}
