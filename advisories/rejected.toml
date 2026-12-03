@@ -147,9 +147,17 @@ reason = "The reported Binutils 2.47 failure occurs when GNU ld attempts to tran
 packages = ["GCCBootstrap_jll"]
 reason = "The Binutils 2.29.1 objdump delegates debug section allocation to BFD and does not use the section-size-plus-one allocation implicated in PR24005. The other artifacts ship Binutils 2.38, which includes the fix. Reviewed in #456."
 
+[CVE-2018-12886]
+packages = ["GCC_crt_objects_jll", "GCC_support_libraries_jll", "LibStdCxx_jll"]
+reason = "Affects GCC's ARM target stack-protector code generation. The GCC CRT objects, support libraries and libstdc++ artifacts contain target runtime code or headers, not the compiler backend. Reviewed in #770."
+
+[CVE-2019-15847]
+packages = ["GCC_crt_objects_jll", "GCC_support_libraries_jll", "LibStdCxx_jll"]
+reason = "Affects GCC's POWER9 target backend when generating code for the DARN intrinsics. The GCC CRT objects, support libraries and libstdc++ artifacts contain target runtime code or headers, not the compiler backend. Reviewed in #770."
+
 [CVE-2021-37322]
-packages = ["GCCBootstrap_jll"]
-reason = "Upstream bug 99188 confirms the c++filt issue was fixed in Binutils 2.27. The artifacts ship Binutils 2.29.1 or 2.38. Reviewed in #456."
+packages = ["GCCBootstrap_jll", "GCC_crt_objects_jll", "GCC_support_libraries_jll", "LibStdCxx_jll"]
+reason = "Upstream bug 99188 confirms the c++filt issue was fixed in Binutils 2.27. The GCCBootstrap_jll artifacts ship Binutils 2.29.1 or 2.38. Reviewed in #456. The GCC CRT objects, support libraries and libstdc++ splits ship neither the Binutils c++filt executable nor its legacy libiberty parser. Reviewed in #770."
 
 [CVE-2021-43618]
 packages = ["GCCBootstrap_jll", "LibStdCxx_jll", "GCCBootstrapManual_jll", "GCCToolchain_jll", "GCC_crt_objects_jll", "GCC_jll", "GCC_support_libraries_jll"]
@@ -3798,12 +3806,12 @@ packages = ["GCCBootstrap_jll"]
 reason = "Requires x86-64 glibc 2.23 or later; the shipped x86-64 glibc sysroots use 2.19 or 2.17."
 
 [CVE-2021-38604]
-packages = ["GCCBootstrap_jll"]
-reason = "The glibc 2.17 and 2.19 sysroots predate the regression, and the glibc 2.35 sysroot includes the upstream fix."
+packages = ["DebianGlibc_jll", "GCCBootstrap_jll"]
+reason = "The GCCBootstrap glibc 2.17 and 2.19 sysroots predate the mq_notify regression, and the 2.35 sysroot includes the upstream fix. DebianGlibc applies the fix in the Debian 2.33-7 git-updates.diff; its 2.38 build postdates the fix."
 
 [CVE-2023-5156]
-packages = ["GCCBootstrap_jll"]
-reason = "The glibc 2.17 and 2.19 sysroots predate the regression, and the glibc 2.35 sysroot does not include the change that introduced it."
+packages = ["DebianGlibc_jll", "GCCBootstrap_jll", "Glibc_jll"]
+reason = "This getaddrinfo leak was introduced by the CVE-2023-4806 stable-branch backports. The Glibc and GCCBootstrap release-tarball builds predate those backports. DebianGlibc 2.33 does not apply the introducing change, and the Debian 2.38-6 git-updates.diff includes both the introducing change and its fix."
 
 [CVE-2026-3904]
 aliases = ["GHSA-3584-5r39-4gm3", "EUVD-2026-11160"]
@@ -3817,3 +3825,66 @@ reason = "Affects Cyrus SASL username canonicalization; MongoC_jll builds with E
 [CVE-2026-93393]
 packages = ["MongoC_jll"]
 reason = "Affects the Windows Secure Channel TLS backend; MongoC_jll builds with ENABLE_SSL=OPENSSL, including on Windows, and does not ship Secure Channel. Reviewed in #788."
+
+[CVE-2026-89102]
+aliases = ["GHSA-f972-pmrg-c63r", "EUVD-2026-87923"]
+packages = ["wolfSSL_jll"]
+reason = "Affects RFC 6961 multiple OCSP stapling (HAVE_CERTIFICATE_STATUS_REQUEST_V2); every wolfSSL_jll build uses default OCSP-free configure/CMake options and exports no wolfSSL_UseOCSPStaplingV2. Reviewed in #794."
+
+[CVE-2026-89135]
+aliases = ["GHSA-m732-8qwx-39wm", "EUVD-2026-87912"]
+packages = ["wolfSSL_jll"]
+reason = "Affects the OpenSSL compatibility layer's X509_verify_cert (OPENSSL_EXTRA); wolfSSL_jll is built without --enable-opensslextra and exports no wolfSSL_X509_verify_cert. Reviewed in #794."
+
+[CVE-2026-89136]
+aliases = ["GHSA-qqgw-76jp-m5f3", "EUVD-2026-87911"]
+packages = ["wolfSSL_jll"]
+reason = "Affects Raw Public Key support (HAVE_RPK, --enable-rpk/all/distro); wolfSSL_jll is built without it and exports no wolfSSL_set_server_cert_type. Reviewed in #794."
+
+[CVE-2026-93302]
+aliases = ["GHSA-22fm-4q7r-f7w4", "EUVD-2026-87910"]
+packages = ["wolfSSL_jll"]
+reason = "Affects trusted-peer certificates (WOLFSSL_TRUST_PEER_CERT) and OPENSSL_COMPATIBLE_DEFAULTS builds; wolfSSL_jll defines neither and exports no wolfSSL_CTX_trust_peer_cert. Reviewed in #794."
+
+[CVE-2026-94417]
+aliases = ["GHSA-vqr9-9vw2-33w6", "EUVD-2026-87908"]
+packages = ["wolfSSL_jll"]
+reason = "Requires both HAVE_OCSP and HAVE_CRL; wolfSSL_jll is built with neither and exports no wolfSSL_CTX_EnableOCSP or wolfSSL_CTX_EnableCRL. Reviewed in #794."
+
+[CVE-2026-94418]
+aliases = ["GHSA-q4rg-xp99-jj6q", "EUVD-2026-87907"]
+packages = ["wolfSSL_jll"]
+reason = "Requires WOLFSSL_SMALL_CERT_VERIFY (--enable-lowresource/leantls/tinytls13, no CMake option); wolfSSL_jll uses default CMake or configure options and its shipped options.h never defines it. Reviewed in #794."
+
+[CVE-2021-27645]
+packages = ["DebianGlibc_jll"]
+reason = "The Debian 2.33-7 git-updates.diff applied by the JLL fixes the nscd netgroup-cache double-free; glibc 2.38 already includes the fix."
+
+[CVE-2021-33574]
+packages = ["DebianGlibc_jll"]
+reason = "The Debian 2.33-7 git-updates.diff applied by the JLL fixes the mq_notify thread-attribute use-after-free; glibc 2.38 already includes the fix."
+
+[CVE-2021-3998]
+packages = ["DebianGlibc_jll"]
+reason = "The Debian 2.33-7 git-updates.diff applied by the JLL fixes the long-path realpath regression; glibc 2.38 already includes the fix."
+
+[CVE-2023-4527]
+packages = ["DebianGlibc_jll"]
+reason = "glibc 2.33 predates the no-AAAA resolver regression; the JLL's Debian 2.38-6 git-updates.diff applies the fix."
+
+[CVE-2023-6246]
+packages = ["DebianGlibc_jll"]
+reason = "glibc 2.33 predates the affected syslog implementation; the JLL's Debian 2.38-6 git-updates.diff applies the fix."
+
+[CVE-2023-6779]
+packages = ["DebianGlibc_jll"]
+reason = "glibc 2.33 predates the affected syslog implementation; the JLL's Debian 2.38-6 git-updates.diff applies the fix."
+
+[CVE-2023-6780]
+packages = ["DebianGlibc_jll"]
+reason = "glibc 2.33 predates the affected syslog implementation; the JLL's Debian 2.38-6 git-updates.diff applies the fix."
+
+[CVE-2026-129483]
+aliases = ["GHSA-h9fw-9v74-m2cr", "EUVD-2026-126032"]
+packages = ["CyrusSASL_jll"]
+reason = "Affects the optional SRP server mechanism. SRP is off by default, no CyrusSASL_jll build passes --enable-srp, and no registered artifact ships the SRP plugin. Reviewed in #772."
