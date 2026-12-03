@@ -1,0 +1,123 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2384",
+    "modified": "2026-12-03T21:04:54.354Z",
+    "published": "2026-12-03T21:04:54.354Z",
+    "upstream": [
+        "CVE-2021-28025"
+    ],
+    "details": "Integer Overflow vulnerability in qsvghandler.cpp in Qt qtsvg versions 5.15.1, 6.0.0, 6.0.2, and 6.2, allows local attackers to cause a denial of service (DoS).",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qt5Svg_jll",
+                "purl": "pkg:julia/Qt5Svg_jll?uuid=3af4ccab-a251-578e-a514-ea85a0ba79ee"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qt_jll",
+                "purl": "pkg:julia/Qt_jll?uuid=ede63266-ebff-546c-83e0-1c6fb6d0efc8"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://bugreports.qt.io/browse/QTBUG-91507"
+        },
+        {
+            "type": "WEB",
+            "url": "https://bugreports.qt.io/browse/QTBUG-91507"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "overridden_affected": {
+            "qt:qt": [
+                "= 5.15.1",
+                "= 6.0.0-",
+                "= 6.0.0-alpha1",
+                "= 6.0.0-beta1",
+                "= 6.0.0-beta2",
+                "= 6.0.0-beta3",
+                "= 6.0.0-beta4",
+                "= 6.0.0-beta5",
+                "= 6.0.0-rc1",
+                "= 6.0.0-rc2",
+                "= 6.0.2",
+                "= 6.2.0-alpha1",
+                "= 6.2.0-beta1",
+                "= 6.2.0-beta2",
+                "= 6.2.0-beta3",
+                "= 6.2.0-beta4",
+                "= 6.2.0-rc1",
+                "= 6.2.0-rc2"
+            ]
+        },
+        "sources": [
+            {
+                "id": "CVE-2021-28025",
+                "imported": "2026-12-03T15:39:27.214Z",
+                "modified": "2026-06-17T03:45:44.227Z",
+                "published": "2023-08-11T14:15:12.453Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2021-28025",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2021-28025",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "qt:qt": [
+                        "= 5.15.1",
+                        "= 6.0.0-",
+                        "= 6.0.0-alpha1",
+                        "= 6.0.0-beta1",
+                        "= 6.0.0-beta2",
+                        "= 6.0.0-beta3",
+                        "= 6.0.0-beta4",
+                        "= 6.0.0-beta5",
+                        "= 6.0.0-rc1",
+                        "= 6.0.0-rc2",
+                        "= 6.0.2",
+                        "= 6.2.0-alpha1",
+                        "= 6.2.0-beta1",
+                        "= 6.2.0-beta2",
+                        "= 6.2.0-beta3",
+                        "= 6.2.0-beta4",
+                        "= 6.2.0-rc1",
+                        "= 6.2.0-rc2"
+                    ]
+                }
+            }
+        ]
+    }
+}

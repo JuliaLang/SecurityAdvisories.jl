@@ -1,0 +1,133 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2394",
+    "modified": "2026-12-03T21:04:54.354Z",
+    "published": "2026-12-03T21:04:54.354Z",
+    "upstream": [
+        "CVE-2026-101201",
+        "GHSA-7cv7-2mxj-57c6",
+        "EUVD-2026-104838"
+    ],
+    "summary": "A malformed header in the binary file fed to QBinaryJson::fromBinaryData() can cause undefined...",
+    "details": "A malformed header in the binary file fed to QBinaryJson::fromBinaryData() can cause undefined behaviour because of out-of-bounds read.",
+    "severity": [
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:U/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:U/V:X/RE:L/U:Amber",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qt5Base_jll",
+                "purl": "pkg:julia/Qt5Base_jll?uuid=ea2cea3b-5b76-57ae-a6ef-0a8af62496e1"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qt65Compat_jll",
+                "purl": "pkg:julia/Qt65Compat_jll?uuid=f5784262-74e5-52be-b835-f3e8a3cf8710"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qt_jll",
+                "purl": "pkg:julia/Qt_jll?uuid=ede63266-ebff-546c-83e0-1c6fb6d0efc8"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://codereview.qt-project.org/c/qt/qt5compat/+/758925"
+        },
+        {
+            "type": "WEB",
+            "url": "https://codereview.qt-project.org/c/qt/qt5compat/+/759230"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-7cv7-2mxj-57c6"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-101201"
+        },
+        {
+            "type": "WEB",
+            "url": "https://wiki.qt.io/List_of_known_vulnerabilities_in_Qt_products#CVE-2026-101201"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-101201",
+                "imported": "2026-12-03T15:40:06.185Z",
+                "modified": "2026-10-20T19:59:00.607Z",
+                "published": "2026-10-20T09:17:08.397Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-101201",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-101201",
+                "database_specific": {
+                    "status": "Awaiting Analysis"
+                }
+            },
+            {
+                "id": "GHSA-7cv7-2mxj-57c6",
+                "imported": "2026-12-03T15:43:36.472Z",
+                "modified": "2026-10-20T09:31:05Z",
+                "published": "2026-10-20T09:31:05Z",
+                "url": "https://api.github.com/advisories/GHSA-7cv7-2mxj-57c6",
+                "html_url": "https://github.com/advisories/GHSA-7cv7-2mxj-57c6"
+            },
+            {
+                "id": "EUVD-2026-104838",
+                "imported": "2026-12-03T15:39:28.464Z",
+                "modified": "2026-10-20T15:56:20Z",
+                "published": "2026-10-20T08:20:38Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-104838",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-104838",
+                "affected": {
+                    "Qt:Qt": [
+                        "5.0.0 ≤6.8.8",
+                        "6.9.0 ≤6.11.2"
+                    ]
+                }
+            }
+        ]
+    }
+}

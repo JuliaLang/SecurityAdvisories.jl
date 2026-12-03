@@ -1,0 +1,133 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2391",
+    "modified": "2026-12-03T21:04:54.354Z",
+    "published": "2026-12-03T21:04:54.354Z",
+    "upstream": [
+        "CVE-2025-12385",
+        "GHSA-x9vj-67g7-457m",
+        "EUVD-2025-201103"
+    ],
+    "summary": "Allocation of Resources Without Limits or Throttling, Improper Validation of Specified Quantity...",
+    "details": "Allocation of Resources Without Limits or Throttling, Improper Validation of Specified Quantity in Input vulnerability in The Qt Company Qt on Windows, MacOS, Linux, iOS, Android, x86, ARM, 64 bit, 32 bit allows Excessive Allocation.\n\nThis issue affects users of the Text component in Qt Quick. Missing validation of the width and height in the <img> tag could cause an application to become unresponsive.\n\nThis issue affects Qt: from 5.0.0 through 6.5.10, from 6.6.0 through 6.8.5, from 6.9.0 through 6.10.0.",
+    "severity": [
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qt5Declarative_jll",
+                "purl": "pkg:julia/Qt5Declarative_jll?uuid=c6373c32-5b88-5913-90f5-31d7686b42da"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "6.10.2+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qt6Declarative_jll",
+                "purl": "pkg:julia/Qt6Declarative_jll?uuid=629bc702-f1f5-5709-abd5-49b8460ea067"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qt_jll",
+                "purl": "pkg:julia/Qt_jll?uuid=ede63266-ebff-546c-83e0-1c6fb6d0efc8"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://codereview.qt-project.org/c/qt/qtdeclarative/+/687239"
+        },
+        {
+            "type": "WEB",
+            "url": "https://codereview.qt-project.org/c/qt/qtdeclarative/+/687766"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-x9vj-67g7-457m"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-12385"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2025-12385",
+                "imported": "2026-12-03T15:39:28.724Z",
+                "modified": "2026-10-18T17:10:00.110Z",
+                "published": "2025-12-03T20:16:24.170Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2025-12385",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-12385",
+                "database_specific": {
+                    "status": "Deferred"
+                }
+            },
+            {
+                "id": "GHSA-x9vj-67g7-457m",
+                "imported": "2026-12-03T15:43:49.569Z",
+                "modified": "2025-12-03T21:31:11Z",
+                "published": "2025-12-03T21:31:05Z",
+                "url": "https://api.github.com/advisories/GHSA-x9vj-67g7-457m",
+                "html_url": "https://github.com/advisories/GHSA-x9vj-67g7-457m"
+            },
+            {
+                "id": "EUVD-2025-201103",
+                "imported": "2026-12-03T15:39:28.534Z",
+                "modified": "2026-07-29T08:58:29Z",
+                "published": "2025-12-03T19:38:53Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2025-201103",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-201103",
+                "affected": {
+                    "Qt:Qt": [
+                        "5.0.0 ≤6.5.10",
+                        "6.6.0 ≤6.8.5",
+                        "6.9.0 ≤6.10.0"
+                    ]
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,183 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2392",
+    "modified": "2026-12-03T21:04:54.354Z",
+    "published": "2026-12-03T21:04:54.354Z",
+    "upstream": [
+        "CVE-2025-4211",
+        "GHSA-8cgq-rf3m-gjm4",
+        "EUVD-2025-28000"
+    ],
+    "summary": "Improper Link Resolution Before File Access ('Link Following') vulnerability in QFileSystemEngine...",
+    "details": "Improper Link Resolution Before File Access ('Link Following') vulnerability in QFileSystemEngine in the Qt corelib module on Windows which potentially allows Symlink Attacks and the use of Malicious Files. Issue originates from CVE-2024-38081. The vulnerability arises from the use of the GetTempPath API, which can be exploited by attackers to manipulate temporary file paths, potentially leading to unauthorized access and privilege escalation. The affected public API in the Qt Framework is QDir::tempPath() and anything that uses it, such as QStandardPaths with TempLocation, QTemporaryDir, and QTemporaryFile.\n\nThis issue affects all version of Qt up to and including 5.15.18, from 6.0.0 through 6.5.8, from 6.6.0 through 6.8.1. It is fixed in Qt 5.15.19, Qt 6.5.9, Qt 6.8.2, 6.9.0",
+    "severity": [
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:P/PR:L/UI:P/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:P/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qt5Base_jll",
+                "purl": "pkg:julia/Qt5Base_jll?uuid=ea2cea3b-5b76-57ae-a6ef-0a8af62496e1"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "6.0.3+1"
+                        },
+                        {
+                            "last_affected": "6.0.3+1"
+                        },
+                        {
+                            "introduced": "6.3.0+1"
+                        },
+                        {
+                            "last_affected": "6.3.0+1"
+                        },
+                        {
+                            "introduced": "6.4.1+1"
+                        },
+                        {
+                            "last_affected": "6.4.1+1"
+                        },
+                        {
+                            "introduced": "6.4.2+1"
+                        },
+                        {
+                            "last_affected": "6.4.2+1"
+                        },
+                        {
+                            "introduced": "6.4.2+3"
+                        },
+                        {
+                            "last_affected": "6.4.2+3"
+                        },
+                        {
+                            "introduced": "6.5.2+1"
+                        },
+                        {
+                            "last_affected": "6.5.2+1"
+                        },
+                        {
+                            "introduced": "6.5.2+2"
+                        },
+                        {
+                            "last_affected": "6.5.2+2"
+                        },
+                        {
+                            "introduced": "6.5.3+1"
+                        },
+                        {
+                            "last_affected": "6.5.3+1"
+                        },
+                        {
+                            "introduced": "6.7.0+1"
+                        },
+                        {
+                            "last_affected": "6.7.0+1"
+                        },
+                        {
+                            "introduced": "6.7.1+1"
+                        },
+                        {
+                            "last_affected": "6.7.1+1"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qt6Base_jll",
+                "purl": "pkg:julia/Qt6Base_jll?uuid=c0090381-4147-56d7-9ebc-da0b1113ec56"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qt_jll",
+                "purl": "pkg:julia/Qt_jll?uuid=ede63266-ebff-546c-83e0-1c6fb6d0efc8"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://codereview.qt-project.org/c/qt/qtbase/+/632231"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-8cgq-rf3m-gjm4"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-4211"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2025-4211",
+                "imported": "2026-12-03T15:39:31.833Z",
+                "modified": "2026-07-29T08:16:29.880Z",
+                "published": "2025-05-16T14:15:32.233Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2025-4211",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-4211",
+                "database_specific": {
+                    "status": "Deferred"
+                }
+            },
+            {
+                "id": "GHSA-8cgq-rf3m-gjm4",
+                "imported": "2026-12-03T15:40:43.858Z",
+                "modified": "2025-05-16T15:31:08Z",
+                "published": "2025-05-16T15:31:03Z",
+                "url": "https://api.github.com/advisories/GHSA-8cgq-rf3m-gjm4",
+                "html_url": "https://github.com/advisories/GHSA-8cgq-rf3m-gjm4"
+            },
+            {
+                "id": "EUVD-2025-28000",
+                "imported": "2026-12-03T15:39:28.613Z",
+                "modified": "2026-07-29T07:32:08Z",
+                "published": "2025-05-16T13:25:29Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2025-28000",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2025-28000",
+                "affected": {
+                    "Qt:Qt": [
+                        "0 ≤5.15.18",
+                        "6.0.0 ≤6.5.8",
+                        "6.6.0 ≤6.8.1"
+                    ]
+                }
+            }
+        ]
+    }
+}
