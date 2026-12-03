@@ -623,20 +623,34 @@ function find_existing_jlsec(id, aliases=String[]; path=joinpath(@__DIR__, "..",
     startswith(id, string(PREFIX, "-2")) && return fetch_advisory(id) # lol y3k problems
     isdir(path) || return nothing
     ids = Set(Iterators.flatten(([id], aliases)))
-    @info "looking for $ids in existing jlsecs"
-    for (root, _, files) in walkdir(path)
-        for file in joinpath.(root, files)
-            is_jlsec_advisory_path(file) || continue
-            candidate = parsefile(file)
-            for alias in Iterators.flatten(([candidate.id], candidate.aliases, candidate.upstream))
-                if alias in ids
-                    @info "found $alias"
-                    return candidate
-                end
-            end
+    @debug "looking for $ids in existing jlsecs"
+    index = published_alias_index(path)
+    # Prefer the first match in walk order, as a scan through the files would
+    matches = [index[alias] for alias in ids if haskey(index, alias)]
+    isempty(matches) && return nothing
+    (_, file, alias) = minimum(matches)
+    @info "found $alias"
+    return parsefile(file)
+end
+
+# Every id, alias, and upstream of the published advisories under a path, mapped to the
+# (walk order, file, matched id) where it's first found. Searches look up thousands of
+# advisories, so the files are parsed once and parsed again only when one changes.
+const PUBLISHED_ALIAS_INDEX = Dict{String, Tuple{Any, Dict{String, Tuple{Int, String, String}}}}()
+function published_alias_index(path)
+    files = [joinpath(root, file) for (root, _, fs) in walkdir(path) for file in fs if is_jlsec_advisory_path(joinpath(root, file))]
+    stamp = (files, maximum(mtime, files; init=0.0))
+    cached = get(PUBLISHED_ALIAS_INDEX, path, nothing)
+    !isnothing(cached) && first(cached) == stamp && return last(cached)
+    index = Dict{String, Tuple{Int, String, String}}()
+    for (i, file) in enumerate(files)
+        candidate = parsefile(file)
+        for alias in Iterators.flatten(([candidate.id], candidate.aliases, candidate.upstream))
+            haskey(index, alias) || (index[alias] = (i, file, alias))
         end
     end
-    return nothing
+    PUBLISHED_ALIAS_INDEX[path] = (stamp, index)
+    return index
 end
 
 """
