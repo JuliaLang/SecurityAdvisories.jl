@@ -53,6 +53,26 @@ aliases = ["GHSA-gqj6-fppc-vr34", "EUVD-2025-2023"]
 packages = ["Binutils_jll"]
 reason = "Affects the GNU ld executable; the Binutils_jll recipe for Binutils 2.43 builds with --disable-ld. Reviewed in #455."
 
+[CVE-2025-1150]
+aliases = ["GHSA-8q6p-chgp-9j92", "EUVD-2025-2025"]
+packages = ["Binutils_jll"]
+reason = "The reported leak is in GNU ld (PR ld/32576). The Binutils_jll recipe and release artifacts for the reported Binutils 2.43 version do not include GNU ld. Reviewed in #806."
+
+[CVE-2025-1179]
+aliases = ["GHSA-qcqm-fvf4-grpc", "EUVD-2025-2053"]
+packages = ["Binutils_jll"]
+reason = "The reported bfd_putl64 issue occurs during GNU ld linker output (PR ld/32640). The Binutils_jll recipe and release artifacts for the reported Binutils 2.43 version do not include GNU ld. Reviewed in #806."
+
+[CVE-2025-11083]
+aliases = ["GHSA-fmx9-hrmg-3x9v", "EUVD-2025-31445"]
+packages = ["Binutils_jll"]
+reason = "The reported ELF section header issue applies to BFD linker input (PR ld/33457), not ordinary ELF inspection. The Binutils_jll recipe and release artifacts for the reported Binutils 2.45 version do not include GNU ld. Reviewed in #806."
+
+[CVE-2026-90801]
+aliases = ["GHSA-x22q-2wh5-h6hv", "EUVD-2026-77631"]
+packages = ["Binutils_jll"]
+reason = "The reported cache_bwrite issue occurs during GNU ld output with section garbage collection (PR ld/34442). The Binutils_jll recipe and release artifacts for the reported Binutils 2.47 version do not include GNU ld. Reviewed in #806."
+
 [CVE-2025-11494]
 aliases = ["GHSA-g3q3-pmmg-p6p8", "EUVD-2025-33284"]
 packages = ["Binutils_jll"]
