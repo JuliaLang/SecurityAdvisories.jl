@@ -3804,12 +3804,12 @@ packages = ["GStreamer_jll"]
 reason = "Affects the gst-plugins-base RIFF parser (libgstriff), shipped by GstPluginsBase_jll, not the core GStreamer_jll. Reviewed in #483."
 
 [CVE-2019-6488]
-packages = ["GCCBootstrap_jll"]
-reason = "Affects the x32 ABI, which no GCCBootstrap_jll release ships."
+packages = ["GCCBootstrap_jll", "Glibc_jll"]
+reason = "Affects the x32 ABI. Neither JLL ships that ABI; their 32-bit x86 targets are i686, not x32."
 
 [CVE-2019-7309]
-packages = ["GCCBootstrap_jll"]
-reason = "Affects the x32 ABI, which no GCCBootstrap_jll release ships."
+packages = ["GCCBootstrap_jll", "Glibc_jll"]
+reason = "Affects the x32 memcmp implementation. Neither JLL ships the x32 ABI; their 32-bit x86 targets are i686, not x32."
 
 [CVE-2019-19126]
 packages = ["GCCBootstrap_jll"]
@@ -3825,8 +3825,8 @@ reason = "This getaddrinfo leak was introduced by the CVE-2023-4806 stable-branc
 
 [CVE-2026-3904]
 aliases = ["GHSA-3584-5r39-4gm3", "EUVD-2026-11160"]
-packages = ["GCCBootstrap_jll"]
-reason = "Affects the x86-64 SSE2 implementation in glibc 2.35 and later; the only shipped glibc 2.35 sysroot is for riscv64."
+packages = ["GCCBootstrap_jll", "Glibc_jll"]
+reason = "Affects the optimized x86-64 SSE2 memcmp introduced after the glibc 2.35 release tag. Glibc_jll uses the 2.35 release tarball without that change; the only GCCBootstrap 2.35 sysroot is for riscv64."
 
 [CVE-2026-106553]
 aliases = ["GHSA-2xxv-m3rc-rvrm", "EUVD-2026-93997"]
@@ -3949,3 +3949,7 @@ reason = "Affects the Git for Windows installer executable (DLL side-loading nex
 [CVE-2023-29012]
 packages = ["Git_jll"]
 reason = "Affects Git CMD (git-cmd.exe) prior to Git for Windows 2.40.1; all Git_jll releases prior to 2.40.1 (2.23.0+0 through 2.36.1+2) copied only mingw{32,64}/* from the archive and did not ship git-cmd.exe. Reviewed in #784."
+
+[CVE-2018-19591]
+packages = ["GCCBootstrap_jll", "Glibc_jll"]
+reason = "The if_nametoindex descriptor leak was introduced after glibc 2.19 and fixed in glibc 2.29. Neither JLL ships a glibc version in that interval."
