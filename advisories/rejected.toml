@@ -3809,3 +3809,33 @@ reason = "The glibc 2.17 and 2.19 sysroots predate the regression, and the glibc
 aliases = ["GHSA-3584-5r39-4gm3", "EUVD-2026-11160"]
 packages = ["GCCBootstrap_jll"]
 reason = "Affects the x86-64 SSE2 implementation in glibc 2.35 and later; the only shipped glibc 2.35 sysroot is for riscv64."
+
+[CVE-2026-89102]
+aliases = ["GHSA-f972-pmrg-c63r", "EUVD-2026-87923"]
+packages = ["wolfSSL_jll"]
+reason = "Affects RFC 6961 multiple OCSP stapling (HAVE_CERTIFICATE_STATUS_REQUEST_V2); every wolfSSL_jll build uses default OCSP-free configure/CMake options and exports no wolfSSL_UseOCSPStaplingV2. Reviewed in #794."
+
+[CVE-2026-89135]
+aliases = ["GHSA-m732-8qwx-39wm", "EUVD-2026-87912"]
+packages = ["wolfSSL_jll"]
+reason = "Affects the OpenSSL compatibility layer's X509_verify_cert (OPENSSL_EXTRA); wolfSSL_jll is built without --enable-opensslextra and exports no wolfSSL_X509_verify_cert. Reviewed in #794."
+
+[CVE-2026-89136]
+aliases = ["GHSA-qqgw-76jp-m5f3", "EUVD-2026-87911"]
+packages = ["wolfSSL_jll"]
+reason = "Affects Raw Public Key support (HAVE_RPK, --enable-rpk/all/distro); wolfSSL_jll is built without it and exports no wolfSSL_set_server_cert_type. Reviewed in #794."
+
+[CVE-2026-93302]
+aliases = ["GHSA-22fm-4q7r-f7w4", "EUVD-2026-87910"]
+packages = ["wolfSSL_jll"]
+reason = "Affects trusted-peer certificates (WOLFSSL_TRUST_PEER_CERT) and OPENSSL_COMPATIBLE_DEFAULTS builds; wolfSSL_jll defines neither and exports no wolfSSL_CTX_trust_peer_cert. Reviewed in #794."
+
+[CVE-2026-94417]
+aliases = ["GHSA-vqr9-9vw2-33w6", "EUVD-2026-87908"]
+packages = ["wolfSSL_jll"]
+reason = "Requires both HAVE_OCSP and HAVE_CRL; wolfSSL_jll is built with neither and exports no wolfSSL_CTX_EnableOCSP or wolfSSL_CTX_EnableCRL. Reviewed in #794."
+
+[CVE-2026-94418]
+aliases = ["GHSA-q4rg-xp99-jj6q", "EUVD-2026-87907"]
+packages = ["wolfSSL_jll"]
+reason = "Requires WOLFSSL_SMALL_CERT_VERIFY (--enable-lowresource/leantls/tinytls13, no CMake option); wolfSSL_jll uses default CMake or configure options and its shipped options.h never defines it. Reviewed in #794."
