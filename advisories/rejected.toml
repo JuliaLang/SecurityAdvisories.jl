@@ -147,9 +147,17 @@ reason = "The reported Binutils 2.47 failure occurs when GNU ld attempts to tran
 packages = ["GCCBootstrap_jll"]
 reason = "The Binutils 2.29.1 objdump delegates debug section allocation to BFD and does not use the section-size-plus-one allocation implicated in PR24005. The other artifacts ship Binutils 2.38, which includes the fix. Reviewed in #456."
 
+[CVE-2018-12886]
+packages = ["GCC_crt_objects_jll", "GCC_support_libraries_jll", "LibStdCxx_jll"]
+reason = "Affects GCC's ARM target stack-protector code generation. The GCC CRT objects, support libraries and libstdc++ artifacts contain target runtime code or headers, not the compiler backend. Reviewed in #770."
+
+[CVE-2019-15847]
+packages = ["GCC_crt_objects_jll", "GCC_support_libraries_jll", "LibStdCxx_jll"]
+reason = "Affects GCC's POWER9 target backend when generating code for the DARN intrinsics. The GCC CRT objects, support libraries and libstdc++ artifacts contain target runtime code or headers, not the compiler backend. Reviewed in #770."
+
 [CVE-2021-37322]
-packages = ["GCCBootstrap_jll"]
-reason = "Upstream bug 99188 confirms the c++filt issue was fixed in Binutils 2.27. The artifacts ship Binutils 2.29.1 or 2.38. Reviewed in #456."
+packages = ["GCCBootstrap_jll", "GCC_crt_objects_jll", "GCC_support_libraries_jll", "LibStdCxx_jll"]
+reason = "Upstream bug 99188 confirms the c++filt issue was fixed in Binutils 2.27. The GCCBootstrap_jll artifacts ship Binutils 2.29.1 or 2.38. Reviewed in #456. The GCC CRT objects, support libraries and libstdc++ splits ship neither the Binutils c++filt executable nor its legacy libiberty parser. Reviewed in #770."
 
 [CVE-2021-43618]
 packages = ["GCCBootstrap_jll", "LibStdCxx_jll", "GCCBootstrapManual_jll", "GCCToolchain_jll", "GCC_crt_objects_jll", "GCC_jll", "GCC_support_libraries_jll"]
@@ -230,6 +238,16 @@ reason = "Affects the commercial Qt VNC Server module (tqtc-qtvncserver), which 
 aliases = ["GHSA-3274-8h4c-g6q9", "EUVD-2010-0238"]
 packages = ["Poppler_jll"]
 reason = "This 2010-era xpdf infinite loop was fixed long before any Poppler_jll build existed; NVD only lists an unmappable distribution-style version (0.26.5-2), producing a spurious unbounded match. Reviewed in #353."
+
+[CVE-2026-131845]
+aliases = ["GHSA-2hv3-q4rm-q68w", "EUVD-2026-128335"]
+packages = ["Poppler_jll"]
+reason = "Affects document signing in FormWidgetSignature::signDocument. Poppler_jll 21.9.0+0 has no NSS dependency (required for signing in that release), and the recipes for 23.12.0+0 through 25.10.0+0 explicitly disable both NSS and GPGME. The JLL does not ship a signing backend or pdfsig. Reviewed in #790."
+
+[CVE-2026-131847]
+aliases = ["GHSA-7qmv-83g9-94qc", "EUVD-2026-128333"]
+packages = ["Poppler_jll"]
+reason = "Affects the NSS signature-verification backend. The 0.87.0 and 21.9.0 Poppler_jll builds do not provide NSS, and the recipes for 23.12.0+0 through 25.10.0+0 explicitly disable NSS. Reviewed in #790."
 
 [CVE-2020-15523]
 packages = ["Python_jll"]
@@ -2313,7 +2331,7 @@ packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5
 reason = "Affects Qt Core's QXmlStreamReader entity expansion; these packages do not ship the affected component in the affected upstream versions."
 
 [CVE-2023-43114]
-packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Base_jll", "Qt6Declarative_jll", "Qt6Positioning_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Declarative_jll", "Qt6Positioning_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
 reason = "Affects Qt GUI's Windows GDI font engine; these packages do not ship the affected component in the affected upstream versions."
 
 [CVE-2023-51714]
@@ -2354,8 +2372,8 @@ reason = "Affects Qt Network's OpenSSL TLS backend; these packages do not ship t
 
 [CVE-2025-14576]
 aliases = ["EUVD-2025-209594", "GHSA-4hpm-v49g-rq7q"]
-packages = ["Qt65Compat_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
-reason = "Affects Qt Quick's VectorImage component (Qt Declarative); these packages do not ship the affected component in the affected upstream versions."
+packages = ["Qt65Compat_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt Quick's VectorImage component. Qt6Declarative_jll's affected 6.8.2 builds do not build it because Qt SVG is not a recipe dependency; the other listed packages do not contain Qt Declarative's VectorImage component."
 
 [CVE-2025-23050]
 aliases = ["EUVD-2025-37272", "GHSA-pj6p-fx56-wq5h"]
@@ -2374,13 +2392,13 @@ reason = "Affects Qt GUI's QTextMarkdownImporter; these packages do not ship the
 
 [CVE-2025-4211]
 aliases = ["EUVD-2025-28000", "GHSA-8cgq-rf3m-gjm4"]
-packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Base_jll", "Qt6Declarative_jll", "Qt6Positioning_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Declarative_jll", "Qt6Positioning_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
 reason = "Affects Qt Core's Windows QFileSystemEngine; these packages do not ship the affected component in the affected upstream versions."
 
 [CVE-2025-5455]
 aliases = ["EUVD-2025-16625", "GHSA-5cfg-qhv9-4842"]
-packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
-reason = "Affects Qt Core's data URL decoder (qDecodeDataUrl); these packages do not ship the affected component in the affected upstream versions."
+packages = ["Qt5Base_jll", "Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll", "Qt_jll"]
+reason = "Affects Qt Core's qDecodeDataUrl only when built with assertions enabled. Qt_jll and Qt5Base_jll build Qt Core in release mode without forced assertions; the other listed packages do not ship the affected assertion."
 
 [CVE-2025-5991]
 aliases = ["EUVD-2025-18092", "GHSA-xv5c-vg59-hj7x"]
@@ -2801,8 +2819,8 @@ reason = "Affects QTextCodec conversions in Qt Core (Qt 5) and the Qt 5 Core Com
 
 [CVE-2026-107590]
 aliases = ["EUVD-2026-110826", "GHSA-6m7p-vvj6-5527"]
-packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
-reason = "Affects QTextCodec's iconv codec in Qt Core (Qt 5) and the Qt 5 Core Compatibility APIs module (Qt 6); these packages do not ship the affected component in the affected upstream versions."
+packages = ["Qt5Base_jll", "Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt6Base_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects QTextCodec's QIconvCodec implementation in Qt 5 Core and Qt 6 Core5Compat. Qt5Base_jll does not compile QIconvCodec into any registered artifact; the other listed packages do not ship either affected implementation."
 
 [CVE-2026-11573]
 aliases = ["EUVD-2026-72717", "GHSA-m72v-p257-4w4p"]
@@ -3798,12 +3816,12 @@ packages = ["GCCBootstrap_jll"]
 reason = "Requires x86-64 glibc 2.23 or later; the shipped x86-64 glibc sysroots use 2.19 or 2.17."
 
 [CVE-2021-38604]
-packages = ["GCCBootstrap_jll"]
-reason = "The glibc 2.17 and 2.19 sysroots predate the regression, and the glibc 2.35 sysroot includes the upstream fix."
+packages = ["DebianGlibc_jll", "GCCBootstrap_jll"]
+reason = "The GCCBootstrap glibc 2.17 and 2.19 sysroots predate the mq_notify regression, and the 2.35 sysroot includes the upstream fix. DebianGlibc applies the fix in the Debian 2.33-7 git-updates.diff; its 2.38 build postdates the fix."
 
 [CVE-2023-5156]
-packages = ["GCCBootstrap_jll"]
-reason = "The glibc 2.17 and 2.19 sysroots predate the regression, and the glibc 2.35 sysroot does not include the change that introduced it."
+packages = ["DebianGlibc_jll", "GCCBootstrap_jll", "Glibc_jll"]
+reason = "This getaddrinfo leak was introduced by the CVE-2023-4806 stable-branch backports. The Glibc and GCCBootstrap release-tarball builds predate those backports. DebianGlibc 2.33 does not apply the introducing change, and the Debian 2.38-6 git-updates.diff includes both the introducing change and its fix."
 
 [CVE-2026-3904]
 aliases = ["GHSA-3584-5r39-4gm3", "EUVD-2026-11160"]
@@ -3844,3 +3862,74 @@ reason = "The forwarding privilege issue affects sshd-session; OpenSSH_jll ships
 aliases = ["GHSA-4fcc-vm97-gx3x", "EUVD-2026-117552"]
 packages = ["OpenSSH_jll"]
 reason = "The Linux musl password-authentication issue affects sshd; the musl OpenSSH_jll artifacts ship only client tools and the agent, not sshd. Reviewed in #789."
+
+[CVE-2026-88035]
+packages = ["MongoC_jll"]
+reason = "Affects Cyrus SASL username canonicalization; MongoC_jll builds with ENABLE_SASL=OFF and does not ship the Cyrus SASL backend. Reviewed in #788."
+
+[CVE-2026-93393]
+packages = ["MongoC_jll"]
+reason = "Affects the Windows Secure Channel TLS backend; MongoC_jll builds with ENABLE_SSL=OPENSSL, including on Windows, and does not ship Secure Channel. Reviewed in #788."
+
+[CVE-2026-89102]
+aliases = ["GHSA-f972-pmrg-c63r", "EUVD-2026-87923"]
+packages = ["wolfSSL_jll"]
+reason = "Affects RFC 6961 multiple OCSP stapling (HAVE_CERTIFICATE_STATUS_REQUEST_V2); every wolfSSL_jll build uses default OCSP-free configure/CMake options and exports no wolfSSL_UseOCSPStaplingV2. Reviewed in #794."
+
+[CVE-2026-89135]
+aliases = ["GHSA-m732-8qwx-39wm", "EUVD-2026-87912"]
+packages = ["wolfSSL_jll"]
+reason = "Affects the OpenSSL compatibility layer's X509_verify_cert (OPENSSL_EXTRA); wolfSSL_jll is built without --enable-opensslextra and exports no wolfSSL_X509_verify_cert. Reviewed in #794."
+
+[CVE-2026-89136]
+aliases = ["GHSA-qqgw-76jp-m5f3", "EUVD-2026-87911"]
+packages = ["wolfSSL_jll"]
+reason = "Affects Raw Public Key support (HAVE_RPK, --enable-rpk/all/distro); wolfSSL_jll is built without it and exports no wolfSSL_set_server_cert_type. Reviewed in #794."
+
+[CVE-2026-93302]
+aliases = ["GHSA-22fm-4q7r-f7w4", "EUVD-2026-87910"]
+packages = ["wolfSSL_jll"]
+reason = "Affects trusted-peer certificates (WOLFSSL_TRUST_PEER_CERT) and OPENSSL_COMPATIBLE_DEFAULTS builds; wolfSSL_jll defines neither and exports no wolfSSL_CTX_trust_peer_cert. Reviewed in #794."
+
+[CVE-2026-94417]
+aliases = ["GHSA-vqr9-9vw2-33w6", "EUVD-2026-87908"]
+packages = ["wolfSSL_jll"]
+reason = "Requires both HAVE_OCSP and HAVE_CRL; wolfSSL_jll is built with neither and exports no wolfSSL_CTX_EnableOCSP or wolfSSL_CTX_EnableCRL. Reviewed in #794."
+
+[CVE-2026-94418]
+aliases = ["GHSA-q4rg-xp99-jj6q", "EUVD-2026-87907"]
+packages = ["wolfSSL_jll"]
+reason = "Requires WOLFSSL_SMALL_CERT_VERIFY (--enable-lowresource/leantls/tinytls13, no CMake option); wolfSSL_jll uses default CMake or configure options and its shipped options.h never defines it. Reviewed in #794."
+
+[CVE-2021-27645]
+packages = ["DebianGlibc_jll"]
+reason = "The Debian 2.33-7 git-updates.diff applied by the JLL fixes the nscd netgroup-cache double-free; glibc 2.38 already includes the fix."
+
+[CVE-2021-33574]
+packages = ["DebianGlibc_jll"]
+reason = "The Debian 2.33-7 git-updates.diff applied by the JLL fixes the mq_notify thread-attribute use-after-free; glibc 2.38 already includes the fix."
+
+[CVE-2021-3998]
+packages = ["DebianGlibc_jll"]
+reason = "The Debian 2.33-7 git-updates.diff applied by the JLL fixes the long-path realpath regression; glibc 2.38 already includes the fix."
+
+[CVE-2023-4527]
+packages = ["DebianGlibc_jll"]
+reason = "glibc 2.33 predates the no-AAAA resolver regression; the JLL's Debian 2.38-6 git-updates.diff applies the fix."
+
+[CVE-2023-6246]
+packages = ["DebianGlibc_jll"]
+reason = "glibc 2.33 predates the affected syslog implementation; the JLL's Debian 2.38-6 git-updates.diff applies the fix."
+
+[CVE-2023-6779]
+packages = ["DebianGlibc_jll"]
+reason = "glibc 2.33 predates the affected syslog implementation; the JLL's Debian 2.38-6 git-updates.diff applies the fix."
+
+[CVE-2023-6780]
+packages = ["DebianGlibc_jll"]
+reason = "glibc 2.33 predates the affected syslog implementation; the JLL's Debian 2.38-6 git-updates.diff applies the fix."
+
+[CVE-2026-129483]
+aliases = ["GHSA-h9fw-9v74-m2cr", "EUVD-2026-126032"]
+packages = ["CyrusSASL_jll"]
+reason = "Affects the optional SRP server mechanism. SRP is off by default, no CyrusSASL_jll build passes --enable-srp, and no registered artifact ships the SRP plugin. Reviewed in #772."
