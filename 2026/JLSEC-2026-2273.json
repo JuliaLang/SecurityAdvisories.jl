@@ -1,0 +1,93 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2273",
+    "modified": "2026-12-03T00:52:19.020Z",
+    "published": "2026-12-03T00:52:19.020Z",
+    "upstream": [
+        "CVE-2026-94285",
+        "GHSA-f73h-qw9f-3h88",
+        "EUVD-2026-88177"
+    ],
+    "summary": "An out-of-bounds read in libX11's byte-oriented codeset parser in libX11 before 1.8.14 could be...",
+    "details": "An out-of-bounds read in libX11's byte-oriented codeset parser in libX11 before 1.8.14 could be used by malicious X servers to crash attached X clients.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:L",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "1.8.14+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Xorg_libX11_jll",
+                "purl": "pkg:julia/Xorg_libX11_jll?uuid=4f6342f7-b3d2-589e-9d20-edeb45f2b2bc"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-f73h-qw9f-3h88"
+        },
+        {
+            "type": "WEB",
+            "url": "https://gitlab.freedesktop.org/xorg/lib/libx11/-/merge_requests/310/diffs?commit_id=980868483446f24f9658d26aa5bfa42f3da6dd3a"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94285"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-94285",
+                "imported": "2026-12-02T22:47:11.351Z",
+                "modified": "2026-09-30T13:17:26.570Z",
+                "published": "2026-09-28T09:17:08.353Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-94285",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94285",
+                "database_specific": {
+                    "status": "Awaiting Analysis"
+                }
+            },
+            {
+                "id": "GHSA-f73h-qw9f-3h88",
+                "imported": "2026-12-02T22:47:13.217Z",
+                "modified": "2026-09-28T09:30:40Z",
+                "published": "2026-09-28T09:30:31Z",
+                "url": "https://api.github.com/advisories/GHSA-f73h-qw9f-3h88",
+                "html_url": "https://github.com/advisories/GHSA-f73h-qw9f-3h88"
+            },
+            {
+                "id": "EUVD-2026-88177",
+                "imported": "2026-12-02T22:47:11.203Z",
+                "modified": "2026-09-30T12:55:05Z",
+                "published": "2026-09-28T08:45:47Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-88177",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-88177",
+                "affected": {
+                    "X.org:libX11": [
+                        "0 <1.8.14"
+                    ]
+                }
+            }
+        ]
+    }
+}
