@@ -1,7 +1,9 @@
 # Search the upstream databases (GHSA, NVD, and EUVD) for advisories and commit each search's
 # findings to its own branch for a pull request apiece. The haystack is a comma-separated list
-# of items that each define a set of advisories to consider:
-#   * an advisory id, considered by itself
+# of items:
+#   * an advisory id, which is fetched (with its aliases) and published by itself, on a branch
+#     named for it
+# The other items each define a set of advisories to consider:
 #   * an upstream project id (like `repology.org/project/curl`), whose components' advisories
 #     are considered
 #   * a package name, whose own advisories are considered — and with `components`, those of
@@ -61,12 +63,14 @@ function logging_errors(f, x)
 end
 
 """
-    considered(haystack; components) -> (; advisories, explicit)
+    considered(haystack; components) -> (; named, advisories, explicit)
 
-The advisories that the haystack's items define, and the packages and projects the items
-name explicitly (as opposed to those discovered by grouping the advisories).
+The advisories that the haystack's advisory ids name, keyed by id; the advisories that its
+other items define; and the packages and projects the items name explicitly (as opposed to
+those discovered by grouping the advisories).
 """
 function considered(haystack; components)
+    named = OrderedDict{String,Vector{Advisory}}()
     advisories = Advisory[]
     explicit = Set{String}()
     consider(fetch, target) = append!(advisories, logging_errors(t -> fetch_once(fetch, t), target))
@@ -78,12 +82,8 @@ function considered(haystack; components)
     end
     for item in strip.(split(haystack, ','; keepempty=false))
         if is_advisory_id(item)
-            @info "considering $item"
-            found = SecurityAdvisories.fetch_combinations([SecurityAdvisories.fetch_advisory(item)])
-            append!(advisories, found)
-            (; packages, projects) = SecurityAdvisories.search_targets(found)
-            isempty(packages) && isempty(projects) && @warn "$item names no package or upstream project to search"
-            union!(explicit, packages, projects)
+            @info "fetching $item"
+            named[item] = SecurityAdvisories.fetch_combinations([SecurityAdvisories.fetch_advisory(item)])
         elseif is_project_id(item)
             @info "considering the advisories against upstream project $item"
             consider(SecurityAdvisories.fetch_component_matches, item)
@@ -103,21 +103,35 @@ function considered(haystack; components)
             foreach(consider_package, sort!(SecurityAdvisories.packages_updated_since(since)))
         end
     end
-    return (; advisories, explicit)
+    return (; named, advisories, explicit)
+end
+
+# Whether to publish an advisory that was asked for by id: when filtering, any update to an
+# existing JLSEC advisory, but a new one only if it's valid and still vulnerable
+function publish_named(advisory; filter_results)
+    filter_results || return true
+    SecurityAdvisories.strip_reviewed!(advisory)
+    existing = SecurityAdvisories.find_existing_jlsec(advisory.id, vcat(advisory.upstream, advisory.aliases))
+    isnothing(existing) || return true
+    keep = SecurityAdvisories.is_valid(advisory) && SecurityAdvisories.is_vulnerable(advisory)
+    keep || @warn "$(advisory.id) is not valid or not vulnerable and has no existing JLSEC advisory; skipping it. Re-run with the filter disabled to import it anyway."
+    return keep
 end
 
 """
     search(haystack; filter_results, components) -> OrderedDict{String,Vector{Advisory}}
 
-The advisories found per search, keyed by its branch name, per the module docs. Component
-searches come before package searches so their findings take precedence over the same
-advisories found by package. Searches with pending pull requests are skipped unless the
+The advisories found per search, keyed by its branch name, per the module docs. The advisories
+named by id come first, then component searches, then package searches, so that each takes
+precedence over the later ones for the same advisories. Searches with pending pull requests are skipped unless the
 haystack named them explicitly. Without `filter_results`, every considered advisory
 warrants a search and every match is returned rather than only the relevant ones it owns.
 """
 function search(haystack; filter_results, components)
     isempty(strip(haystack)) && error("nothing to search for: give a time, an advisory id, an upstream project id, or a package name")
-    (; advisories, explicit) = considered(haystack; components)
+    (; named, advisories, explicit) = considered(haystack; components)
+    results = OrderedDict{String,Vector{Advisory}}(id => filter(adv -> publish_named(adv; filter_results), advs) for (id, advs) in named)
+    isempty(advisories) && return results
     @info "considered $(length(advisories)) advisories"
     filter_results && SecurityAdvisories.filter_relevant!(advisories)
     (; packages, projects) = SecurityAdvisories.search_targets(advisories)
@@ -127,7 +141,6 @@ function search(haystack; filter_results, components)
     isempty(skipped) || @info "skipping the searches with pending pull requests" skipped
     packages, projects = setdiff(packages, pending), setdiff(projects, pending)
     @info "searching" packages projects
-    results = OrderedDict{String,Vector{Advisory}}()
     for (fetch, search_relevant, names) in ((SecurityAdvisories.fetch_component_matches, SecurityAdvisories.search_component, projects),
                                            (SecurityAdvisories.fetch_package_matches, SecurityAdvisories.search_package, packages))
         for name in names

@@ -1,11 +1,12 @@
 name: Search for upstream advisories
 
 # Search the upstream databases (GHSA, NVD, and EUVD) for advisories and open a pull request
-# per search with findings. The haystack lists what to consider — advisories, upstream
-# projects, packages, or the changes after a time — and each considered advisory is fleshed
-# out by the search that owns it: a package search for those against a Julia package itself,
-# or a component search for those against an upstream project, naming every package that
-# bundles it. The scheduled runs consider the changes since the last scheduled run.
+# per search with findings. An advisory named in the haystack is published by itself. The
+# haystack's other items list what to consider — upstream projects, packages, or the changes
+# after a time — and each considered advisory is fleshed out by the search that owns it: a
+# package search for those against a Julia package itself, or a component search for those
+# against an upstream project, naming every package that bundles it. The scheduled runs
+# consider the changes since the last scheduled run.
 
 on:
   schedule:
@@ -15,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       haystack:
-        description: 'Comma-separated advisory IDs, upstream project ids (like repology.org/project/curl), package names, or times to consider changes after (like 2026-08-01 or 3 days ago)'
+        description: 'Comma-separated advisory IDs (each published by itself), upstream project ids (like repology.org/project/curl), package names, or times to consider changes after (like 2026-08-01 or 3 days ago)'
         type: string
         default: ''
       filter:

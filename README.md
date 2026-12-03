@@ -75,12 +75,13 @@ In addition to the scheduled searches, NVD, EUVD, and GitHub all support fetchin
 
 GitHub Actions enable the automatic search and import of advisories from other databases (GHSA, NVD and EUVD)
 and will open pull requests suggesting the inclusion of these new advisories. A search considers a set of advisories
-— those that changed after a time, those against an upstream project, those against a package, or a given advisory —
+— those that changed after a time, those against an upstream project, or those against a package —
 and fleshes each out by the search that owns it: a package search for advisories against a Julia package itself, or
 a component search for those against an upstream project (like `repology.org/project/curl`), naming every package
 that bundles it, with one pull request per search with findings. Twice a day, a scheduled search considers the
 changes since the last run: the changed upstream advisories and the packages registered since then. A search can
-also be triggered manually (for now, ask a maintainer to do so) for any comma-separated list of the above.
+also be triggered manually (for now, ask a maintainer to do so) for any comma-separated list of the above, or for an
+advisory ID, which is imported by itself in its own pull request.
 
 ## References
 
