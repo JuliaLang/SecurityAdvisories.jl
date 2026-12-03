@@ -3933,3 +3933,19 @@ reason = "glibc 2.33 predates the affected syslog implementation; the JLL's Debi
 aliases = ["GHSA-h9fw-9v74-m2cr", "EUVD-2026-126032"]
 packages = ["CyrusSASL_jll"]
 reason = "Affects the optional SRP server mechanism. SRP is off by default, no CyrusSASL_jll build passes --enable-srp, and no registered artifact ships the SRP plugin. Reviewed in #772."
+
+[CVE-2022-24767]
+packages = ["Git_jll"]
+reason = "Affects the Git for Windows uninstaller; Git_jll unpacks the portable Git-*-{32,64}-bit.tar.bz2 archive and never ships the installer or uninstaller. Reviewed in #784."
+
+[CVE-2022-31012]
+packages = ["Git_jll"]
+reason = "Affects the Git for Windows installer during a fresh install; Git_jll unpacks the portable Git-*-{32,64}-bit.tar.bz2 archive and never ships or runs the installer. Reviewed in #784."
+
+[CVE-2023-22743]
+packages = ["Git_jll"]
+reason = "Affects the Git for Windows installer executable (DLL side-loading next to the installer); Git_jll unpacks the portable Git-*-{32,64}-bit.tar.bz2 archive and never ships or runs the installer. Reviewed in #784."
+
+[CVE-2023-29012]
+packages = ["Git_jll"]
+reason = "Affects Git CMD (git-cmd.exe) prior to Git for Windows 2.40.1; all Git_jll releases prior to 2.40.1 (2.23.0+0 through 2.36.1+2) copied only mingw{32,64}/* from the archive and did not ship git-cmd.exe. Reviewed in #784."
