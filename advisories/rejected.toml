@@ -3973,3 +3973,8 @@ reason = "Affects Git CMD (git-cmd.exe) prior to Git for Windows 2.40.1; all Git
 [CVE-2018-19591]
 packages = ["GCCBootstrap_jll", "Glibc_jll"]
 reason = "The if_nametoindex descriptor leak was introduced after glibc 2.19 and fixed in glibc 2.29. Neither JLL ships a glibc version in that interval."
+
+[CVE-2019-3016]
+aliases = ["GHSA-g7mw-cr59-r458", "EUVD-2019-12655"]
+packages = ["LinuxKernelHeaders_jll"]
+reason = "Affects the Linux kernel's KVM paravirtualized TLB flush implementation. LinuxKernelHeaders_jll ships only userspace API headers, not the kernel or its KVM implementation. Reviewed in #822."
