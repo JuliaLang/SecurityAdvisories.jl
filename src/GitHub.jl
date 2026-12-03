@@ -207,8 +207,9 @@ end
 function fetch_package_advisories(pkg)
     # First look up the pkg's GitHub repository from the registry
     repos = SecurityAdvisories.registry_repositories()
-    uuid = only(SecurityAdvisories.uuids_from_name(pkg))
-    isnothing(uuid) && error("Package $pkg not found in registry")
+    uuids = SecurityAdvisories.uuids_from_name(pkg)
+    length(uuids) == 1 || error("Package $pkg has $(length(uuids)) entries in the registry; it may need an update")
+    uuid = only(uuids)
     repo = get(repos, uuid, nothing)
     isnothing(repo) && error("No repository found for package $pkg with UUID $uuid")
     m = match(r"^https://github.com/([^/]+)/([^/]+)$", repo)

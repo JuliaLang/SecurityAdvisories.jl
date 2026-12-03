@@ -59,8 +59,9 @@ jobs:
         save-always: false
 
     - name: Install Julia dependencies
+      # The newest registrations are among the packages searched, so update a cached registry
       run: |
-        julia --project=. -e 'using Pkg; Pkg.instantiate()'
+        julia --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.Registry.update("General")'
 
     - name: Search and commit the findings to branches
       id: search
