@@ -1,0 +1,107 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2284",
+    "modified": "2026-12-03T14:19:51.968Z",
+    "published": "2026-12-03T14:19:51.968Z",
+    "upstream": [
+        "CVE-2026-129480",
+        "GHSA-3ch3-4xc5-mvqr",
+        "EUVD-2026-126027"
+    ],
+    "summary": "Assimp through 6.0.6 contains a heap out-of-bounds read vulnerability in MD2Importer:...",
+    "details": "Assimp through 6.0.6 contains a heap out-of-bounds read vulnerability in MD2Importer::InternReadFile that allows attackers to read past the file buffer via an unvalidated stored frameSize header field. Attackers can supply a crafted .md2 file loaded with a non-zero keyframe selected to crash the application or leak adjacent heap memory into the imported mesh.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:H",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:P/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "assimp_jll",
+                "purl": "pkg:julia/assimp_jll?uuid=54ae6823-98c6-5a7c-8365-5a43b909f91f"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-3ch3-4xc5-mvqr"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/assimp/assimp/blob/v6.0.6/code/AssetLib/MD2/MD2Loader.cpp#L262-L276"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/assimp/assimp/issues/6932"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/assimp/assimp/pull/7028"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129480"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/assimp-through-6.0.6-heap-out-of-bounds-read-via-md2-importer-framesize"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-129480",
+                "imported": "2026-12-03T05:33:52.252Z",
+                "modified": "2026-11-16T19:17:43.140Z",
+                "published": "2026-11-15T14:17:27.227Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-129480",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129480",
+                "database_specific": {
+                    "status": "Received"
+                }
+            },
+            {
+                "id": "GHSA-3ch3-4xc5-mvqr",
+                "imported": "2026-12-03T05:35:34.871Z",
+                "modified": "2026-11-15T15:30:48Z",
+                "published": "2026-11-15T15:30:41Z",
+                "url": "https://api.github.com/advisories/GHSA-3ch3-4xc5-mvqr",
+                "html_url": "https://github.com/advisories/GHSA-3ch3-4xc5-mvqr"
+            },
+            {
+                "id": "EUVD-2026-126027",
+                "imported": "2026-12-03T05:33:46.038Z",
+                "modified": "2026-11-16T18:32:20Z",
+                "published": "2026-11-15T13:12:08Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-126027",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-126027",
+                "affected": {
+                    "assimp:Assimp": [
+                        "0 ≤6.0.6"
+                    ]
+                }
+            }
+        ]
+    }
+}

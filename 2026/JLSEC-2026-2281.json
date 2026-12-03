@@ -1,0 +1,107 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2281",
+    "modified": "2026-12-03T14:19:51.968Z",
+    "published": "2026-12-03T14:19:51.968Z",
+    "upstream": [
+        "CVE-2026-129477",
+        "GHSA-xqmq-hm32-g484",
+        "EUVD-2026-126030"
+    ],
+    "summary": "Assimp through 6.0.6 contains a path traversal vulnerability in the glTF and glTF2 importers that...",
+    "details": "Assimp through 6.0.6 contains a path traversal vulnerability in the glTF and glTF2 importers that allows attackers to read local files via crafted buffers[].uri values. Attackers can supply glTF models with '..' segments or absolute paths in buffer URIs to load files like `/etc/passwd` into imported mesh vertex data.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:N/A:N",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:N/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "assimp_jll",
+                "purl": "pkg:julia/assimp_jll?uuid=54ae6823-98c6-5a7c-8365-5a43b909f91f"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-xqmq-hm32-g484"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/assimp/assimp/blob/v6.0.6/code/AssetLib/glTF2/glTF2Asset.inl#L608-L612"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/assimp/assimp/issues/6933"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/assimp/assimp/pull/7027"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129477"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/assimp-through-6.0.6-path-traversal-via-gltf-external-buffer-uris"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-129477",
+                "imported": "2026-12-03T05:35:15.304Z",
+                "modified": "2026-11-16T21:17:27.177Z",
+                "published": "2026-11-15T14:17:26.777Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-129477",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-129477",
+                "database_specific": {
+                    "status": "Received"
+                }
+            },
+            {
+                "id": "GHSA-xqmq-hm32-g484",
+                "imported": "2026-12-03T05:34:24.802Z",
+                "modified": "2026-11-15T15:30:47Z",
+                "published": "2026-11-15T15:30:41Z",
+                "url": "https://api.github.com/advisories/GHSA-xqmq-hm32-g484",
+                "html_url": "https://github.com/advisories/GHSA-xqmq-hm32-g484"
+            },
+            {
+                "id": "EUVD-2026-126030",
+                "imported": "2026-12-03T05:33:46.038Z",
+                "modified": "2026-11-16T20:28:25Z",
+                "published": "2026-11-15T13:12:10Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-126030",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-126030",
+                "affected": {
+                    "assimp:Assimp": [
+                        "0 ≤6.0.6"
+                    ]
+                }
+            }
+        ]
+    }
+}

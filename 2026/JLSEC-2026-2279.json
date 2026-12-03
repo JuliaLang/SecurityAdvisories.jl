@@ -1,0 +1,111 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2279",
+    "modified": "2026-12-03T14:19:51.968Z",
+    "published": "2026-12-03T14:19:51.968Z",
+    "upstream": [
+        "CVE-2026-111129",
+        "GHSA-qvgc-x897-c3w7",
+        "EUVD-2026-102360"
+    ],
+    "summary": "Open Asset Import Library (assimp) through 6.0.5 contains a NULL pointer dereference...",
+    "details": "Open Asset Import Library (assimp) through 6.0.5 contains a NULL pointer dereference vulnerability in the Ogre3D binary mesh importer's OgreBinarySerializer::ReadAnimationKeyFrames() handling of unvalidated animation track targets. Attackers can supply a crafted .mesh file with a morph animation track targeting a missing submesh or absent shared geometry to crash the host process.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "assimp_jll",
+                "purl": "pkg:julia/assimp_jll?uuid=54ae6823-98c6-5a7c-8365-5a43b909f91f"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-qvgc-x897-c3w7"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/assimp/assimp"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/assimp/assimp/blob/392a658f9c271be965271f45e7521a1b80ea4392/code/AssetLib/Ogre/OgreBinarySerializer.cpp#L688-L704"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/assimp/assimp/blob/392a658f9c271be965271f45e7521a1b80ea4392/code/AssetLib/Ogre/OgreStructs.cpp#L839-L846"
+        },
+        {
+            "type": "WEB",
+            "url": "https://hackmd.io/@haind-pwn/assimp-ogre-mesh-bone-submesh-null-deref"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111129"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/assimp-through-6.0.5-null-pointer-dereference-via-ogre-animation-track"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-111129",
+                "imported": "2026-12-03T05:35:40.896Z",
+                "modified": "2026-10-26T15:16:36.940Z",
+                "published": "2026-10-15T19:17:26.370Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-111129",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111129",
+                "database_specific": {
+                    "status": "Deferred"
+                }
+            },
+            {
+                "id": "GHSA-qvgc-x897-c3w7",
+                "imported": "2026-12-03T05:34:05.945Z",
+                "modified": "2026-10-15T21:36:11Z",
+                "published": "2026-10-15T21:36:03Z",
+                "url": "https://api.github.com/advisories/GHSA-qvgc-x897-c3w7",
+                "html_url": "https://github.com/advisories/GHSA-qvgc-x897-c3w7"
+            },
+            {
+                "id": "EUVD-2026-102360",
+                "imported": "2026-12-03T05:33:46.039Z",
+                "modified": "2026-10-26T14:09:58Z",
+                "published": "2026-10-15T18:57:25Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-102360",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-102360",
+                "affected": {
+                    "assimp:Assimp": [
+                        "0 ≤6.0.5"
+                    ]
+                }
+            }
+        ]
+    }
+}

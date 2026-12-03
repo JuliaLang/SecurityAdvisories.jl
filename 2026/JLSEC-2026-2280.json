@@ -1,0 +1,115 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2280",
+    "modified": "2026-12-03T14:19:51.968Z",
+    "published": "2026-12-03T14:19:51.968Z",
+    "upstream": [
+        "CVE-2026-117608",
+        "GHSA-jr35-9ffc-pmf8",
+        "EUVD-2026-111543"
+    ],
+    "summary": "Assimp through 6.0.5 contains an integer overflow vulnerability in MD2Importer::ValidateHeader()...",
+    "details": "Assimp through 6.0.5 contains an integer overflow vulnerability in MD2Importer::ValidateHeader() that allows attackers to bypass frame table bounds checks using crafted header fields. Attackers can supply a malicious .md2 file whose numFrames and numVertices values wrap the 32-bit size check, causing heap out-of-bounds reads that crash applications or expose adjacent heap memory.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:N/A:H",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:L/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "assimp_jll",
+                "purl": "pkg:julia/assimp_jll?uuid=54ae6823-98c6-5a7c-8365-5a43b909f91f"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-jr35-9ffc-pmf8"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/assimp/assimp"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/assimp/assimp/blob/v6.0.5/code/AssetLib/MD2/MD2Loader.cpp#L171-L176"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/assimp/assimp/commit/7dbc85d9218fae017d4fad70269e7569f7b0c870"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/assimp/assimp/issues/6929"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/assimp/assimp/pull/6963"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-117608"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/assimp-through-6.0.5-heap-out-of-bounds-read-via-md2-importer-integer-overflow"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-117608",
+                "imported": "2026-12-03T05:34:01.923Z",
+                "modified": "2026-11-03T13:17:20.777Z",
+                "published": "2026-10-28T03:17:12.450Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-117608",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-117608",
+                "database_specific": {
+                    "status": "Deferred"
+                }
+            },
+            {
+                "id": "GHSA-jr35-9ffc-pmf8",
+                "imported": "2026-12-03T05:33:59.077Z",
+                "modified": "2026-10-28T03:31:57Z",
+                "published": "2026-10-28T03:31:50Z",
+                "url": "https://api.github.com/advisories/GHSA-jr35-9ffc-pmf8",
+                "html_url": "https://github.com/advisories/GHSA-jr35-9ffc-pmf8"
+            },
+            {
+                "id": "EUVD-2026-111543",
+                "imported": "2026-12-03T05:33:46.039Z",
+                "modified": "2026-11-03T12:39:39Z",
+                "published": "2026-10-28T02:03:17Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-111543",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-111543",
+                "affected": {
+                    "assimp:Assimp": [
+                        "0 ≤6.0.5"
+                    ]
+                }
+            }
+        ]
+    }
+}

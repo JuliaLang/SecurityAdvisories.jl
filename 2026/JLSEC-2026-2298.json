@@ -1,0 +1,103 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2298",
+    "modified": "2026-12-03T14:19:51.968Z",
+    "published": "2026-12-03T14:19:51.968Z",
+    "upstream": [
+        "CVE-2026-136172",
+        "GHSA-pf3x-wfmq-pfq8",
+        "EUVD-2026-134134"
+    ],
+    "summary": "Assimp through 6.0.6 contains a heap out-of-bounds write vulnerability in the OBJ exporter that...",
+    "details": "Assimp through 6.0.6 contains a heap out-of-bounds write vulnerability in the OBJ exporter that allows attackers to corrupt memory via NaN vertex components breaking comparator ordering. Attackers can supply a crafted PLY file with NaN texture coordinates or vertex colors that, when exported to OBJ in libc++ builds, writes file-controlled data past a heap buffer and crashes the application.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:H",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "assimp_jll",
+                "purl": "pkg:julia/assimp_jll?uuid=54ae6823-98c6-5a7c-8365-5a43b909f91f"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-pf3x-wfmq-pfq8"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/assimp/assimp/blob/v6.0.6/code/AssetLib/Obj/ObjExporter.h#L122-L181"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/assimp/assimp/pull/7095"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136172"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/assimp-through-6.0.6-heap-out-of-bounds-write-via-nan-data-in-obj-exporter"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-136172",
+                "imported": "2026-12-03T05:35:21.639Z",
+                "modified": "2026-11-24T20:19:22.770Z",
+                "published": "2026-11-24T15:17:36.453Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-136172",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136172",
+                "database_specific": {
+                    "status": "Awaiting Analysis"
+                }
+            },
+            {
+                "id": "GHSA-pf3x-wfmq-pfq8",
+                "imported": "2026-12-03T05:35:38.797Z",
+                "modified": "2026-11-24T15:32:16Z",
+                "published": "2026-11-24T15:32:15Z",
+                "url": "https://api.github.com/advisories/GHSA-pf3x-wfmq-pfq8",
+                "html_url": "https://github.com/advisories/GHSA-pf3x-wfmq-pfq8"
+            },
+            {
+                "id": "EUVD-2026-134134",
+                "imported": "2026-12-03T05:33:46.037Z",
+                "modified": "2026-11-24T16:04:24Z",
+                "published": "2026-11-24T14:33:06Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-134134",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-134134",
+                "affected": {
+                    "assimp:Assimp": [
+                        "0 ≤6.0.6"
+                    ]
+                }
+            }
+        ]
+    }
+}

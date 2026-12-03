@@ -1,0 +1,103 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2290",
+    "modified": "2026-12-03T14:19:51.968Z",
+    "published": "2026-12-03T14:19:51.968Z",
+    "upstream": [
+        "CVE-2026-134863",
+        "GHSA-mqc5-g8qw-p67h",
+        "EUVD-2026-132818"
+    ],
+    "summary": "Assimp through 6.0.6 contains an invalid pointer dereference vulnerability in glTFImporter:...",
+    "details": "Assimp through 6.0.6 contains an invalid pointer dereference vulnerability in glTFImporter::ImportEmbeddedTextures that derives the texture format hint without checking the strchr result. Attackers can supply a crafted glTF 1.0 file with an embedded image mime type lacking a slash to crash the importing application.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "assimp_jll",
+                "purl": "pkg:julia/assimp_jll?uuid=54ae6823-98c6-5a7c-8365-5a43b909f91f"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-mqc5-g8qw-p67h"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/assimp/assimp/blob/v6.0.6/code/AssetLib/glTF/glTFImporter.cpp#L683"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/assimp/assimp/pull/7081"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134863"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/assimp-through-6.0.6-invalid-pointer-dereference-via-gltf-1.0-embedded-image"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-134863",
+                "imported": "2026-12-03T05:33:48.826Z",
+                "modified": "2026-11-28T03:17:03.687Z",
+                "published": "2026-11-22T22:17:41.290Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-134863",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-134863",
+                "database_specific": {
+                    "status": "Awaiting Analysis"
+                }
+            },
+            {
+                "id": "GHSA-mqc5-g8qw-p67h",
+                "imported": "2026-12-03T05:35:38.438Z",
+                "modified": "2026-11-23T00:30:29Z",
+                "published": "2026-11-23T00:30:28Z",
+                "url": "https://api.github.com/advisories/GHSA-mqc5-g8qw-p67h",
+                "html_url": "https://github.com/advisories/GHSA-mqc5-g8qw-p67h"
+            },
+            {
+                "id": "EUVD-2026-132818",
+                "imported": "2026-12-03T05:33:46.037Z",
+                "modified": "2026-11-28T02:19:51Z",
+                "published": "2026-11-22T21:21:21Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-132818",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-132818",
+                "affected": {
+                    "assimp:Assimp": [
+                        "0 ≤6.0.6"
+                    ]
+                }
+            }
+        ]
+    }
+}

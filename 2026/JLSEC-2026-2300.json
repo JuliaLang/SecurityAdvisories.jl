@@ -1,0 +1,111 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2300",
+    "modified": "2026-12-03T14:19:51.968Z",
+    "published": "2026-12-03T14:19:51.968Z",
+    "upstream": [
+        "CVE-2026-136198",
+        "GHSA-42xc-258c-8559",
+        "EUVD-2026-134218"
+    ],
+    "summary": "Assimp 6.0.0 through 6.0.6 contains an invalid mesh reference vulnerability in glTF2Exporter:...",
+    "details": "Assimp 6.0.0 through 6.0.6 contains an invalid mesh reference vulnerability in glTF2Exporter::ExportMeshes that causes out-of-bounds access when meshes without faces are skipped during export. Attackers can supply a PLY point cloud or degenerate glTF 2.0 `TRIANGLE_STRIP` model exported to gltf2 or glb2 to crash the application or trigger out-of-bounds memory reads and writes.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:L/I:L/A:H",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:L/VI:L/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "6.0.4+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "assimp_jll",
+                "purl": "pkg:julia/assimp_jll?uuid=54ae6823-98c6-5a7c-8365-5a43b909f91f"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-42xc-258c-8559"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/assimp/assimp/blob/v6.0.6/code/AssetLib/glTF2/glTF2Exporter.cpp#L1215-L1219"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/assimp/assimp/blob/v6.0.6/code/AssetLib/glTF2/glTF2Exporter.cpp#L1486-L1505"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/assimp/assimp/blob/v6.0.6/code/AssetLib/glTF2/glTF2Exporter.cpp#L1553"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/assimp/assimp/issues/7059"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136198"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/assimp-6.0.0-through-6.0.6-out-of-bounds-access-via-gltf2exporter-exportmeshes"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-136198",
+                "imported": "2026-12-03T05:35:12.181Z",
+                "modified": "2026-11-30T19:17:52.317Z",
+                "published": "2026-11-24T17:18:48.620Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-136198",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-136198",
+                "database_specific": {
+                    "status": "Awaiting Analysis"
+                }
+            },
+            {
+                "id": "GHSA-42xc-258c-8559",
+                "imported": "2026-12-03T05:34:05.346Z",
+                "modified": "2026-11-24T18:30:58Z",
+                "published": "2026-11-24T18:30:54Z",
+                "url": "https://api.github.com/advisories/GHSA-42xc-258c-8559",
+                "html_url": "https://github.com/advisories/GHSA-42xc-258c-8559"
+            },
+            {
+                "id": "EUVD-2026-134218",
+                "imported": "2026-12-03T05:33:46.036Z",
+                "modified": "2026-11-30T18:52:43Z",
+                "published": "2026-11-24T17:05:05Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-134218",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-134218",
+                "affected": {
+                    "assimp:Assimp": [
+                        "6.0.0 ≤6.0.6"
+                    ]
+                }
+            }
+        ]
+    }
+}
