@@ -368,6 +368,43 @@ function drop_overridden_affected!(updates::Advisory, overridden)
 end
 
 """
+    stale_override_packages(advisory; last_registered=package_last_registered)
+
+The packages whose new versions make `advisory`'s `jlsec_overridden_affected` stale, sorted.
+
+Overriding an upstream claim is a decision about both that claim and the package versions
+registered at the time; replacing a bounded range with `*`, for example, says that every
+version that exists is affected. The advisory's `modified` timestamp records when that decision
+was last made or confirmed, since every change to an advisory is reviewed before it's committed.
+So once a package that the override governs — one in the advisory's `affected` or one that an
+overridden claim maps to — has a version registered after `modified`, the decision no longer
+covers every version and must be made again.
+
+`last_registered(pkg)` returns the date of `pkg`'s latest registration, or `nothing` if unknown.
+"""
+function stale_override_packages(a::Advisory; last_registered=package_last_registered)
+    isempty(a.jlsec_overridden_affected) && return String[]
+    governed = union((entry.pkg for entry in something(a.affected, PackageVulnerability[])),
+        (pkg for vp in keys(a.jlsec_overridden_affected) for pkg in packages_with_upstream_component(vp)))
+    return sort!(filter(governed) do pkg
+        registered = last_registered(pkg)
+        !isnothing(registered) && registered > a.modified
+    end)
+end
+
+"""
+    active_overridden_affected(advisory; last_registered=package_last_registered)
+
+The `jlsec_overridden_affected` of an existing `advisory` that still apply: all of them, or none
+once they're stale (see [`stale_override_packages`](@ref)). Stale overrides no longer hide their
+upstream claims, so those claims are considered anew and proposed for review.
+"""
+function active_overridden_affected(a::Advisory; last_registered=package_last_registered)
+    isempty(stale_override_packages(a; last_registered)) && return a.jlsec_overridden_affected
+    return empty(a.jlsec_overridden_affected)
+end
+
+"""
     update(original::Advisory, updates::Advisory)
 
 Given an `original` advisory and some `updates`, return a new advisory with the original ID
@@ -428,8 +465,10 @@ end
 Take two advisories and combine their information, preferring the first argument when it is unclear which is better
 """
 function combine(a::Advisory, b::Advisory)
-    # Upstream claims that were overridden in `a` shouldn't alter its reviewed ranges
-    isempty(a.jlsec_overridden_affected) || (b = drop_overridden_affected!(deepcopy(b), a.jlsec_overridden_affected))
+    # Upstream claims that were overridden in `a` shouldn't alter its reviewed ranges, unless
+    # newer package versions have made those overrides stale; then they're dropped altogether
+    overridden = active_overridden_affected(a)
+    isempty(overridden) || (b = drop_overridden_affected!(deepcopy(b), overridden))
     known_to_be_upstream = false
     if isempty(intersect(a.aliases, b.aliases)) && isempty(intersect(a.upstream, b.upstream))
         if !isempty(intersect(union(a.aliases, a.upstream), union(b.aliases, b.upstream)))
@@ -492,7 +531,7 @@ function combine(a::Advisory, b::Advisory)
         end,
         references = union(a.references, b.references),
         credits = union(a.credits, b.credits),
-        jlsec_overridden_affected = merge(b.jlsec_overridden_affected, a.jlsec_overridden_affected),
+        jlsec_overridden_affected = merge(b.jlsec_overridden_affected, overridden),
         jlsec_sources = sources,
     )
 end

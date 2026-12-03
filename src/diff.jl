@@ -440,8 +440,9 @@ meta_url(pkg) = string("https://github.com/JuliaRegistries/GeneralMetadata.jl/bl
     changed_advisories(spec; dir=pwd())
 
 Parse the advisory files that changed across the `git diff`-style revision `spec`,
-returning `(; advisory, old, status)` entries with the parsed new `Advisory`, the prior
-revision's TOML frontmatter (or `nothing` for new advisories), and the git status letter.
+returning `(; advisory, old, old_advisory, status)` entries with the parsed new `Advisory`, the
+prior revision's TOML frontmatter and parsed `Advisory` (or `nothing` for new or unparseable
+advisories), and the git status letter.
 """
 function changed_advisories(spec; dir=pwd())
     contents, _ = changed_advisory_contents(spec; dir)
@@ -455,9 +456,33 @@ function changed_advisories(spec; dir=pwd())
             continue
         end
         old = oldc === nothing ? nothing : first(parse_frontmatter(oldc))
-        push!(changed, (; advisory, old, status=st))
+        old_advisory = oldc === nothing ? nothing : tryparse(Advisory, oldc)
+        push!(changed, (; advisory, old, old_advisory, status=st))
     end
     return changed
+end
+
+"""
+    print_stale_overrides(io, changed; last_registered=package_last_registered)
+
+Explain the `changed` advisories (from [`changed_advisories`](@ref)) whose reviewed
+`jlsec_overridden_affected` were dropped because newer package versions made them stale (see
+[`stale_override_packages`](@ref)), so that their returning upstream claims aren't mistaken
+for regressions.
+"""
+function print_stale_overrides(io, changed; last_registered=package_last_registered)
+    stale = [(c.advisory.id, pkgs) for c in changed
+        if !isnothing(c.old_advisory) && isempty(c.advisory.jlsec_overridden_affected)
+        for pkgs in (stale_override_packages(c.old_advisory; last_registered),) if !isempty(pkgs)]
+    isempty(stale) && return
+    println(io, "### ⚠ $(length(stale)) reviewed override$(length(stale) == 1 ? " was" : "s were") dropped after new package releases")
+    println(io, "These advisories overrode upstream claims about affected versions, but packages they govern have had versions ",
+        "registered since the advisory was last reviewed, so the overridden claims are proposed again. ",
+        "Check the new versions: if the override still holds, restore its `jlsec_overridden_affected` and reviewed ranges.\n")
+    for (id, pkgs) in stale
+        println(io, "- ", mdcode(id), ": ", join((string("**", pkg, "** (last registered ", Dates.format(last_registered(pkg), "yyyy-mm-dd"), ")") for pkg in pkgs), ", "))
+    end
+    println(io)
 end
 
 # The advisory's earliest source publication (or modification) date, or its own
@@ -541,6 +566,8 @@ function search_pr_message(spec; dir=pwd(), haystack=nothing, branch=nothing)
             println(io, "### ⚠ There are $unbounded advisories with unbounded vulnerabilities")
             println(io, "The publication of unbounded advisories is significantly more impactful and, if at all possible, should be addressed in the packages directly")
         end
+
+        print_stale_overrides(io, changed)
 
         direct    = filter(is_direct, results)
         upstreams = filter(!is_direct, results)
