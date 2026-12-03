@@ -3806,17 +3806,45 @@ packages = ["GCCBootstrap_jll"]
 reason = "Requires x86-64 glibc 2.23 or later; the shipped x86-64 glibc sysroots use 2.19 or 2.17."
 
 [CVE-2021-38604]
-packages = ["GCCBootstrap_jll"]
-reason = "The glibc 2.17 and 2.19 sysroots predate the regression, and the glibc 2.35 sysroot includes the upstream fix."
+packages = ["DebianGlibc_jll", "GCCBootstrap_jll"]
+reason = "The GCCBootstrap glibc 2.17 and 2.19 sysroots predate the mq_notify regression, and the 2.35 sysroot includes the upstream fix. DebianGlibc applies the fix in the Debian 2.33-7 git-updates.diff; its 2.38 build postdates the fix."
 
 [CVE-2023-5156]
-packages = ["GCCBootstrap_jll"]
-reason = "The glibc 2.17 and 2.19 sysroots predate the regression, and the glibc 2.35 sysroot does not include the change that introduced it."
+packages = ["DebianGlibc_jll", "GCCBootstrap_jll", "Glibc_jll"]
+reason = "This getaddrinfo leak was introduced by the CVE-2023-4806 stable-branch backports. The Glibc and GCCBootstrap release-tarball builds predate those backports. DebianGlibc 2.33 does not apply the introducing change, and the Debian 2.38-6 git-updates.diff includes both the introducing change and its fix."
 
 [CVE-2026-3904]
 aliases = ["GHSA-3584-5r39-4gm3", "EUVD-2026-11160"]
 packages = ["GCCBootstrap_jll"]
 reason = "Affects the x86-64 SSE2 implementation in glibc 2.35 and later; the only shipped glibc 2.35 sysroot is for riscv64."
+
+[CVE-2021-27645]
+packages = ["DebianGlibc_jll"]
+reason = "The Debian 2.33-7 git-updates.diff applied by the JLL fixes the nscd netgroup-cache double-free; glibc 2.38 already includes the fix."
+
+[CVE-2021-33574]
+packages = ["DebianGlibc_jll"]
+reason = "The Debian 2.33-7 git-updates.diff applied by the JLL fixes the mq_notify thread-attribute use-after-free; glibc 2.38 already includes the fix."
+
+[CVE-2021-3998]
+packages = ["DebianGlibc_jll"]
+reason = "The Debian 2.33-7 git-updates.diff applied by the JLL fixes the long-path realpath regression; glibc 2.38 already includes the fix."
+
+[CVE-2023-4527]
+packages = ["DebianGlibc_jll"]
+reason = "glibc 2.33 predates the no-AAAA resolver regression; the JLL's Debian 2.38-6 git-updates.diff applies the fix."
+
+[CVE-2023-6246]
+packages = ["DebianGlibc_jll"]
+reason = "glibc 2.33 predates the affected syslog implementation; the JLL's Debian 2.38-6 git-updates.diff applies the fix."
+
+[CVE-2023-6779]
+packages = ["DebianGlibc_jll"]
+reason = "glibc 2.33 predates the affected syslog implementation; the JLL's Debian 2.38-6 git-updates.diff applies the fix."
+
+[CVE-2023-6780]
+packages = ["DebianGlibc_jll"]
+reason = "glibc 2.33 predates the affected syslog implementation; the JLL's Debian 2.38-6 git-updates.diff applies the fix."
 
 [CVE-2026-129483]
 aliases = ["GHSA-h9fw-9v74-m2cr", "EUVD-2026-126032"]
