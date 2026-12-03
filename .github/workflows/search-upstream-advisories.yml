@@ -118,18 +118,20 @@ jobs:
         failed=()
         # Each branch is independent: report a failure and carry on with the rest
         publish() {
-          local result=$1 branch title url
+          local result=$1 branch title pr number url
           branch=$(jq -r '.branch' <<< "$result")
           title=$(jq -r '.title' <<< "$result")
           jq -r '.body' <<< "$result" > "$RUNNER_TEMP/body.md"
           git push -q -f fork "refs/heads/$branch:refs/heads/$branch" || return 1
           # `gh pr list --head` cannot filter by the fork's owner, but the REST API can
-          url=$(gh api -X GET "repos/$GITHUB_REPOSITORY/pulls" -f head="jlsec-bot:$branch" -f state=open --jq '.[0].html_url // empty') || return 1
-          if [[ -z "$url" ]]; then
+          pr=$(gh api -X GET "repos/$GITHUB_REPOSITORY/pulls" -f head="jlsec-bot:$branch" -f state=open --jq '.[0] | select(.) | "\(.number) \(.html_url)"') || return 1
+          read -r number url <<< "$pr"
+          if [[ -z "$number" ]]; then
             url=$(gh pr create --repo "$GITHUB_REPOSITORY" --head "jlsec-bot:$branch" --base main --draft --title "$title" --body-file "$RUNNER_TEMP/body.md") || return 1
             echo "Opened $url for $branch"
           else
-            gh pr edit --repo "$GITHUB_REPOSITORY" "$url" --title "$title" --body-file "$RUNNER_TEMP/body.md" || return 1
+            # Through REST, since `gh pr edit` uses GraphQL queries that need the read:org scope
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/pulls/$number" -f title="$title" -F body=@"$RUNNER_TEMP/body.md" --silent || return 1
             echo "Updated $url for $branch"
           fi
           # Unbounded JLLs whose upstream fix version is known just need a new build;
