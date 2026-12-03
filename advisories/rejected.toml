@@ -3818,6 +3818,14 @@ aliases = ["GHSA-3584-5r39-4gm3", "EUVD-2026-11160"]
 packages = ["GCCBootstrap_jll"]
 reason = "Affects the x86-64 SSE2 implementation in glibc 2.35 and later; the only shipped glibc 2.35 sysroot is for riscv64."
 
+[CVE-2026-88035]
+packages = ["MongoC_jll"]
+reason = "Affects Cyrus SASL username canonicalization; MongoC_jll builds with ENABLE_SASL=OFF and does not ship the Cyrus SASL backend. Reviewed in #788."
+
+[CVE-2026-93393]
+packages = ["MongoC_jll"]
+reason = "Affects the Windows Secure Channel TLS backend; MongoC_jll builds with ENABLE_SSL=OPENSSL, including on Windows, and does not ship Secure Channel. Reviewed in #788."
+
 [CVE-2026-89102]
 aliases = ["GHSA-f972-pmrg-c63r", "EUVD-2026-87923"]
 packages = ["wolfSSL_jll"]
