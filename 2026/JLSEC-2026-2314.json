@@ -1,0 +1,107 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2314",
+    "modified": "2026-12-03T14:44:15.697Z",
+    "published": "2026-12-03T14:44:15.697Z",
+    "upstream": [
+        "CVE-2026-111272",
+        "GHSA-7w2h-vp67-rpcv",
+        "EUVD-2026-102527"
+    ],
+    "summary": "LibRaw through 0.22.2 contains a heap-based out-of-bounds read in LibRaw::parseNikonMakernote()...",
+    "details": "LibRaw through 0.22.2 contains a heap-based out-of-bounds read in LibRaw::parseNikonMakernote() that allows attackers to read past a short ShotInfo buffer. Attackers can supply a crafted Nikon NEF/TIFF with a 5-byte ShotInfo tag declaring version 243 to crash applications decoding the image.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "LibRaw_jll",
+                "purl": "pkg:julia/LibRaw_jll?uuid=d66ac3f3-933a-5ab8-8aa2-9e591b3c5af3"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/LibRaw/LibRaw"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/LibRaw/LibRaw/blob/b93f6e45c194f5df9b02a43b1af9a54b4f41f33f/src/metadata/nikon.cpp#L873-L967"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-7w2h-vp67-rpcv"
+        },
+        {
+            "type": "WEB",
+            "url": "https://hackmd.io/@haind-pwn/libraw-nikon-shotinfo-orientationoffset-oob-read"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111272"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/libraw-through-0.22.2-heap-out-of-bounds-read-via-parsenikonmakernote-shotinfo"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-111272",
+                "imported": "2026-12-03T07:45:16.363Z",
+                "modified": "2026-10-16T18:25:45.343Z",
+                "published": "2026-10-15T22:19:28.100Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-111272",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-111272",
+                "database_specific": {
+                    "status": "Deferred"
+                }
+            },
+            {
+                "id": "GHSA-7w2h-vp67-rpcv",
+                "imported": "2026-12-03T07:45:03.289Z",
+                "modified": "2026-10-16T00:32:01Z",
+                "published": "2026-10-16T00:31:54Z",
+                "url": "https://api.github.com/advisories/GHSA-7w2h-vp67-rpcv",
+                "html_url": "https://github.com/advisories/GHSA-7w2h-vp67-rpcv"
+            },
+            {
+                "id": "EUVD-2026-102527",
+                "imported": "2026-12-03T07:45:01.945Z",
+                "modified": "2026-10-16T17:09:25Z",
+                "published": "2026-10-15T21:43:19Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-102527",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-102527",
+                "affected": {
+                    "LibRaw:LibRaw": [
+                        "0 ≤0.22.2"
+                    ]
+                }
+            }
+        ]
+    }
+}

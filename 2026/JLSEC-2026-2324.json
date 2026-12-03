@@ -1,0 +1,93 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2324",
+    "modified": "2026-12-03T14:44:15.697Z",
+    "published": "2026-12-03T14:44:15.697Z",
+    "upstream": [
+        "CVE-2026-94282",
+        "GHSA-p77j-q345-2f8c",
+        "EUVD-2026-88168"
+    ],
+    "summary": "An out-of-bounds read in libXi's XI2 enter/leave/focus cookie conversion in libXi before 1.8.4...",
+    "details": "An out-of-bounds read in libXi's XI2 enter/leave/focus cookie conversion in libXi before 1.8.4 could be used by malicious X server to crash an attached X client.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:R/S:U/C:L/I:N/A:H",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "1.8.5+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Xorg_libXi_jll",
+                "purl": "pkg:julia/Xorg_libXi_jll?uuid=a51aa0fd-4e3c-5386-b890-e753decda492"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-p77j-q345-2f8c"
+        },
+        {
+            "type": "WEB",
+            "url": "https://gitlab.freedesktop.org/xorg/lib/libxi/-/merge_requests/23/diffs?commit_id=cecf160e9731fe01f3632f875f29ffcb598b052a"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94282"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-94282",
+                "imported": "2026-12-03T07:58:48.903Z",
+                "modified": "2026-09-30T13:17:26.123Z",
+                "published": "2026-09-28T09:17:08.003Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-94282",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-94282",
+                "database_specific": {
+                    "status": "Awaiting Analysis"
+                }
+            },
+            {
+                "id": "GHSA-p77j-q345-2f8c",
+                "imported": "2026-12-03T07:58:39.804Z",
+                "modified": "2026-09-28T09:30:40Z",
+                "published": "2026-09-28T09:30:31Z",
+                "url": "https://api.github.com/advisories/GHSA-p77j-q345-2f8c",
+                "html_url": "https://github.com/advisories/GHSA-p77j-q345-2f8c"
+            },
+            {
+                "id": "EUVD-2026-88168",
+                "imported": "2026-12-03T07:58:39.388Z",
+                "modified": "2026-09-30T12:41:41Z",
+                "published": "2026-09-28T08:18:13Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-88168",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-88168",
+                "affected": {
+                    "X.org:libXi": [
+                        "0 <1.8.4"
+                    ]
+                }
+            }
+        ]
+    }
+}

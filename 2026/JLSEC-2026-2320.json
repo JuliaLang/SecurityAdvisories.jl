@@ -1,0 +1,93 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2320",
+    "modified": "2026-12-03T14:44:15.697Z",
+    "published": "2026-12-03T14:44:15.697Z",
+    "upstream": [
+        "CVE-2026-93543",
+        "GHSA-r63g-v8rx-c2hg",
+        "EUVD-2026-86121"
+    ],
+    "summary": "An out-of-bounds read in libXi's XI2 class parser in libXi before 1.8.4 could be used by...",
+    "details": "An out-of-bounds read in libXi's XI2 class parser in libXi before 1.8.4 could be used by malicious X servers to crash an attached X client.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:C/C:N/I:N/A:H",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "1.8.5+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Xorg_libXi_jll",
+                "purl": "pkg:julia/Xorg_libXi_jll?uuid=a51aa0fd-4e3c-5386-b890-e753decda492"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-r63g-v8rx-c2hg"
+        },
+        {
+            "type": "WEB",
+            "url": "https://gitlab.freedesktop.org/xorg/lib/libxi/-/merge_requests/23/diffs?commit_id=e2089ab748828273f916bbffd4e65b506aa50fdc"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-93543"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-93543",
+                "imported": "2026-12-03T07:58:55.082Z",
+                "modified": "2026-09-24T21:00:46.893Z",
+                "published": "2026-09-24T17:17:10.307Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-93543",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-93543",
+                "database_specific": {
+                    "status": "Awaiting Analysis"
+                }
+            },
+            {
+                "id": "GHSA-r63g-v8rx-c2hg",
+                "imported": "2026-12-03T07:59:01.583Z",
+                "modified": "2026-09-24T18:31:36Z",
+                "published": "2026-09-24T18:31:28Z",
+                "url": "https://api.github.com/advisories/GHSA-r63g-v8rx-c2hg",
+                "html_url": "https://github.com/advisories/GHSA-r63g-v8rx-c2hg"
+            },
+            {
+                "id": "EUVD-2026-86121",
+                "imported": "2026-12-03T07:58:39.388Z",
+                "modified": "2026-09-24T17:17:07Z",
+                "published": "2026-09-24T16:09:51Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-86121",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-86121",
+                "affected": {
+                    "X.org:libXi": [
+                        "0 <1.8.4"
+                    ]
+                }
+            }
+        ]
+    }
+}
