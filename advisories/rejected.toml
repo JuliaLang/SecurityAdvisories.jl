@@ -3970,6 +3970,46 @@ reason = "Affects the Git for Windows installer executable (DLL side-loading nex
 packages = ["Git_jll"]
 reason = "Affects Git CMD (git-cmd.exe) prior to Git for Windows 2.40.1; all Git_jll releases prior to 2.40.1 (2.23.0+0 through 2.36.1+2) copied only mingw{32,64}/* from the archive and did not ship git-cmd.exe. Reviewed in #784."
 
+[CVE-2026-101003]
+aliases = ["GHSA-g7gm-388f-77vf","EUVD-2026-88089"]
+packages = ["Mongoose_jll"]
+reason = "Affects the standalone MQTT broker tutorial (tutorials/mqtt/mqtt-server/main.c). The JLL compiles the mongoose.c library, not the tutorial. Reviewed in #823."
+
+[CVE-2026-134171]
+aliases = ["GHSA-42pv-xhf8-w7pq","EUVD-2026-131887"]
+packages = ["Mongoose_jll"]
+reason = "Affects IPv6 checksum validation in rx_ip6() in the built-in TCP/IP stack. The JLL enables IPv6 starting with 7.21.0+0 but uses OS sockets and does not build MG_ENABLE_TCPIP. Reviewed in #823."
+
+[CVE-2026-141470]
+aliases = ["EUVD-2026-140702"]
+packages = ["Mongoose_jll"]
+reason = "Affects getpeer() in the built-in TCP/IP stack with both MG_ENABLE_TCPIP and MG_ENABLE_IPV6. The JLL uses OS sockets and never enables MG_ENABLE_TCPIP. Reviewed in #823."
+
+[CVE-2026-141511]
+aliases = ["EUVD-2026-140721"]
+packages = ["Mongoose_jll"]
+reason = "Affects mg_mqtt_next_topic() in the standalone MQTT broker tutorial. The JLL compiles the mongoose.c library, not tutorials/mqtt/mqtt-server/main.c. Reviewed in #823."
+
+[CVE-2026-63626]
+aliases = ["EUVD-2026-101599"]
+packages = ["Mongoose_jll"]
+reason = "Affects the built-in TCP/IP PPP/PPPoE IPv6CP implementation. The JLL uses OS sockets and does not build the MG_ENABLE_TCPIP-gated PPP code. Reviewed in #823."
+
+[CVE-2026-73251]
+aliases = ["EUVD-2026-63494"]
+packages = ["Mongoose_jll"]
+reason = "Affects built-in TLS CA-bundle verification introduced in upstream 7.22 and fixed in 7.23. No registered Mongoose_jll artifact ships 7.22; 7.21.0+0 predates the feature and both 7.23.x builds contain the fix. Reviewed in #823."
+
+[CVE-2026-73255]
+aliases = ["EUVD-2026-63499"]
+packages = ["Mongoose_jll"]
+reason = "Affects server-side includes in mg_ssi(). The JLL does not set MG_ENABLE_SSI, which defaults to disabled on its Unix and Windows targets. Reviewed in #823."
+
+[CVE-2026-73261]
+aliases = ["EUVD-2026-101598"]
+packages = ["Mongoose_jll"]
+reason = "Affects handle_opt() in the built-in TCP/IP stack. The JLL uses OS sockets and does not build MG_ENABLE_TCPIP. Reviewed in #823."
+
 [CVE-2018-19591]
 packages = ["GCCBootstrap_jll", "Glibc_jll"]
 reason = "The if_nametoindex descriptor leak was introduced after glibc 2.19 and fixed in glibc 2.29. Neither JLL ships a glibc version in that interval."
