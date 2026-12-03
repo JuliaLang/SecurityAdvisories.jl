@@ -1,7 +1,7 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-2240",
-    "modified": "2026-12-02T21:30:37.148Z",
+    "modified": "2026-12-03T20:53:07.766Z",
     "published": "2026-12-02T21:30:37.148Z",
     "upstream": [
         "CVE-2020-10029"
@@ -36,13 +36,29 @@
                 "name": "GCCBootstrap_jll",
                 "purl": "pkg:julia/GCCBootstrap_jll?uuid=7627cfbf-f290-59f7-b5e8-595c7b62b918"
             }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "2.34.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Glibc_jll",
+                "purl": "pkg:julia/Glibc_jll?uuid=452aa2e7-e185-58db-8ff9-d3c1fa4bc997"
+            }
         }
     ],
     "references": [
-        {
-            "type": "WEB",
-            "url": "http://lists.opensuse.org/opensuse-security-announce/2020-03/msg00033.html"
-        },
         {
             "type": "WEB",
             "url": "http://lists.opensuse.org/opensuse-security-announce/2020-03/msg00033.html"
@@ -61,19 +77,7 @@
         },
         {
             "type": "WEB",
-            "url": "https://lists.debian.org/debian-lts-announce/2022/10/msg00021.html"
-        },
-        {
-            "type": "WEB",
             "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/23N76M3EDP2GIW4GOIQRYTKRE7PPBRB2/"
-        },
-        {
-            "type": "WEB",
-            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/23N76M3EDP2GIW4GOIQRYTKRE7PPBRB2/"
-        },
-        {
-            "type": "WEB",
-            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/JZTFUD5VH2GU3YOXA2KBQSBIDZRDWNZ3/"
         },
         {
             "type": "WEB",
@@ -85,19 +89,7 @@
         },
         {
             "type": "WEB",
-            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/VU5JJGENOK7K4X5RYAA5PL647C6HD22E/"
-        },
-        {
-            "type": "WEB",
             "url": "https://security.gentoo.org/glsa/202006-04"
-        },
-        {
-            "type": "WEB",
-            "url": "https://security.gentoo.org/glsa/202006-04"
-        },
-        {
-            "type": "WEB",
-            "url": "https://security.netapp.com/advisory/ntap-20200327-0003/"
         },
         {
             "type": "WEB",
@@ -109,19 +101,7 @@
         },
         {
             "type": "WEB",
-            "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=25487"
-        },
-        {
-            "type": "WEB",
             "url": "https://sourceware.org/git/gitweb.cgi?p=glibc.git%3Ba=commit%3Bh=9333498794cde1d5cca518badf79533a24114b6f"
-        },
-        {
-            "type": "WEB",
-            "url": "https://sourceware.org/git/gitweb.cgi?p=glibc.git%3Ba=commit%3Bh=9333498794cde1d5cca518badf79533a24114b6f"
-        },
-        {
-            "type": "WEB",
-            "url": "https://usn.ubuntu.com/4416-1/"
         },
         {
             "type": "WEB",
@@ -133,7 +113,7 @@
         "sources": [
             {
                 "id": "CVE-2020-10029",
-                "imported": "2026-12-02T20:36:47.127Z",
+                "imported": "2026-12-03T16:47:58.747Z",
                 "modified": "2026-10-14T09:17:16.547Z",
                 "published": "2020-03-04T15:15:13.083Z",
                 "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2020-10029",

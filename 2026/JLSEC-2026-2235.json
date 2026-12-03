@@ -1,7 +1,7 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-2235",
-    "modified": "2026-12-02T21:30:37.148Z",
+    "modified": "2026-12-03T20:53:07.766Z",
     "published": "2026-12-02T21:30:37.148Z",
     "upstream": [
         "CVE-2016-10739"
@@ -36,6 +36,26 @@
                 "name": "GCCBootstrap_jll",
                 "purl": "pkg:julia/GCCBootstrap_jll?uuid=7627cfbf-f290-59f7-b5e8-595c7b62b918"
             }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "2.29.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Glibc_jll",
+                "purl": "pkg:julia/Glibc_jll?uuid=452aa2e7-e185-58db-8ff9-d3c1fa4bc997"
+            }
         }
     ],
     "references": [
@@ -45,14 +65,6 @@
         },
         {
             "type": "WEB",
-            "url": "http://lists.opensuse.org/opensuse-security-announce/2019-04/msg00082.html"
-        },
-        {
-            "type": "WEB",
-            "url": "http://www.securityfocus.com/bid/106672"
-        },
-        {
-            "type": "WEB",
             "url": "http://www.securityfocus.com/bid/106672"
         },
         {
@@ -61,19 +73,7 @@
         },
         {
             "type": "WEB",
-            "url": "https://access.redhat.com/errata/RHSA-2019:2118"
-        },
-        {
-            "type": "WEB",
             "url": "https://access.redhat.com/errata/RHSA-2019:3513"
-        },
-        {
-            "type": "WEB",
-            "url": "https://access.redhat.com/errata/RHSA-2019:3513"
-        },
-        {
-            "type": "WEB",
-            "url": "https://bugzilla.redhat.com/show_bug.cgi?id=1347549"
         },
         {
             "type": "WEB",
@@ -86,10 +86,6 @@
         {
             "type": "WEB",
             "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=20018"
-        },
-        {
-            "type": "WEB",
-            "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=20018"
         }
     ],
     "database_specific": {
@@ -97,7 +93,7 @@
         "sources": [
             {
                 "id": "CVE-2016-10739",
-                "imported": "2026-12-02T20:36:47.124Z",
+                "imported": "2026-12-03T16:47:58.741Z",
                 "modified": "2026-10-14T07:16:37.220Z",
                 "published": "2019-01-21T19:29:00.247Z",
                 "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2016-10739",

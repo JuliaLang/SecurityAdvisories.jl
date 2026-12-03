@@ -1,7 +1,7 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-2248",
-    "modified": "2026-12-02T21:30:37.148Z",
+    "modified": "2026-12-03T20:53:07.766Z",
     "published": "2026-12-02T21:30:37.148Z",
     "upstream": [
         "CVE-2021-3999"
@@ -31,20 +31,32 @@
                 "name": "GCCBootstrap_jll",
                 "purl": "pkg:julia/GCCBootstrap_jll?uuid=7627cfbf-f290-59f7-b5e8-595c7b62b918"
             }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "2.35.0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Glibc_jll",
+                "purl": "pkg:julia/Glibc_jll?uuid=452aa2e7-e185-58db-8ff9-d3c1fa4bc997"
+            }
         }
     ],
     "references": [
         {
             "type": "WEB",
             "url": "https://access.redhat.com/security/cve/CVE-2021-3999"
-        },
-        {
-            "type": "WEB",
-            "url": "https://access.redhat.com/security/cve/CVE-2021-3999"
-        },
-        {
-            "type": "WEB",
-            "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2024637"
         },
         {
             "type": "WEB",
@@ -64,19 +76,7 @@
         },
         {
             "type": "WEB",
-            "url": "https://lists.debian.org/debian-lts-announce/2022/10/msg00021.html"
-        },
-        {
-            "type": "WEB",
             "url": "https://security-tracker.debian.org/tracker/CVE-2021-3999"
-        },
-        {
-            "type": "WEB",
-            "url": "https://security-tracker.debian.org/tracker/CVE-2021-3999"
-        },
-        {
-            "type": "WEB",
-            "url": "https://security.netapp.com/advisory/ntap-20221104-0001/"
         },
         {
             "type": "WEB",
@@ -88,19 +88,7 @@
         },
         {
             "type": "WEB",
-            "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=28769"
-        },
-        {
-            "type": "WEB",
             "url": "https://sourceware.org/git/gitweb.cgi?p=glibc.git%3Bh=23e0e8f5f1fb5ed150253d986ecccdc90c2dcd5e"
-        },
-        {
-            "type": "WEB",
-            "url": "https://sourceware.org/git/gitweb.cgi?p=glibc.git%3Bh=23e0e8f5f1fb5ed150253d986ecccdc90c2dcd5e"
-        },
-        {
-            "type": "WEB",
-            "url": "https://www.openwall.com/lists/oss-security/2022/01/24/4"
         },
         {
             "type": "WEB",
@@ -112,7 +100,7 @@
         "sources": [
             {
                 "id": "CVE-2021-3999",
-                "imported": "2026-12-02T20:36:47.144Z",
+                "imported": "2026-12-03T16:47:58.769Z",
                 "modified": "2026-10-14T10:17:50.007Z",
                 "published": "2022-08-24T16:15:09.077Z",
                 "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2021-3999",

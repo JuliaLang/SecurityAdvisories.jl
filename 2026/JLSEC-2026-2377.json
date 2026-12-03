@@ -1,0 +1,111 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2377",
+    "modified": "2026-12-03T20:53:07.766Z",
+    "published": "2026-12-03T20:53:07.766Z",
+    "upstream": [
+        "CVE-2019-19126"
+    ],
+    "details": "On the x86-64 architecture, the GNU C Library (aka glibc) before 2.31 fails to ignore the `LD_PREFER_MAP_32BIT_EXEC` environment variable during program execution after a security transition, allowing local attackers to restrict the possible mapping addresses for loaded libraries and thus bypass ASLR for a setuid program.",
+    "severity": [
+        {
+            "type": "CVSS_V2",
+            "score": "AV:L/AC:L/Au:N/C:P/I:N/A:N",
+            "source": "NVD"
+        },
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:L/I:N/A:N",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "2.29.0+0"
+                        },
+                        {
+                            "fixed": "2.34.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Glibc_jll",
+                "purl": "pkg:julia/Glibc_jll?uuid=452aa2e7-e185-58db-8ff9-d3c1fa4bc997"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://cert-portal.siemens.com/productcert/html/ssa-398330.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.debian.org/debian-lts-announce/2022/10/msg00021.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.debian.org/debian-lts-announce/2022/10/msg00021.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/4FQ5LC6JOYSOYFPRUZ4S45KL6IP3RPPZ/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/4FQ5LC6JOYSOYFPRUZ4S45KL6IP3RPPZ/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/ZFJ5E7NWOL6ROE5QVICHKIOUGCPFJVUH/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/ZFJ5E7NWOL6ROE5QVICHKIOUGCPFJVUH/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=25204"
+        },
+        {
+            "type": "WEB",
+            "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=25204"
+        },
+        {
+            "type": "WEB",
+            "url": "https://usn.ubuntu.com/4416-1/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://usn.ubuntu.com/4416-1/"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2019-19126",
+                "imported": "2026-12-03T16:47:58.747Z",
+                "modified": "2026-10-14T07:16:50.737Z",
+                "published": "2019-11-19T22:15:11.427Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2019-19126",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2019-19126",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "gnu:glibc": [
+                        "< 2.31"
+                    ]
+                }
+            }
+        ]
+    }
+}

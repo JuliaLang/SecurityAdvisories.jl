@@ -1,7 +1,7 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-2245",
-    "modified": "2026-12-02T21:30:37.148Z",
+    "modified": "2026-12-03T20:53:07.766Z",
     "published": "2026-12-02T21:30:37.148Z",
     "upstream": [
         "CVE-2020-6096"
@@ -12,11 +12,6 @@
             "type": "CVSS_V2",
             "score": "AV:N/AC:M/Au:N/C:P/I:P/A:P",
             "source": "NVD"
-        },
-        {
-            "type": "CVSS_V3",
-            "score": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
-            "source": "CNA"
         },
         {
             "type": "CVSS_V3",
@@ -41,6 +36,26 @@
                 "name": "GCCBootstrap_jll",
                 "purl": "pkg:julia/GCCBootstrap_jll?uuid=7627cfbf-f290-59f7-b5e8-595c7b62b918"
             }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "2.19.0+0"
+                        },
+                        {
+                            "fixed": "2.34.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Glibc_jll",
+                "purl": "pkg:julia/Glibc_jll?uuid=452aa2e7-e185-58db-8ff9-d3c1fa4bc997"
+            }
         }
     ],
     "references": [
@@ -54,19 +69,7 @@
         },
         {
             "type": "WEB",
-            "url": "https://lists.apache.org/thread.html/rf9fa47ab66495c78bb4120b0754dd9531ca2ff0430f6685ac9b07772%40%3Cdev.mina.apache.org%3E"
-        },
-        {
-            "type": "WEB",
             "url": "https://lists.debian.org/debian-lts-announce/2022/10/msg00021.html"
-        },
-        {
-            "type": "WEB",
-            "url": "https://lists.debian.org/debian-lts-announce/2022/10/msg00021.html"
-        },
-        {
-            "type": "WEB",
-            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/SPYXTDOOB4PQGTYAMZAZNJIB3FF6YQXI/"
         },
         {
             "type": "WEB",
@@ -78,27 +81,11 @@
         },
         {
             "type": "WEB",
-            "url": "https://lists.fedoraproject.org/archives/list/package-announce%40lists.fedoraproject.org/message/URXOIA2LDUKHQXK4BE55BQBRI6ZZG3Y6/"
-        },
-        {
-            "type": "WEB",
-            "url": "https://security.gentoo.org/glsa/202101-20"
-        },
-        {
-            "type": "WEB",
             "url": "https://security.gentoo.org/glsa/202101-20"
         },
         {
             "type": "WEB",
             "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=25620"
-        },
-        {
-            "type": "WEB",
-            "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=25620"
-        },
-        {
-            "type": "WEB",
-            "url": "https://www.talosintelligence.com/vulnerability_reports/TALOS-2020-1019"
         },
         {
             "type": "WEB",
@@ -110,7 +97,7 @@
         "sources": [
             {
                 "id": "CVE-2020-6096",
-                "imported": "2026-12-02T20:36:47.127Z",
+                "imported": "2026-12-03T16:47:58.747Z",
                 "modified": "2026-10-14T09:17:19.140Z",
                 "published": "2020-04-01T22:15:18.503Z",
                 "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2020-6096",

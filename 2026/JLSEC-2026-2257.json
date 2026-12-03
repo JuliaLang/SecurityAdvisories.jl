@@ -1,7 +1,7 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-2257",
-    "modified": "2026-12-02T21:30:37.148Z",
+    "modified": "2026-12-03T20:53:07.766Z",
     "published": "2026-12-02T21:30:37.148Z",
     "upstream": [
         "CVE-2024-33602",
@@ -31,8 +31,42 @@
             ],
             "package": {
                 "ecosystem": "Julia",
+                "name": "DebianGlibc_jll",
+                "purl": "pkg:julia/DebianGlibc_jll?uuid=3812390e-129a-5d25-9b88-6fc12c151a30"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
                 "name": "GCCBootstrap_jll",
                 "purl": "pkg:julia/GCCBootstrap_jll?uuid=7627cfbf-f290-59f7-b5e8-595c7b62b918"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "2.17.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Glibc_jll",
+                "purl": "pkg:julia/Glibc_jll?uuid=452aa2e7-e185-58db-8ff9-d3c1fa4bc997"
             }
         }
     ],
@@ -75,7 +109,7 @@
         "sources": [
             {
                 "id": "CVE-2024-33602",
-                "imported": "2026-12-02T20:36:47.149Z",
+                "imported": "2026-12-03T16:47:58.778Z",
                 "modified": "2026-06-17T07:32:04.343Z",
                 "published": "2024-05-06T20:15:11.680Z",
                 "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2024-33602",
@@ -91,7 +125,7 @@
             },
             {
                 "id": "GHSA-f4pv-q5f7-2h55",
-                "imported": "2026-12-02T20:39:07.421Z",
+                "imported": "2026-12-03T16:48:57.960Z",
                 "modified": "2026-05-12T12:32:49Z",
                 "published": "2024-05-06T21:30:38Z",
                 "url": "https://api.github.com/advisories/GHSA-f4pv-q5f7-2h55",
@@ -99,7 +133,7 @@
             },
             {
                 "id": "EUVD-2024-31339",
-                "imported": "2026-12-02T20:36:48.819Z",
+                "imported": "2026-12-03T16:48:00.001Z",
                 "modified": "2026-10-15T00:40:40Z",
                 "published": "2024-05-06T19:22:12Z",
                 "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2024-31339",

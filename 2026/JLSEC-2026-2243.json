@@ -1,7 +1,7 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-2243",
-    "modified": "2026-12-02T21:30:37.148Z",
+    "modified": "2026-12-03T20:53:07.766Z",
     "published": "2026-12-02T21:30:37.148Z",
     "upstream": [
         "CVE-2020-27618"
@@ -36,6 +36,26 @@
                 "name": "GCCBootstrap_jll",
                 "purl": "pkg:julia/GCCBootstrap_jll?uuid=7627cfbf-f290-59f7-b5e8-595c7b62b918"
             }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "2.34.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Glibc_jll",
+                "purl": "pkg:julia/Glibc_jll?uuid=452aa2e7-e185-58db-8ff9-d3c1fa4bc997"
+            }
         }
     ],
     "references": [
@@ -53,19 +73,7 @@
         },
         {
             "type": "WEB",
-            "url": "https://lists.debian.org/debian-lts-announce/2022/10/msg00021.html"
-        },
-        {
-            "type": "WEB",
             "url": "https://security.gentoo.org/glsa/202107-07"
-        },
-        {
-            "type": "WEB",
-            "url": "https://security.gentoo.org/glsa/202107-07"
-        },
-        {
-            "type": "WEB",
-            "url": "https://security.netapp.com/advisory/ntap-20210401-0006/"
         },
         {
             "type": "WEB",
@@ -77,27 +85,11 @@
         },
         {
             "type": "WEB",
-            "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=19519#c21"
-        },
-        {
-            "type": "WEB",
-            "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=26224"
-        },
-        {
-            "type": "WEB",
             "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=26224"
         },
         {
             "type": "WEB",
             "url": "https://www.oracle.com/security-alerts/cpuapr2022.html"
-        },
-        {
-            "type": "WEB",
-            "url": "https://www.oracle.com/security-alerts/cpuapr2022.html"
-        },
-        {
-            "type": "WEB",
-            "url": "https://www.oracle.com/security-alerts/cpujan2022.html"
         },
         {
             "type": "WEB",
@@ -109,7 +101,7 @@
         "sources": [
             {
                 "id": "CVE-2020-27618",
-                "imported": "2026-12-02T20:36:47.142Z",
+                "imported": "2026-12-03T16:47:58.765Z",
                 "modified": "2026-10-14T10:17:33.767Z",
                 "published": "2021-02-26T23:15:11.123Z",
                 "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2020-27618",

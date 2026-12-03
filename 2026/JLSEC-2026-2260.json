@@ -1,7 +1,7 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-2260",
-    "modified": "2026-12-02T21:30:37.148Z",
+    "modified": "2026-12-03T20:53:07.766Z",
     "published": "2026-12-02T21:30:37.148Z",
     "upstream": [
         "CVE-2026-0861",
@@ -24,6 +24,23 @@
                     "type": "SEMVER",
                     "events": [
                         {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "DebianGlibc_jll",
+                "purl": "pkg:julia/DebianGlibc_jll?uuid=3812390e-129a-5d25-9b88-6fc12c151a30"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
                             "introduced": "14.2.0"
                         }
                     ]
@@ -33,6 +50,23 @@
                 "ecosystem": "Julia",
                 "name": "GCCBootstrap_jll",
                 "purl": "pkg:julia/GCCBootstrap_jll?uuid=7627cfbf-f290-59f7-b5e8-595c7b62b918"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "2.34.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Glibc_jll",
+                "purl": "pkg:julia/Glibc_jll?uuid=452aa2e7-e185-58db-8ff9-d3c1fa4bc997"
             }
         }
     ],
@@ -63,7 +97,7 @@
         "sources": [
             {
                 "id": "CVE-2026-0861",
-                "imported": "2026-12-02T20:36:47.151Z",
+                "imported": "2026-12-03T16:47:58.781Z",
                 "modified": "2026-06-17T10:11:31.167Z",
                 "published": "2026-01-14T21:15:52.617Z",
                 "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-0861",
@@ -79,7 +113,7 @@
             },
             {
                 "id": "GHSA-5pf6-63v3-88hw",
-                "imported": "2026-12-02T20:39:13.227Z",
+                "imported": "2026-12-03T16:48:08.903Z",
                 "modified": "2026-01-16T18:32:29Z",
                 "published": "2026-01-14T21:34:10Z",
                 "url": "https://api.github.com/advisories/GHSA-5pf6-63v3-88hw",
@@ -87,7 +121,7 @@
             },
             {
                 "id": "EUVD-2026-2441",
-                "imported": "2026-12-02T20:36:48.946Z",
+                "imported": "2026-12-03T16:48:00.133Z",
                 "modified": "2026-04-29T13:28:15Z",
                 "published": "2026-01-14T21:01:11Z",
                 "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-2441",

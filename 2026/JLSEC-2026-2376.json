@@ -1,0 +1,106 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2376",
+    "modified": "2026-12-03T20:53:07.766Z",
+    "published": "2026-12-03T20:53:07.766Z",
+    "upstream": [
+        "CVE-2019-15847"
+    ],
+    "details": "The POWER9 backend in GNU Compiler Collection (GCC) before version 10 could optimize multiple calls of the `__builtin_darn` intrinsic into a single call, thus reducing the entropy of the random number generator. This occurred because a volatile operation was not specified. For example, within a single execution of a program, the output of every `__builtin_darn()` call may be the same.",
+    "severity": [
+        {
+            "type": "CVSS_V2",
+            "score": "AV:N/AC:L/Au:N/C:P/I:N/A:N",
+            "source": "NVD"
+        },
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "7.5.0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "GCC_jll",
+                "purl": "pkg:julia/GCC_jll?uuid=ec15993a-68c6-5861-8652-ef539d7ffb0b"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "http://lists.opensuse.org/opensuse-security-announce/2019-10/msg00056.html"
+        },
+        {
+            "type": "WEB",
+            "url": "http://lists.opensuse.org/opensuse-security-announce/2019-10/msg00056.html"
+        },
+        {
+            "type": "WEB",
+            "url": "http://lists.opensuse.org/opensuse-security-announce/2019-10/msg00057.html"
+        },
+        {
+            "type": "WEB",
+            "url": "http://lists.opensuse.org/opensuse-security-announce/2019-10/msg00057.html"
+        },
+        {
+            "type": "WEB",
+            "url": "http://lists.opensuse.org/opensuse-security-announce/2020-05/msg00058.html"
+        },
+        {
+            "type": "WEB",
+            "url": "http://lists.opensuse.org/opensuse-security-announce/2020-05/msg00058.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://cert-portal.siemens.com/productcert/html/ssa-398330.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=91481"
+        },
+        {
+            "type": "WEB",
+            "url": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=91481"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2019-15847",
+                "imported": "2026-12-03T19:33:56.568Z",
+                "modified": "2026-10-14T07:16:46.907Z",
+                "published": "2019-09-02T23:15:10.837Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2019-15847",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2019-15847",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "gnu:gcc": [
+                        "< 7.5.0",
+                        ">= 10.0, < 10.1.0",
+                        ">= 8.0, < 8.4.0",
+                        ">= 9.0, < 9.3.0"
+                    ]
+                }
+            }
+        ]
+    }
+}

@@ -1,7 +1,7 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-2233",
-    "modified": "2026-12-02T21:30:37.148Z",
+    "modified": "2026-12-03T20:53:07.766Z",
     "published": "2026-12-02T21:30:37.148Z",
     "upstream": [
         "CVE-2009-5155"
@@ -36,6 +36,26 @@
                 "name": "GCCBootstrap_jll",
                 "purl": "pkg:julia/GCCBootstrap_jll?uuid=7627cfbf-f290-59f7-b5e8-595c7b62b918"
             }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "2.29.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Glibc_jll",
+                "purl": "pkg:julia/Glibc_jll?uuid=452aa2e7-e185-58db-8ff9-d3c1fa4bc997"
+            }
         }
     ],
     "references": [
@@ -45,19 +65,7 @@
         },
         {
             "type": "WEB",
-            "url": "http://git.savannah.gnu.org/cgit/gnulib.git/commit/?id=5513b40999149090987a0341c018d05d3eea1272"
-        },
-        {
-            "type": "WEB",
             "url": "https://debbugs.gnu.org/cgi/bugreport.cgi?bug=22793"
-        },
-        {
-            "type": "WEB",
-            "url": "https://debbugs.gnu.org/cgi/bugreport.cgi?bug=22793"
-        },
-        {
-            "type": "WEB",
-            "url": "https://debbugs.gnu.org/cgi/bugreport.cgi?bug=32806"
         },
         {
             "type": "WEB",
@@ -69,19 +77,7 @@
         },
         {
             "type": "WEB",
-            "url": "https://debbugs.gnu.org/cgi/bugreport.cgi?bug=34238"
-        },
-        {
-            "type": "WEB",
             "url": "https://lists.apache.org/thread.html/r58af02e294bd07f487e2c64ffc0a29b837db5600e33b6e698b9d696b%40%3Cissues.bookkeeper.apache.org%3E"
-        },
-        {
-            "type": "WEB",
-            "url": "https://lists.apache.org/thread.html/r58af02e294bd07f487e2c64ffc0a29b837db5600e33b6e698b9d696b%40%3Cissues.bookkeeper.apache.org%3E"
-        },
-        {
-            "type": "WEB",
-            "url": "https://lists.apache.org/thread.html/rf4c02775860db415b4955778a131c2795223f61cb8c6a450893651e4%40%3Cissues.bookkeeper.apache.org%3E"
         },
         {
             "type": "WEB",
@@ -93,19 +89,7 @@
         },
         {
             "type": "WEB",
-            "url": "https://security.netapp.com/advisory/ntap-20190315-0002/"
-        },
-        {
-            "type": "WEB",
             "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=11053"
-        },
-        {
-            "type": "WEB",
-            "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=11053"
-        },
-        {
-            "type": "WEB",
-            "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=18986"
         },
         {
             "type": "WEB",
@@ -117,19 +101,7 @@
         },
         {
             "type": "WEB",
-            "url": "https://sourceware.org/git/gitweb.cgi?p=glibc.git%3Bh=eb04c21373e2a2885f3d52ff192b0499afe3c672"
-        },
-        {
-            "type": "WEB",
             "url": "https://support.f5.com/csp/article/K64119434"
-        },
-        {
-            "type": "WEB",
-            "url": "https://support.f5.com/csp/article/K64119434"
-        },
-        {
-            "type": "WEB",
-            "url": "https://support.f5.com/csp/article/K64119434?utm_source=f5support&amp%3Butm_medium=RSS"
         },
         {
             "type": "WEB",
@@ -141,7 +113,7 @@
         "sources": [
             {
                 "id": "CVE-2009-5155",
-                "imported": "2026-12-02T20:36:47.124Z",
+                "imported": "2026-12-03T16:47:58.742Z",
                 "modified": "2026-06-16T23:15:11.070Z",
                 "published": "2019-02-26T02:29:00.277Z",
                 "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2009-5155",

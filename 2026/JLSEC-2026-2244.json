@@ -1,7 +1,7 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-2244",
-    "modified": "2026-12-02T21:30:37.148Z",
+    "modified": "2026-12-03T20:53:07.766Z",
     "published": "2026-12-02T21:30:37.148Z",
     "upstream": [
         "CVE-2020-29573"
@@ -36,6 +36,26 @@
                 "name": "GCCBootstrap_jll",
                 "purl": "pkg:julia/GCCBootstrap_jll?uuid=7627cfbf-f290-59f7-b5e8-595c7b62b918"
             }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "2.29.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Glibc_jll",
+                "purl": "pkg:julia/Glibc_jll?uuid=452aa2e7-e185-58db-8ff9-d3c1fa4bc997"
+            }
         }
     ],
     "references": [
@@ -49,27 +69,11 @@
         },
         {
             "type": "WEB",
-            "url": "https://security.gentoo.org/glsa/202101-20"
-        },
-        {
-            "type": "WEB",
-            "url": "https://security.netapp.com/advisory/ntap-20210122-0004/"
-        },
-        {
-            "type": "WEB",
             "url": "https://security.netapp.com/advisory/ntap-20210122-0004/"
         },
         {
             "type": "WEB",
             "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=26649"
-        },
-        {
-            "type": "WEB",
-            "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=26649"
-        },
-        {
-            "type": "WEB",
-            "url": "https://sourceware.org/pipermail/libc-alpha/2020-September/117779.html"
         },
         {
             "type": "WEB",
@@ -81,7 +85,7 @@
         "sources": [
             {
                 "id": "CVE-2020-29573",
-                "imported": "2026-12-02T20:36:47.141Z",
+                "imported": "2026-12-03T16:47:58.763Z",
                 "modified": "2026-10-14T10:17:35.217Z",
                 "published": "2020-12-06T00:15:11.567Z",
                 "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2020-29573",

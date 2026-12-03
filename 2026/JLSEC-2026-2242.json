@@ -1,7 +1,7 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-2242",
-    "modified": "2026-12-02T21:30:37.148Z",
+    "modified": "2026-12-03T20:53:07.766Z",
     "published": "2026-12-02T21:30:37.148Z",
     "upstream": [
         "CVE-2020-1752",
@@ -38,6 +38,26 @@
                 "ecosystem": "Julia",
                 "name": "GCCBootstrap_jll",
                 "purl": "pkg:julia/GCCBootstrap_jll?uuid=7627cfbf-f290-59f7-b5e8-595c7b62b918"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "2.17.0+0"
+                        },
+                        {
+                            "fixed": "2.34.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Glibc_jll",
+                "purl": "pkg:julia/Glibc_jll?uuid=452aa2e7-e185-58db-8ff9-d3c1fa4bc997"
             }
         }
     ],
@@ -120,7 +140,7 @@
         "sources": [
             {
                 "id": "CVE-2020-1752",
-                "imported": "2026-12-02T20:36:47.140Z",
+                "imported": "2026-12-03T16:47:58.762Z",
                 "modified": "2026-10-14T09:17:18.887Z",
                 "published": "2020-04-30T17:15:13.067Z",
                 "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2020-1752",
@@ -136,7 +156,7 @@
             },
             {
                 "id": "GHSA-8x3m-4qgh-829r",
-                "imported": "2026-12-02T20:39:27.479Z",
+                "imported": "2026-12-03T16:48:51.092Z",
                 "modified": "2026-10-14T09:32:33Z",
                 "published": "2022-05-24T17:16:59Z",
                 "url": "https://api.github.com/advisories/GHSA-8x3m-4qgh-829r",
@@ -144,7 +164,7 @@
             },
             {
                 "id": "EUVD-2020-12583",
-                "imported": "2026-12-02T20:36:48.945Z",
+                "imported": "2026-12-03T16:48:00.132Z",
                 "modified": "2026-10-14T08:06:57Z",
                 "published": "2020-04-30T00:00:00Z",
                 "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2020-12583",

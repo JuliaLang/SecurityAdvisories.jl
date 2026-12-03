@@ -1,0 +1,91 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2375",
+    "modified": "2026-12-03T20:53:07.766Z",
+    "published": "2026-12-03T20:53:07.766Z",
+    "upstream": [
+        "CVE-2018-12886"
+    ],
+    "details": "`stack_protect_prologue` in cfgexpand.c and `stack_protect_epilogue` in function.c in GNU Compiler Collection (GCC) 4.1 through 8 (under certain circumstances) generate instruction sequences when targeting ARM targets that spill the address of the stack protector guard, which allows an attacker to bypass the protection of -fstack-protector, -fstack-protector-all, -fstack-protector-strong, and -fstack-protector-explicit against stack overflow by controlling what the stack canary is compared against.",
+    "severity": [
+        {
+            "type": "CVSS_V2",
+            "score": "AV:N/AC:M/Au:N/C:P/I:P/A:P",
+            "source": "NVD"
+        },
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:H",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.5.0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "GCC_jll",
+                "purl": "pkg:julia/GCC_jll?uuid=ec15993a-68c6-5861-8652-ef539d7ffb0b"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://cert-portal.siemens.com/productcert/html/ssa-398330.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://cert-portal.siemens.com/productcert/html/ssa-565386.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://gcc.gnu.org/viewcvs/gcc/trunk/gcc/config/arm/arm-protos.h?revision=266379&view=markup"
+        },
+        {
+            "type": "WEB",
+            "url": "https://gcc.gnu.org/viewcvs/gcc/trunk/gcc/config/arm/arm-protos.h?revision=266379&view=markup"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.gnu.org/software/gcc/gcc-8/changes.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.gnu.org/software/gcc/gcc-8/changes.html"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2018-12886",
+                "imported": "2026-12-03T19:33:56.566Z",
+                "modified": "2026-10-14T07:16:41.957Z",
+                "published": "2019-05-22T19:29:00.297Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2018-12886",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2018-12886",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "gnu:gcc": [
+                        ">= 4.1, <= 8.0"
+                    ]
+                }
+            }
+        ]
+    }
+}

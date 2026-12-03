@@ -1,7 +1,7 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-2263",
-    "modified": "2026-12-02T21:30:37.148Z",
+    "modified": "2026-12-03T20:53:07.766Z",
     "published": "2026-12-02T21:30:37.148Z",
     "upstream": [
         "CVE-2026-4437",
@@ -22,6 +22,23 @@
                     "type": "SEMVER",
                     "events": [
                         {
+                            "introduced": "2.38.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "DebianGlibc_jll",
+                "purl": "pkg:julia/DebianGlibc_jll?uuid=3812390e-129a-5d25-9b88-6fc12c151a30"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
                             "introduced": "14.2.0"
                         }
                     ]
@@ -31,6 +48,23 @@
                 "ecosystem": "Julia",
                 "name": "GCCBootstrap_jll",
                 "purl": "pkg:julia/GCCBootstrap_jll?uuid=7627cfbf-f290-59f7-b5e8-595c7b62b918"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "2.34.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Glibc_jll",
+                "purl": "pkg:julia/Glibc_jll?uuid=452aa2e7-e185-58db-8ff9-d3c1fa4bc997"
             }
         }
     ],
@@ -49,7 +83,7 @@
         "sources": [
             {
                 "id": "CVE-2026-4437",
-                "imported": "2026-12-02T20:36:47.152Z",
+                "imported": "2026-12-03T16:47:58.782Z",
                 "modified": "2026-07-14T13:18:57.923Z",
                 "published": "2026-03-20T20:16:49.477Z",
                 "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-4437",
@@ -65,7 +99,7 @@
             },
             {
                 "id": "EUVD-2026-13796",
-                "imported": "2026-12-02T20:36:48.818Z",
+                "imported": "2026-12-03T16:48:00.001Z",
                 "modified": "2026-10-15T01:12:09Z",
                 "published": "2026-03-20T19:59:00Z",
                 "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-13796",

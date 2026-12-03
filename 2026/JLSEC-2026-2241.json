@@ -1,7 +1,7 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-2241",
-    "modified": "2026-12-02T21:30:37.148Z",
+    "modified": "2026-12-03T20:53:07.766Z",
     "published": "2026-12-02T21:30:37.148Z",
     "upstream": [
         "CVE-2020-1751"
@@ -39,13 +39,29 @@
                 "name": "GCCBootstrap_jll",
                 "purl": "pkg:julia/GCCBootstrap_jll?uuid=7627cfbf-f290-59f7-b5e8-595c7b62b918"
             }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "2.19.0+0"
+                        },
+                        {
+                            "fixed": "2.34.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Glibc_jll",
+                "purl": "pkg:julia/Glibc_jll?uuid=452aa2e7-e185-58db-8ff9-d3c1fa4bc997"
+            }
         }
     ],
     "references": [
-        {
-            "type": "WEB",
-            "url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2020-1751"
-        },
         {
             "type": "WEB",
             "url": "https://bugzilla.redhat.com/show_bug.cgi?id=CVE-2020-1751"
@@ -60,27 +76,11 @@
         },
         {
             "type": "WEB",
-            "url": "https://security.gentoo.org/glsa/202006-04"
-        },
-        {
-            "type": "WEB",
-            "url": "https://security.netapp.com/advisory/ntap-20200430-0002/"
-        },
-        {
-            "type": "WEB",
             "url": "https://security.netapp.com/advisory/ntap-20200430-0002/"
         },
         {
             "type": "WEB",
             "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=25423"
-        },
-        {
-            "type": "WEB",
-            "url": "https://sourceware.org/bugzilla/show_bug.cgi?id=25423"
-        },
-        {
-            "type": "WEB",
-            "url": "https://usn.ubuntu.com/4416-1/"
         },
         {
             "type": "WEB",
@@ -92,7 +92,7 @@
         "sources": [
             {
                 "id": "CVE-2020-1751",
-                "imported": "2026-12-02T20:36:47.140Z",
+                "imported": "2026-12-03T16:47:58.761Z",
                 "modified": "2026-10-14T09:17:18.640Z",
                 "published": "2020-04-17T19:15:14.437Z",
                 "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2020-1751",
