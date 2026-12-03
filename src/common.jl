@@ -782,16 +782,16 @@ end
     search_targets(advisory) -> (; packages, projects)
     search_targets(advisories) -> (; packages, projects)
 
-The searches that own an advisory (or a batch of them): those that would flesh each out into
-a complete pull request. A direct advisory belongs to the package searches of the packages it
+The searches that own an advisory (or a batch of them), sorted: those that would flesh each
+out into a complete pull request. A direct advisory belongs to the package searches of the packages it
 names, and an upstream advisory to the component searches of the projects (like
 `repology.org/project/curl`) of the components that identified it.
 """
 function search_targets(adv)
-    is_direct(adv) && return (; packages=unique(vulnerable_packages(adv)), projects=String[])
-    projects = unique(proj for src in adv.jlsec_sources for (vp, _) in src.affected
-        if contains(vp, ":") for proj in upstream_projects_by_cpe(vp))
-    return (; packages=String[], projects)
+    is_direct(adv) && return (; packages=sort!(unique(vulnerable_packages(adv))), projects=String[])
+    projects = String[proj for src in adv.jlsec_sources for (vp, _) in src.affected
+        if contains(vp, ":") for proj in upstream_projects_by_cpe(vp)]
+    return (; packages=String[], projects=sort!(unique!(projects)))
 end
 function search_targets(advisories::AbstractVector)
     targets = search_targets.(advisories)

@@ -435,6 +435,24 @@ end
     end
 end
 
+@testset "search targets" begin
+    using SecurityAdvisories: search_targets, owns
+    with_component_maps(projects=Dict(("nasm", "netwide_assembler") => ["nasm"], ("example", "other") => ["other", "other2"]),
+                        packages=Dict("nasm" => ["NASM_jll"], "other" => ["Other_jll"], "other2" => ["Other_jll"])) do
+        # A direct advisory belongs to the packages it names
+        direct = Advisory(aliases=["GHSA-xxxx-xxxx-xxxx"], affected=[PackageVulnerability("Example", [VR{VersionNumber}("< 1.0.0")])])
+        @test search_targets(direct) == (; packages=["Example"], projects=String[])
+        # An upstream advisory belongs to the projects of its sources' components, not the packages bundling them
+        upstream = Advisory(upstream=["CVE-2025-99999"], affected=[PackageVulnerability("NASM_jll", [VR{VersionNumber}("*")])],
+            jlsec_sources=[test_source(affected=Dict("nasm:netwide_assembler" => ["< 3.0"], "example:other" => ["< 2.0"], "malformed" => ["*"]))])
+        @test search_targets(upstream) == (; packages=String[], projects=["nasm", "other", "other2"])
+        @test owns("nasm", upstream) && !owns("NASM_jll", upstream) && !owns("nasm", direct) && owns("Example", direct)
+        # A batch is grouped into sorted, unique targets
+        @test search_targets([upstream, direct, upstream]) == (; packages=["Example"], projects=["nasm", "other", "other2"])
+        @test search_targets(Advisory[]) == (; packages=String[], projects=String[])
+    end
+end
+
 @testset "recipe update candidates" begin
     unbounded = [VR{VersionNumber}(">= 1.0.0")]
     bounded = [VR{VersionNumber}(">= 1.0.0, < 2.0.0")]
