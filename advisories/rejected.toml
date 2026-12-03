@@ -3809,3 +3809,8 @@ reason = "The glibc 2.17 and 2.19 sysroots predate the regression, and the glibc
 aliases = ["GHSA-3584-5r39-4gm3", "EUVD-2026-11160"]
 packages = ["GCCBootstrap_jll"]
 reason = "Affects the x86-64 SSE2 implementation in glibc 2.35 and later; the only shipped glibc 2.35 sysroot is for riscv64."
+
+[CVE-2026-129483]
+aliases = ["GHSA-h9fw-9v74-m2cr", "EUVD-2026-126032"]
+packages = ["CyrusSASL_jll"]
+reason = "Affects the optional SRP server mechanism. SRP is off by default, no CyrusSASL_jll build passes --enable-srp, and no registered artifact ships the SRP plugin. Reviewed in #772."
