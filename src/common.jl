@@ -782,6 +782,18 @@ end
 # A package's most recent version registration date, per GeneralMetadata
 last_registered(pkginfo) = maximum(v->get(v, "registered", typemin(Dates.DateTime)), values(pkginfo))
 
+const LAST_REGISTERED = Ref{Dict{String, Dates.DateTime}}()
+"""
+    package_last_registered(pkg)
+
+The date of `pkg`'s most recent version registration per GeneralMetadata, or `nothing` if
+GeneralMetadata doesn't know the package. The dates are read once and cached.
+"""
+function package_last_registered(pkg)
+    isassigned(LAST_REGISTERED) || (LAST_REGISTERED[] = Dict(pkg => last_registered(info) for (pkg, info) in GeneralMetadata.metadata()))
+    return get(LAST_REGISTERED[], pkg, nothing)
+end
+
 """
     packages_updated_since(since)
 
@@ -919,12 +931,14 @@ end
 
 Remove the assessments that a human already reviewed: those rejected in
 `advisories/rejected.toml` (see [`strip_rejected!`](@ref)) and the upstream claims that its
-existing JLSEC advisory overrides (see [`drop_overridden_affected!`](@ref)).
+existing JLSEC advisory overrides (see [`drop_overridden_affected!`](@ref)), unless versions
+registered since the existing advisory was last modified have made those overrides stale (see
+[`stale_override_packages`](@ref)).
 """
 function strip_reviewed!(advisory)
     strip_rejected!(advisory)
     existing = find_existing_jlsec(advisory.id, vcat(advisory.upstream, advisory.aliases))
-    isnothing(existing) || drop_overridden_affected!(advisory, existing.jlsec_overridden_affected)
+    isnothing(existing) || drop_overridden_affected!(advisory, active_overridden_affected(existing))
     return advisory
 end
 

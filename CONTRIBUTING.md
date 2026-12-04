@@ -63,6 +63,8 @@ Don't add an override when review only narrows or bounds a range that the upstre
 
 The override applies only while a source makes that exact claim. If the source later changes its claim, the new claim is considered as usual and may be proposed for review. The tests then flag the stale `jlsec_overridden_affected` entry, which should be removed or updated in that pull request.
 
+An override is also a decision about the package versions that existed when it was reviewed: `ranges = ["*"]` says that every version registered so far is affected. So it applies only until a package it governs (one in the advisory's `affected`, or one that an overridden claim maps to) has a version registered after the advisory's `modified` timestamp, which records when the advisory was last reviewed. After that, searches drop the override and propose the upstream claim again, and the pull request lists the packages with new releases. Check whether the new versions are affected. If the override still holds, restore it along with the reviewed ranges; merging the pull request updates `modified` and the override applies again.
+
 ## FAQ
 
 **Q:** Do I need to be the owner or maintainer of a package to file an advisory?
