@@ -1,0 +1,85 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2424",
+    "modified": "2026-12-04T19:49:13.191Z",
+    "published": "2026-12-04T19:49:13.191Z",
+    "upstream": [
+        "CVE-2026-141510",
+        "EUVD-2026-140720"
+    ],
+    "details": "Mongoose is an embedded web server and network library. In 7.23, Mongoose's `mg_http_parse_headers()` in `src/http.c` can accept an HTTP/1 request after the fixed `MG_MAX_HTTP_HEADERS` table is exhausted and silently omit later framing headers such as Content-Length or Transfer-Encoding. A conforming frontend can treat bytes as the first request body while Mongoose treats the request as bodyless and parses those bytes as a second request, enabling request smuggling and bypass of a frontend path ACL when the frontend preserves the late framing header. Earlier releases may also be affected, but their status has not been established. This issue is fixed in 7.24.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "7.23.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Mongoose_jll",
+                "purl": "pkg:julia/Mongoose_jll?uuid=0a8a3f5b-4c0e-5906-8e29-5b3fee15539c"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/cesanta/mongoose/commit/07e580d9564d418c4a59cd221489df93cc8900b6"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/cesanta/mongoose/releases/tag/7.24"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/cesanta/mongoose/security/advisories/GHSA-78rj-2m2q-cgr3"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-141510",
+                "imported": "2026-12-03T21:20:36.288Z",
+                "modified": "2026-12-03T20:05:28.987Z",
+                "published": "2026-12-01T21:17:11.330Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-141510",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141510",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "cesanta:mongoose": [
+                        "= 7.23"
+                    ]
+                }
+            },
+            {
+                "id": "EUVD-2026-140720",
+                "imported": "2026-12-03T21:20:36.288Z",
+                "modified": "2026-12-02T16:43:08Z",
+                "published": "2026-12-01T20:32:27Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-140720",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-140720",
+                "affected": {
+                    "Cesanta:Mongoose": [
+                        "= 7.23"
+                    ]
+                }
+            }
+        ]
+    }
+}

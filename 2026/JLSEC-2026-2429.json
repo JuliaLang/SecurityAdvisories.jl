@@ -1,0 +1,83 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2429",
+    "modified": "2026-12-04T19:49:13.191Z",
+    "published": "2026-12-04T19:49:13.191Z",
+    "upstream": [
+        "CVE-2026-73261",
+        "EUVD-2026-101598"
+    ],
+    "details": "Mongoose is an embedded web server and network library. Prior to 7.23, the built-in TCP/IP stack enabled by `MG_ENABLE_TCPIP` in `src/net_builtin.c` does not reject a TCP option whose declared opts[1] length exceeds the remaining option bytes. In `handle_opt()`, a NOP followed by a truncated MSS option causes opts[3] to be read outside the declared options area and used as the low byte of dmss. An unauthenticated remote peer can corrupt the per-connection MSS value so later `mg_send()` calls transmit truncated or zero-length application payloads while the TCP connection otherwise appears healthy. This issue is fixed in version 7.23.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "7.23.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Mongoose_jll",
+                "purl": "pkg:julia/Mongoose_jll?uuid=0a8a3f5b-4c0e-5906-8e29-5b3fee15539c"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/cesanta/mongoose/commit/cc7c6d2d18c28fcc6d085633dddd88402946140a"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/cesanta/mongoose/releases/tag/7.23"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/cesanta/mongoose/security/advisories/GHSA-3fmr-92g4-wchx"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-73261",
+                "imported": "2026-12-03T21:21:02.756Z",
+                "modified": "2026-10-29T14:17:59.130Z",
+                "published": "2026-10-14T19:17:19.990Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-73261",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-73261",
+                "database_specific": {
+                    "status": "Deferred"
+                }
+            },
+            {
+                "id": "EUVD-2026-101598",
+                "imported": "2026-12-03T21:20:36.290Z",
+                "modified": "2026-10-29T13:46:18Z",
+                "published": "2026-10-14T18:25:41Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-101598",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-101598",
+                "affected": {
+                    "Cesanta:Mongoose": [
+                        "< 7.23"
+                    ]
+                }
+            }
+        ]
+    }
+}

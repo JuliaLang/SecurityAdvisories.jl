@@ -1,0 +1,90 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2417",
+    "modified": "2026-12-04T19:49:13.191Z",
+    "published": "2026-12-04T19:49:13.191Z",
+    "upstream": [
+        "CVE-2026-106024",
+        "EUVD-2026-131561"
+    ],
+    "details": "Mongoose Embedded Web Server / Networking Library before 7.24 contains a WebSocket fragmentation validation vulnerability that allows remote attackers to spoof message metadata by sending a single CONTINUATION frame with FIN=1 as the first data frame instead of a required TEXT/BINARY start frame, violating RFC 6455 sequencing rules. Attackers can craft this malformed frame to make `mg_ws_cb()` in `src/ws.c` misinterpret the first byte of payload as saved FIN/opcode flags, causing the application to receive a dispatched `MG_EV_WS_MSG` event with attacker-controlled flags and data truncated by one byte without closing the connection.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Mongoose_jll",
+                "purl": "pkg:julia/Mongoose_jll?uuid=0a8a3f5b-4c0e-5906-8e29-5b3fee15539c"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/cesanta/mongoose/releases/tag/7.24"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/cesanta/mongoose/security/advisories/GHSA-8r69-8vm6-fv67"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/mongoose-before-websocket-frame-validation-bypass-via-ws-c"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-106024",
+                "imported": "2026-12-03T21:20:36.287Z",
+                "modified": "2026-12-03T20:36:06.260Z",
+                "published": "2026-11-20T14:17:43.667Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-106024",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-106024",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "cesanta:mongoose": [
+                        "= 7.23"
+                    ]
+                }
+            },
+            {
+                "id": "EUVD-2026-131561",
+                "imported": "2026-12-03T21:20:36.289Z",
+                "modified": "2026-11-25T04:05:11Z",
+                "published": "2026-11-20T13:44:57Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-131561",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-131561",
+                "affected": {
+                    "Cesanta:Mongoose": [
+                        "0 <7.24"
+                    ]
+                }
+            }
+        ]
+    }
+}

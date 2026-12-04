@@ -1,7 +1,7 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-1380",
-    "modified": "2026-08-24T13:43:17.899Z",
+    "modified": "2026-12-04T19:49:13.191Z",
     "published": "2026-08-24T13:43:17.899Z",
     "upstream": [
         "CVE-2026-73256",
@@ -23,6 +23,9 @@
                     "events": [
                         {
                             "introduced": "0"
+                        },
+                        {
+                            "fixed": "7.23.0+0"
                         }
                     ]
                 }
@@ -57,18 +60,23 @@
         "sources": [
             {
                 "id": "CVE-2026-73256",
-                "imported": "2026-08-23T06:21:07.087Z",
-                "modified": "2026-08-21T22:16:44.713Z",
+                "imported": "2026-12-03T21:20:36.286Z",
+                "modified": "2026-10-18T20:10:00.110Z",
                 "published": "2026-08-20T18:16:46.523Z",
                 "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-73256",
                 "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-73256",
                 "database_specific": {
-                    "status": "Received"
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "cesanta:mongoose": [
+                        "< 7.22"
+                    ]
                 }
             },
             {
                 "id": "EUVD-2026-63497",
-                "imported": "2026-08-23T06:20:06.544Z",
+                "imported": "2026-12-03T21:20:36.291Z",
                 "modified": "2026-08-21T21:46:47Z",
                 "published": "2026-08-20T17:37:54Z",
                 "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-63497",

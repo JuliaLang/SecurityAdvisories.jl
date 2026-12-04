@@ -1,7 +1,7 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-1257",
-    "modified": "2026-08-12T07:17:34.116Z",
+    "modified": "2026-12-04T19:49:13.191Z",
     "published": "2026-08-12T07:17:34.116Z",
     "upstream": [
         "CVE-2026-11404",
@@ -30,6 +30,9 @@
                     "events": [
                         {
                             "introduced": "0"
+                        },
+                        {
+                            "fixed": "7.23.0+0"
                         }
                     ]
                 }
@@ -72,8 +75,8 @@
         "sources": [
             {
                 "id": "CVE-2026-11404",
-                "imported": "2026-08-10T09:19:09.074Z",
-                "modified": "2026-07-28T03:16:43.060Z",
+                "imported": "2026-12-03T21:20:40.661Z",
+                "modified": "2026-11-03T21:17:03.620Z",
                 "published": "2026-07-09T16:16:34.640Z",
                 "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-11404",
                 "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-11404",
@@ -83,7 +86,7 @@
             },
             {
                 "id": "GHSA-cvgj-gr8r-q762",
-                "imported": "2026-08-10T09:19:09.947Z",
+                "imported": "2026-12-03T21:20:50.500Z",
                 "modified": "2026-07-09T18:31:51Z",
                 "published": "2026-07-09T18:31:50Z",
                 "url": "https://api.github.com/advisories/GHSA-cvgj-gr8r-q762",
@@ -91,11 +94,16 @@
             },
             {
                 "id": "EUVD-2026-42605",
-                "imported": "2026-08-10T09:18:49.356Z",
-                "modified": "2026-07-28T01:48:21Z",
+                "imported": "2026-12-03T21:20:36.289Z",
+                "modified": "2026-11-28T13:39:25Z",
                 "published": "2026-07-09T15:13:40Z",
                 "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-42605",
-                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-42605"
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-42605",
+                "affected": {
+                    "Cesanta:Mongoose": [
+                        "0 <7.22"
+                    ]
+                }
             }
         ]
     }
