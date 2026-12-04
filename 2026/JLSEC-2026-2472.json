@@ -1,0 +1,144 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2472",
+    "modified": "2026-12-04T22:09:44.156Z",
+    "published": "2026-12-04T22:09:44.156Z",
+    "upstream": [
+        "CVE-2025-59466",
+        "GHSA-52xj-vx8w-46qj",
+        "EUVD-2026-3339"
+    ],
+    "summary": "Node.js async hooks can make stack overflow errors uncatchable",
+    "details": "The Node.js CNA also lists the end-of-life 16.x and 18.x release lines as affected.\n\nWe have identified a bug in Node.js error handling where \"Maximum call stack size exceeded\" errors become uncatchable when `async_hooks.createHook()` is enabled. Instead of reaching `process.on('uncaughtException')`, the process terminates, making the crash unrecoverable. Applications that rely on `AsyncLocalStorage` (v22, v20) or `async_hooks.createHook()` (v24, v22, v20) become vulnerable to denial-of-service crashes triggered by deep recursion under specific conditions.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.0/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "NodeJS_16_jll",
+                "purl": "pkg:julia/NodeJS_16_jll?uuid=a4b94fbf-73f5-58ff-888d-48a8396e17f6"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "NodeJS_18_jll",
+                "purl": "pkg:julia/NodeJS_18_jll?uuid=c1e1d063-8311-5f52-a749-c7b05e91ae37"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "NodeJS_20_jll",
+                "purl": "pkg:julia/NodeJS_20_jll?uuid=c7aee132-11e1-519c-8219-0a43005e73c2"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "NodeJS_22_jll",
+                "purl": "pkg:julia/NodeJS_22_jll?uuid=8fca9ca2-e7a1-5ccf-8c05-43be5a78664f"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-52xj-vx8w-46qj"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nodejs.org/en/blog/vulnerability/december-2025-security-releases"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-59466"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2025-59466",
+                "imported": "2026-12-04T20:13:54.457Z",
+                "modified": "2026-06-17T09:46:12.673Z",
+                "published": "2026-01-20T21:16:04.110Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2025-59466",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-59466",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "nodejs:node.js": [
+                        ">= 20.0.0, < 20.20.0",
+                        ">= 22.0.0, < 22.22.0",
+                        ">= 24.0.0, < 24.13.0",
+                        ">= 25.0.0, < 25.3.0"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-52xj-vx8w-46qj",
+                "imported": "2026-12-04T20:15:17.254Z",
+                "modified": "2026-01-21T21:31:31Z",
+                "published": "2026-01-20T21:31:35Z",
+                "url": "https://api.github.com/advisories/GHSA-52xj-vx8w-46qj",
+                "html_url": "https://github.com/advisories/GHSA-52xj-vx8w-46qj"
+            },
+            {
+                "id": "EUVD-2026-3339",
+                "imported": "2026-12-04T20:13:56.262Z",
+                "modified": "2026-01-21T18:52:57Z",
+                "published": "2026-01-20T20:41:55Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-3339",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-3339"
+            }
+        ]
+    }
+}

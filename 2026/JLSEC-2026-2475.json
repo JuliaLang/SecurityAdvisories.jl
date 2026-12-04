@@ -1,0 +1,109 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2475",
+    "modified": "2026-12-04T22:09:44.156Z",
+    "published": "2026-12-04T22:09:44.156Z",
+    "upstream": [
+        "CVE-2026-56847",
+        "GHSA-hw7r-7v27-7388",
+        "EUVD-2026-51022"
+    ],
+    "summary": "Node.js Permission Model bypass in trace logging",
+    "details": "A flaw in Node.js Permission Model enforcement allows `trace_events.createTracing().enable()` Writes Trace Logs Outside `--allow-fs-write`.\n\nThis can lead to confidentiality impact or bypass of the intended security boundary under affected configurations.\n\nThis vulnerability affects Node.js **22.x**, **24.x**, and **26.x**.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.0/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:L/A:N",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "NodeJS_22_jll",
+                "purl": "pkg:julia/NodeJS_22_jll?uuid=8fca9ca2-e7a1-5ccf-8c05-43be5a78664f"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "NodeJS_24_jll",
+                "purl": "pkg:julia/NodeJS_24_jll?uuid=30a2228f-09fe-513d-9563-0d10bd40449a"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-hw7r-7v27-7388"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nodejs.org/en/blog/vulnerability/july-2026-security-releases"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-56847"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-56847",
+                "imported": "2026-12-04T20:13:54.572Z",
+                "modified": "2026-10-23T22:10:00.160Z",
+                "published": "2026-07-30T06:25:54.953Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-56847",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-56847",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "nodejs:node.js": [
+                        ">= 22.0, <= 22.23.1",
+                        ">= 24.0.0, <= 24.18.0",
+                        ">= 26.0.0, <= 26.5.0"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-hw7r-7v27-7388",
+                "imported": "2026-12-04T20:16:54.786Z",
+                "modified": "2026-07-30T06:32:44Z",
+                "published": "2026-07-30T06:32:37Z",
+                "url": "https://api.github.com/advisories/GHSA-hw7r-7v27-7388",
+                "html_url": "https://github.com/advisories/GHSA-hw7r-7v27-7388"
+            },
+            {
+                "id": "EUVD-2026-51022",
+                "imported": "2026-12-04T20:13:56.260Z",
+                "modified": "2026-07-30T12:35:31Z",
+                "published": "2026-07-30T06:02:50Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-51022",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-51022"
+            }
+        ]
+    }
+}

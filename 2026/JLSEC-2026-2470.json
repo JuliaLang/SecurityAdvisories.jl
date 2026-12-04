@@ -1,0 +1,110 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2470",
+    "modified": "2026-12-04T22:09:44.156Z",
+    "published": "2026-12-04T22:09:44.156Z",
+    "upstream": [
+        "CVE-2025-55132",
+        "GHSA-pm9v-wcw9-xgpv",
+        "EUVD-2026-3325"
+    ],
+    "summary": "A flaw in Node.js's permission model allows a file's access and modification timestamps to be...",
+    "details": "A flaw in Node.js's permission model allows a file's access and modification timestamps to be changed via `futimes()` even when the process has only read permissions. Unlike `utimes()`, `futimes()` does not apply the expected write-permission checks, which means file metadata can be modified in read-only directories. This behavior could be used to alter timestamps in ways that obscure activity, reducing the reliability of logs. This vulnerability affects users of the permission model on Node.js v20,  v22,  v24, and v25.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.0/AV:L/AC:L/PR:L/UI:R/S:U/C:L/I:N/A:N",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "NodeJS_20_jll",
+                "purl": "pkg:julia/NodeJS_20_jll?uuid=c7aee132-11e1-519c-8219-0a43005e73c2"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "NodeJS_22_jll",
+                "purl": "pkg:julia/NodeJS_22_jll?uuid=8fca9ca2-e7a1-5ccf-8c05-43be5a78664f"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-pm9v-wcw9-xgpv"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nodejs.org/en/blog/vulnerability/december-2025-security-releases"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2025-55132"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2025-55132",
+                "imported": "2026-12-04T20:13:54.399Z",
+                "modified": "2026-06-17T09:41:19.600Z",
+                "published": "2026-01-20T21:16:03.430Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2025-55132",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-55132",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "nodejs:node.js": [
+                        ">= 20.0.0, < 20.20.0",
+                        ">= 22.0.0, < 22.22.0",
+                        ">= 24.0.0, < 24.13.0",
+                        ">= 25.0.0, < 25.3.0"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-pm9v-wcw9-xgpv",
+                "imported": "2026-12-04T20:16:14.756Z",
+                "modified": "2026-01-21T21:30:30Z",
+                "published": "2026-01-20T21:31:35Z",
+                "url": "https://api.github.com/advisories/GHSA-pm9v-wcw9-xgpv",
+                "html_url": "https://github.com/advisories/GHSA-pm9v-wcw9-xgpv"
+            },
+            {
+                "id": "EUVD-2026-3325",
+                "imported": "2026-12-04T20:13:56.262Z",
+                "modified": "2026-01-21T18:53:03Z",
+                "published": "2026-01-20T20:41:55Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-3325",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-3325"
+            }
+        ]
+    }
+}
