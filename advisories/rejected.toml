@@ -3978,3 +3978,13 @@ reason = "The if_nametoindex descriptor leak was introduced after glibc 2.19 and
 aliases = ["GHSA-g7mw-cr59-r458", "EUVD-2019-12655"]
 packages = ["LinuxKernelHeaders_jll"]
 reason = "Affects the Linux kernel's KVM paravirtualized TLB flush implementation. LinuxKernelHeaders_jll ships only userspace API headers, not the kernel or its KVM implementation. Reviewed in #822."
+
+[CVE-2026-144455]
+aliases = ["GHSA-2hwr-p742-hmhw", "EUVD-2026-143774"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "Affects the LoongArch LASX YUV420P-to-RGB converters in libswscale/loongarch/yuv2rgb_lasx.c, which are compiled only when targeting LoongArch with LASX. None of FFMPEG_jll, FFMPEG_nogpl_jll, or FFplay_jll builds or ships LoongArch artifacts, and FFplay_jll ships only the ffplay binary and links libswscale from FFMPEG_jll. Reviewed in #837."
+
+[CVE-2026-144456]
+aliases = ["GHSA-3x95-cmfc-3v58", "EUVD-2026-143775"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "Affects get_fragment() in the DASH demuxer (libavformat/dashdec.c), which requires libxml2 (dash_demuxer_deps=libxml2). Neither FFMPEG_jll nor FFMPEG_nogpl_jll enables libxml2 or builds the DASH demuxer, and FFplay_jll ships only the ffplay binary and links libavformat from FFMPEG_jll. Reviewed in #837."
