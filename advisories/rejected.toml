@@ -3974,6 +3974,16 @@ reason = "Affects Git CMD (git-cmd.exe) prior to Git for Windows 2.40.1; all Git
 packages = ["GCCBootstrap_jll", "Glibc_jll"]
 reason = "The if_nametoindex descriptor leak was introduced after glibc 2.19 and fixed in glibc 2.29. Neither JLL ships a glibc version in that interval."
 
+[CVE-2026-140414]
+aliases = ["GHSA-259g-9xc2-mpmv", "GHSA-2674-w29h-wqvj", "EUVD-2026-140229"]
+packages = ["Wasmtime_jll"]
+reason = "Affects the atomic wait/notify stubs built when the Wasmtime threads feature is disabled. The JLL builds the CLI with the Cargo default threads feature and libwasmtime with the C API's default threads feature on every shipped platform. Reviewed in #824."
+
+[CVE-2026-140417]
+aliases = ["GHSA-3788-4w6p-p89m", "GHSA-hj27-mpw9-ff4c", "EUVD-2026-140226"]
+packages = ["Wasmtime_jll"]
+reason = "Affects Rust host functions that call Caller::get_module_export. The packaged CLI has no caller of that method, libwasmtime exposes only the separate name-based Caller::get_export path through wasmtime_caller_export_get, and the JLL does not ship the Rust API. Reviewed in #824."
+
 [CVE-2021-22921]
 packages = ["NodeJS_16_jll"]
 reason = "Affects the Node.js Windows installer. NodeJS_16_jll repackages the portable Windows ZIPs and ships node.exe, not the MSI installer. Reviewed in #832."
