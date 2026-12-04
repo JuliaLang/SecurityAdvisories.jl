@@ -1,0 +1,149 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2446",
+    "modified": "2026-12-04T21:46:30.597Z",
+    "published": "2026-12-04T21:46:30.597Z",
+    "upstream": [
+        "CVE-2026-115893",
+        "GHSA-mghf-wjfp-p5xm",
+        "EUVD-2026-109188"
+    ],
+    "summary": "Wasmtime: Cranelift backend on aarch64 can jump to incorrect target on large Wasm `br_table` instruction",
+    "details": "## Summary\n\nWhen running with the Cranelift compiler backend on an aarch64 target, Wasmtime can compile a Wasm module with more than ~256k targets on one `br_table` instruction in a way that results in an incorrect conditional branch target. This conditional branch could then jump to arbitrary other code (at an user-controlled offset), leading to arbitrary sandbox escapes.\n\n## Impact\n\nAny Wasmtime engine running on aarch64 with default settings can be forced to jump to arbitrary code by a user-controlled Wasm module. All versions of Wasmtime/Cranelift that support aarch64, since the initial release of that support in 2020 (before Wasmtime v1.0), are affected.\n\n## Patches\n\nWasmtime v36.0.19, v48.0.7, and v49.0.4 have been released which all fix this issue.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Wasmtime_jll",
+                "purl": "pkg:julia/Wasmtime_jll?uuid=d20e7296-4f3e-515c-90b9-d2595a77bf72"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-mghf-wjfp-p5xm"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/bytecodealliance/wasmtime/commit/222ff3a65dab9aa7011f8c246937751a0bac5abd"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/bytecodealliance/wasmtime/commit/994549891c8a706cb4f2809f9d17b9f67b31e618"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/bytecodealliance/wasmtime/commit/e61df1b454be9313d61a5f8de07722a421139bbe"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/bytecodealliance/wasmtime/commit/f517bd6e890c7c1291ab9fe05d8cc0c9f11e56aa"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/bytecodealliance/wasmtime/pull/14818"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/bytecodealliance/wasmtime/pull/14819"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/bytecodealliance/wasmtime/pull/14820"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/bytecodealliance/wasmtime/pull/14826"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/bytecodealliance/wasmtime/releases/tag/v36.0.19"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/bytecodealliance/wasmtime/releases/tag/v48.0.7"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/bytecodealliance/wasmtime/releases/tag/v49.0.4"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-mghf-wjfp-p5xm"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115893"
+        },
+        {
+            "type": "WEB",
+            "url": "https://rustsec.org/advisories/RUSTSEC-2026-0379.html"
+        }
+    ],
+    "credits": [
+        {
+            "name": "ilyas-mallah",
+            "contact": [
+                "https://github.com/ilyas-mallah"
+            ],
+            "type": "REPORTER"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-115893",
+                "imported": "2026-12-03T18:06:29.291Z",
+                "modified": "2026-10-29T19:17:17.093Z",
+                "published": "2026-10-23T22:16:58.820Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-115893",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115893",
+                "database_specific": {
+                    "status": "Deferred"
+                }
+            },
+            {
+                "id": "GHSA-mghf-wjfp-p5xm",
+                "imported": "2026-12-03T18:05:44.688Z",
+                "modified": "2026-10-28T21:14:15Z",
+                "published": "2026-10-28T21:14:14Z",
+                "url": "https://api.github.com/advisories/GHSA-mghf-wjfp-p5xm",
+                "html_url": "https://github.com/advisories/GHSA-mghf-wjfp-p5xm"
+            },
+            {
+                "id": "EUVD-2026-109188",
+                "imported": "2026-12-03T18:05:44.386Z",
+                "modified": "2026-10-29T18:20:01Z",
+                "published": "2026-10-23T21:29:33Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-109188",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-109188",
+                "affected": {
+                    "bytecodealliance:wasmtime": [
+                        "37.0.0, < 48.0.7",
+                        "49.0.0, < 49.0.4",
+                        "< 36.0.19"
+                    ]
+                }
+            }
+        ]
+    }
+}

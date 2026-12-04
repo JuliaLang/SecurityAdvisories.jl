@@ -1,0 +1,101 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2462",
+    "modified": "2026-12-04T21:46:30.597Z",
+    "published": "2026-12-04T21:46:30.597Z",
+    "upstream": [
+        "CVE-2026-121441",
+        "GHSA-9ccp-mgf6-9v48",
+        "EUVD-2026-115863"
+    ],
+    "summary": "Wasmtime before 36.0.19, 37.0.0 before 48.0.7, and 49.0.0 before 49.0.4 contains a request...",
+    "details": "Wasmtime before 36.0.19, 37.0.0 before 48.0.7, and 49.0.0 before 49.0.4 contains a request smuggling vulnerability in wasi-http that allows guests to set multiple conflicting content-length headers. Malicious guests can make the host send HTTP requests with conflicting content-length values to smuggle requests through servers or intermediaries that do not reject them.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Wasmtime_jll",
+                "purl": "pkg:julia/Wasmtime_jll?uuid=d20e7296-4f3e-515c-90b9-d2595a77bf72"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-9ccp-mgf6-9v48"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-r8xh-cgf7-392j"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121441"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/wasmtime-before-36.0.19-37.0.0-before-48.0.7-and-49.0.0-before-49.0.4-wasi-http-request-smuggling"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-121441",
+                "imported": "2026-12-03T18:06:00.773Z",
+                "modified": "2026-11-03T17:18:09.783Z",
+                "published": "2026-11-03T15:17:35.927Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-121441",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121441",
+                "database_specific": {
+                    "status": "Deferred"
+                }
+            },
+            {
+                "id": "GHSA-9ccp-mgf6-9v48",
+                "imported": "2026-12-03T18:06:58.267Z",
+                "modified": "2026-11-03T15:32:24Z",
+                "published": "2026-11-03T15:32:18Z",
+                "url": "https://api.github.com/advisories/GHSA-9ccp-mgf6-9v48",
+                "html_url": "https://github.com/advisories/GHSA-9ccp-mgf6-9v48"
+            },
+            {
+                "id": "EUVD-2026-115863",
+                "imported": "2026-12-03T18:05:44.385Z",
+                "modified": "2026-11-03T16:57:45Z",
+                "published": "2026-11-03T14:28:31Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-115863",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-115863",
+                "affected": {
+                    "bytecodealliance:wasmtime": [
+                        "0 <36.0.19",
+                        "37.0.0 <48.0.7",
+                        "49.0.0 <49.0.4"
+                    ]
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,102 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2464",
+    "modified": "2026-12-04T21:46:30.597Z",
+    "published": "2026-12-04T21:46:30.597Z",
+    "upstream": [
+        "CVE-2026-126407",
+        "GHSA-2gjh-4jcm-q34v",
+        "EUVD-2026-125036"
+    ],
+    "summary": "Wasmtime before 36.0.20, 37.0.0 before 48.0.8, 49.0.0 before 49.0.5, and 50.0.0 before 50.0.1...",
+    "details": "Wasmtime before 36.0.20, 37.0.0 before 48.0.8, 49.0.0 before 49.0.5, and 50.0.0 before 50.0.1 allocates untracked host memory when a component receives a borrow of a resource it defines itself, bypassing the per-store handle limit. A malicious guest component can repeatedly transfer such borrowed resources to consume arbitrary host memory, causing denial of service.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:H/PR:L/UI:R/S:U/C:N/I:N/A:H",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Wasmtime_jll",
+                "purl": "pkg:julia/Wasmtime_jll?uuid=d20e7296-4f3e-515c-90b9-d2595a77bf72"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-2gjh-4jcm-q34v"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-6fr9-xmw9-5352"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126407"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/wasmtime-before-36.0.20-denial-of-service-via-borrowed-resource-transfer"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-126407",
+                "imported": "2026-12-03T18:07:13.587Z",
+                "modified": "2026-11-13T16:18:23.423Z",
+                "published": "2026-11-13T10:17:45.637Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-126407",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-126407",
+                "database_specific": {
+                    "status": "Deferred"
+                }
+            },
+            {
+                "id": "GHSA-2gjh-4jcm-q34v",
+                "imported": "2026-12-03T18:08:29.389Z",
+                "modified": "2026-11-13T12:31:28Z",
+                "published": "2026-11-13T12:31:22Z",
+                "url": "https://api.github.com/advisories/GHSA-2gjh-4jcm-q34v",
+                "html_url": "https://github.com/advisories/GHSA-2gjh-4jcm-q34v"
+            },
+            {
+                "id": "EUVD-2026-125036",
+                "imported": "2026-12-03T18:05:44.384Z",
+                "modified": "2026-11-13T15:55:30Z",
+                "published": "2026-11-13T09:35:43Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-125036",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-125036",
+                "affected": {
+                    "bytecodealliance:wasmtime": [
+                        "0 <36.0.20",
+                        "37.0.0 <48.0.8",
+                        "49.0.0 <49.0.5",
+                        "50.0.0 <50.0.1"
+                    ]
+                }
+            }
+        ]
+    }
+}

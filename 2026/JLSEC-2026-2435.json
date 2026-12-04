@@ -1,0 +1,100 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2435",
+    "modified": "2026-12-04T21:46:30.597Z",
+    "published": "2026-12-04T21:46:30.597Z",
+    "upstream": [
+        "CVE-2026-115384",
+        "GHSA-6fff-wrjr-wjxr",
+        "EUVD-2026-108311"
+    ],
+    "summary": "Wasmtime 39.0.0 before 48.0.4 and 49.0.0 before 49.0.2 contains a stack buffer overflow...",
+    "details": "Wasmtime 39.0.0 before 48.0.4 and 49.0.0 before 49.0.2 contains a stack buffer overflow vulnerability that allows malicious guests to write ~16KB to the native stack via unvalidated async callback result types. Attackers can supply components with mistyped component-model-async callback functions to overwrite return addresses, crashing the host or escaping the sandbox.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "39.0.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Wasmtime_jll",
+                "purl": "pkg:julia/Wasmtime_jll?uuid=d20e7296-4f3e-515c-90b9-d2595a77bf72"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-6fff-wrjr-wjxr"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-32h6-97mm-8q3c"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115384"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/wasmtime-39.0.0-before-48.0.4-and-49.0.0-before-49.0.2-stack-buffer-overflow"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-115384",
+                "imported": "2026-12-03T18:07:04.059Z",
+                "modified": "2026-10-29T04:18:27.420Z",
+                "published": "2026-10-22T19:17:45.543Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-115384",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-115384",
+                "database_specific": {
+                    "status": "Deferred"
+                }
+            },
+            {
+                "id": "GHSA-6fff-wrjr-wjxr",
+                "imported": "2026-12-03T18:08:10.269Z",
+                "modified": "2026-10-22T21:32:44Z",
+                "published": "2026-10-22T21:32:43Z",
+                "url": "https://api.github.com/advisories/GHSA-6fff-wrjr-wjxr",
+                "html_url": "https://github.com/advisories/GHSA-6fff-wrjr-wjxr"
+            },
+            {
+                "id": "EUVD-2026-108311",
+                "imported": "2026-12-03T18:05:44.387Z",
+                "modified": "2026-10-29T02:30:40Z",
+                "published": "2026-10-22T19:13:51Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-108311",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-108311",
+                "affected": {
+                    "bytecodealliance:wasmtime": [
+                        "39.0.0 <48.0.4",
+                        "49.0.0 <49.0.2"
+                    ]
+                }
+            }
+        ]
+    }
+}

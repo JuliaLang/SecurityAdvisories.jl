@@ -1,0 +1,100 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2461",
+    "modified": "2026-12-04T21:46:30.597Z",
+    "published": "2026-12-04T21:46:30.597Z",
+    "upstream": [
+        "CVE-2026-121440",
+        "GHSA-j86m-34pm-p9mv",
+        "EUVD-2026-115862"
+    ],
+    "summary": "Wasmtime 46.0.0 before 48.0.7 and 49.0.0 before 49.0.4 fails to check forwarded trailers against...",
+    "details": "Wasmtime 46.0.0 before 48.0.7 and 49.0.0 before 49.0.4 fails to check forwarded trailers against the `WasiHttpHooks::is_forbidden_header` hook in wasi-http p3. WASIp3 guests can forward a request or response body so its trailers skip embedder-customized forbidden header filtering, undermining header restrictions the embedder intended.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "46.0.1+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Wasmtime_jll",
+                "purl": "pkg:julia/Wasmtime_jll?uuid=d20e7296-4f3e-515c-90b9-d2595a77bf72"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-j86m-34pm-p9mv"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-jxcf-8qw5-5c33"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121440"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/wasmtime-46.0.0-before-48.0.7-and-49.0.0-before-49.0.4-forwarded-trailers-header-filter-bypass"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-121440",
+                "imported": "2026-12-03T18:06:32.514Z",
+                "modified": "2026-11-03T19:18:03.383Z",
+                "published": "2026-11-03T15:17:35.707Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-121440",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-121440",
+                "database_specific": {
+                    "status": "Deferred"
+                }
+            },
+            {
+                "id": "GHSA-j86m-34pm-p9mv",
+                "imported": "2026-12-03T18:08:23.905Z",
+                "modified": "2026-11-03T15:32:18Z",
+                "published": "2026-11-03T15:32:18Z",
+                "url": "https://api.github.com/advisories/GHSA-j86m-34pm-p9mv",
+                "html_url": "https://github.com/advisories/GHSA-j86m-34pm-p9mv"
+            },
+            {
+                "id": "EUVD-2026-115862",
+                "imported": "2026-12-03T18:05:44.385Z",
+                "modified": "2026-11-03T18:28:48Z",
+                "published": "2026-11-03T14:28:31Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-115862",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-115862",
+                "affected": {
+                    "bytecodealliance:wasmtime": [
+                        "46.0.0 <48.0.7",
+                        "49.0.0 <49.0.4"
+                    ]
+                }
+            }
+        ]
+    }
+}

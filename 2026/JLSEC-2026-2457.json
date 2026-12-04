@@ -1,0 +1,106 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2457",
+    "modified": "2026-12-04T21:46:30.597Z",
+    "published": "2026-12-04T21:46:30.597Z",
+    "upstream": [
+        "CVE-2026-119141",
+        "GHSA-7w3v-6qhp-7c4h",
+        "EUVD-2026-113208"
+    ],
+    "summary": "Wasmtime can panic when a component calls into the host from realloc",
+    "details": "Wasmtime did not clear the `may_leave` flag during realloc while lowering component-model streams or futures. The vendor reports that versions before 46.0.0 are also affected when built with `component-model-async`, which Wasmtime_jll enables in its CLI starting with 39.0.0+0. Upstream fixed the issue in Wasmtime 48.0.6 and 49.0.3.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "39.0.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Wasmtime_jll",
+                "purl": "pkg:julia/Wasmtime_jll?uuid=d20e7296-4f3e-515c-90b9-d2595a77bf72"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-7w3v-6qhp-7c4h"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-7v24-42x9-pxf7"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119141"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/wasmtime-46.0.0-before-48.0.6-and-49.0.0-before-49.0.3-host-panic-via-realloc"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "overridden_affected": {
+            "bytecodealliance:wasmtime": [
+                "46.0.0 <48.0.6",
+                "49.0.0 <49.0.3"
+            ]
+        },
+        "sources": [
+            {
+                "id": "CVE-2026-119141",
+                "imported": "2026-12-03T18:06:03.951Z",
+                "modified": "2026-10-29T17:18:07.937Z",
+                "published": "2026-10-29T16:18:07.670Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-119141",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-119141",
+                "database_specific": {
+                    "status": "Deferred"
+                }
+            },
+            {
+                "id": "GHSA-7w3v-6qhp-7c4h",
+                "imported": "2026-12-03T18:06:42.270Z",
+                "modified": "2026-10-29T18:31:02Z",
+                "published": "2026-10-29T18:31:01Z",
+                "url": "https://api.github.com/advisories/GHSA-7w3v-6qhp-7c4h",
+                "html_url": "https://github.com/advisories/GHSA-7w3v-6qhp-7c4h"
+            },
+            {
+                "id": "EUVD-2026-113208",
+                "imported": "2026-12-03T18:05:44.386Z",
+                "modified": "2026-10-29T17:14:25Z",
+                "published": "2026-10-29T15:58:20Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-113208",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-113208",
+                "affected": {
+                    "bytecodealliance:wasmtime": [
+                        "46.0.0 <48.0.6",
+                        "49.0.0 <49.0.3"
+                    ]
+                }
+            }
+        ]
+    }
+}
