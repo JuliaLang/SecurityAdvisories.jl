@@ -1,12 +1,12 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-2388",
-    "modified": "2026-12-03T21:04:54.354Z",
+    "modified": "2026-12-04T14:33:50.444Z",
     "published": "2026-12-03T21:04:54.354Z",
     "upstream": [
         "CVE-2023-43114"
     ],
-    "details": "An issue was discovered in Qt before 5.15.16, 6.x before 6.2.10, and 6.3.x through 6.5.x before 6.5.3 on Windows. When using the GDI font engine, if a corrupted font is loaded via `QFontDatabase::addApplicationFontFromData`, then it can cause the application to crash because of missing length checks.",
+    "details": "**Note:** This vulnerability affects only Windows builds of `Qt_jll`, `Qt5Base_jll`, and `Qt6Base_jll`. Non-Windows builds do not use the affected GDI font engine.\n\nAn issue was discovered in Qt before 5.15.16, 6.x before 6.2.10, and 6.3.x through 6.5.x before 6.5.3 on Windows. When using the GDI font engine, if a corrupted font is loaded via `QFontDatabase::addApplicationFontFromData`, then it can cause the application to crash because of missing length checks.",
     "severity": [
         {
             "type": "CVSS_V3",

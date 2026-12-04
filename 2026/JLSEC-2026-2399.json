@@ -1,7 +1,7 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-2399",
-    "modified": "2026-12-03T21:04:54.354Z",
+    "modified": "2026-12-04T14:33:50.444Z",
     "published": "2026-12-03T21:04:54.354Z",
     "upstream": [
         "CVE-2026-107590",
@@ -9,7 +9,7 @@
         "EUVD-2026-110826"
     ],
     "summary": "An out-of-bounds write vulnerability in the Qt QTextCodec iconv-based encoding of the Qt 5...",
-    "details": "An out-of-bounds write vulnerability in the Qt QTextCodec iconv-based encoding of the Qt 5 Compatibility APIs module (Qt Core in Qt 5 and earlier) impacts Qt. Under certain conditions, encoding text with QTextCodec may write outside an internal buffer. This can cause the application to crash and may affect data integrity.",
+    "details": "**Note:** This vulnerability affects only builds of `Qt_jll` and `Qt65Compat_jll` that include the optional `QIconvCodec` implementation. Builds without that codec are not affected.\n\nAn out-of-bounds write vulnerability in the Qt QTextCodec iconv-based encoding of the Qt 5 Compatibility APIs module (Qt Core in Qt 5 and earlier) impacts Qt. Under certain conditions, encoding text with QTextCodec may write outside an internal buffer. This can cause the application to crash and may affect data integrity.",
     "severity": [
         {
             "type": "CVSS_V4",
