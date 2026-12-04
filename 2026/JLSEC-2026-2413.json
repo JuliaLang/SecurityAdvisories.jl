@@ -1,0 +1,103 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2413",
+    "modified": "2026-12-04T00:28:12.987Z",
+    "published": "2026-12-04T00:28:12.987Z",
+    "upstream": [
+        "CVE-2026-106583",
+        "GHSA-99hr-wq4p-x49q",
+        "EUVD-2026-94104"
+    ],
+    "summary": "Command-line username injection in OpenSSH",
+    "details": "**Platform note (OpenSSH_jll):**\n\n  - **Non-Windows:** All versions before `10.6.1+0` are affected. `10.6.1+0` ships the fix in Portable OpenSSH 10.6p1.\n  - **Windows:** All versions are affected through `10.6.2+0`, the latest release at review time. It repackages Win32-OpenSSH 10.4.0.0p1-Preview, which does not include the fix.\n\nIn ssh in OpenSSH before 10.6, a $ or \\ character can occur in a command-line username, leading to injection.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "OpenSSH_jll",
+                "purl": "pkg:julia/OpenSSH_jll?uuid=9bd350c2-7e96-507f-8002-3f2e150b4e1b"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-99hr-wq4p-x49q"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-106583"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.openssh.org/releasenotes.html#10.6"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "overridden_affected": {
+            "OpenBSD:OpenSSH": [
+                "0 <10.6"
+            ],
+            "openbsd:openssh": [
+                "< 10.6"
+            ]
+        },
+        "sources": [
+            {
+                "id": "CVE-2026-106583",
+                "imported": "2026-12-03T16:10:53.449Z",
+                "modified": "2026-10-15T19:17:18.523Z",
+                "published": "2026-10-07T00:17:20.743Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-106583",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-106583",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "openbsd:openssh": [
+                        "< 10.6"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-99hr-wq4p-x49q",
+                "imported": "2026-12-03T16:10:59.654Z",
+                "modified": "2026-10-07T00:31:45Z",
+                "published": "2026-10-07T00:31:36Z",
+                "url": "https://api.github.com/advisories/GHSA-99hr-wq4p-x49q",
+                "html_url": "https://github.com/advisories/GHSA-99hr-wq4p-x49q"
+            },
+            {
+                "id": "EUVD-2026-94104",
+                "imported": "2026-12-03T16:10:54.644Z",
+                "modified": "2026-10-15T18:10:20Z",
+                "published": "2026-10-06T23:42:14Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-94104",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-94104",
+                "affected": {
+                    "OpenBSD:OpenSSH": [
+                        "0 <10.6"
+                    ]
+                }
+            }
+        ]
+    }
+}

@@ -1,0 +1,107 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2412",
+    "modified": "2026-12-04T00:28:12.987Z",
+    "published": "2026-12-04T00:28:12.987Z",
+    "upstream": [
+        "CVE-2026-106582",
+        "GHSA-9xxf-58mh-q784",
+        "EUVD-2026-94004"
+    ],
+    "summary": "In sshd and ssh in OpenSSH before 10.6, an LZ77 dictionary coder can be used even though this is...",
+    "details": "**Platform note (OpenSSH_jll):**\n\n  - **Non-Windows:** All versions before `10.6.1+0` are affected. `10.6.1+0` ships the fix in Portable OpenSSH 10.6p1.\n  - **Windows:** All versions are affected through `10.6.2+0`, the latest release at review time. It repackages Win32-OpenSSH 10.4.0.0p1-Preview, which does not include the fix.\n\nIn sshd and ssh in OpenSSH before 10.6, an LZ77 dictionary coder can be used even though this is contraindicated by the arXiv 2609.07709 \"Crossing the Streams\" findings.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "OpenSSH_jll",
+                "purl": "pkg:julia/OpenSSH_jll?uuid=9bd350c2-7e96-507f-8002-3f2e150b4e1b"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://arxiv.org/abs/2609.07709"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-9xxf-58mh-q784"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-106582"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.openssh.org/releasenotes.html#10.6"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "overridden_affected": {
+            "OpenBSD:OpenSSH": [
+                "0 <10.6"
+            ],
+            "openbsd:openssh": [
+                "< 10.6"
+            ]
+        },
+        "sources": [
+            {
+                "id": "CVE-2026-106582",
+                "imported": "2026-12-03T16:10:53.448Z",
+                "modified": "2026-10-13T14:57:12.573Z",
+                "published": "2026-10-06T21:17:19.370Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-106582",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-106582",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "openbsd:openssh": [
+                        "< 10.6"
+                    ]
+                }
+            },
+            {
+                "id": "GHSA-9xxf-58mh-q784",
+                "imported": "2026-12-03T16:11:04.665Z",
+                "modified": "2026-10-06T21:32:09Z",
+                "published": "2026-10-06T21:32:04Z",
+                "url": "https://api.github.com/advisories/GHSA-9xxf-58mh-q784",
+                "html_url": "https://github.com/advisories/GHSA-9xxf-58mh-q784"
+            },
+            {
+                "id": "EUVD-2026-94004",
+                "imported": "2026-12-03T16:10:54.645Z",
+                "modified": "2026-10-07T14:05:31Z",
+                "published": "2026-10-06T20:35:32Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-94004",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-94004",
+                "affected": {
+                    "OpenBSD:OpenSSH": [
+                        "0 <10.6"
+                    ]
+                }
+            }
+        ]
+    }
+}

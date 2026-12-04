@@ -1,0 +1,146 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2410",
+    "modified": "2026-12-04T00:28:12.987Z",
+    "published": "2026-12-04T00:28:12.987Z",
+    "upstream": [
+        "CVE-2025-26466"
+    ],
+    "details": "**Platform note (OpenSSH_jll):**\n\n  - **Non-Windows:** Versions from `9.9.1+0` up to but not including `9.9.2+0` are affected. `9.9.2+0` ships the fix in Portable OpenSSH 9.9p2.\n  - **Windows:** Versions from `9.9.1+0` up to but not including `10.2.1+0` are affected. `10.2.1+0` repackages Win32-OpenSSH 9.8.3.0p2-Preview with the backported fix.\n\nA flaw was found in the OpenSSH package. For each ping packet the SSH server receives, a pong packet is allocated in a memory buffer and stored in a queue of packages. It is only freed when the server/client key exchange has finished. A malicious client may keep sending such packages, leading to an uncontrolled increase in memory consumption on the server side. Consequently, the server may become unavailable, resulting in a denial of service attack.\n\nThe [original report](https://seclists.org/oss-sec/2025/q1/144) also identifies the SSH client, which OpenSSH_jll ships.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:H",
+            "source": "NVD"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "9.9.1+0"
+                        },
+                        {
+                            "fixed": "10.2.1+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "OpenSSH_jll",
+                "purl": "pkg:julia/OpenSSH_jll?uuid=9bd350c2-7e96-507f-8002-3f2e150b4e1b"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "http://seclists.org/fulldisclosure/2025/Feb/18"
+        },
+        {
+            "type": "WEB",
+            "url": "http://seclists.org/fulldisclosure/2025/May/7"
+        },
+        {
+            "type": "WEB",
+            "url": "http://seclists.org/fulldisclosure/2025/May/8"
+        },
+        {
+            "type": "WEB",
+            "url": "https://access.redhat.com/errata/RHBA-2025:6305"
+        },
+        {
+            "type": "WEB",
+            "url": "https://access.redhat.com/errata/RHSA-2025:6993"
+        },
+        {
+            "type": "WEB",
+            "url": "https://access.redhat.com/security/cve/CVE-2025-26466"
+        },
+        {
+            "type": "WEB",
+            "url": "https://bugzilla.redhat.com/show_bug.cgi?id=2345043"
+        },
+        {
+            "type": "WEB",
+            "url": "https://bugzilla.suse.com/show_bug.cgi?id=1237041"
+        },
+        {
+            "type": "WEB",
+            "url": "https://cert-portal.siemens.com/productcert/html/ssa-398330.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://seclists.org/oss-sec/2025/q1/144"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security-tracker.debian.org/tracker/CVE-2025-26466"
+        },
+        {
+            "type": "WEB",
+            "url": "https://security.netapp.com/advisory/ntap-20250228-0002/"
+        },
+        {
+            "type": "WEB",
+            "url": "https://ubuntu.com/security/CVE-2025-26466"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.openwall.com/lists/oss-security/2025/02/18/1"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.openwall.com/lists/oss-security/2025/02/18/4"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.qualys.com/2025/02/18/openssh-mitm-dos.txt"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.qualys.com/2025/02/18/openssh-mitm-dos.txt"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vicarius.io/vsociety/posts/cve-2025-26466-detection-script-memory-consumption-vulnerability-in-openssh"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vicarius.io/vsociety/posts/cve-2025-26466-mitigation-script-memory-consumption-vulnerability-in-openssh"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2025-26466",
+                "imported": "2026-12-03T16:10:53.441Z",
+                "modified": "2026-11-24T09:17:05.233Z",
+                "published": "2025-02-28T22:15:40.080Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2025-26466",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2025-26466",
+                "database_specific": {
+                    "status": "Modified"
+                },
+                "affected": {
+                    "openbsd:openssh": [
+                        "= 9.5-p1",
+                        "= 9.6-",
+                        "= 9.6-p1",
+                        "= 9.7-",
+                        "= 9.7-p1",
+                        "= 9.8-",
+                        "= 9.8-p1",
+                        "= 9.9-",
+                        "= 9.9-p1"
+                    ]
+                }
+            }
+        ]
+    }
+}
