@@ -3949,3 +3949,7 @@ reason = "Affects the Git for Windows installer executable (DLL side-loading nex
 [CVE-2023-29012]
 packages = ["Git_jll"]
 reason = "Affects Git CMD (git-cmd.exe) prior to Git for Windows 2.40.1; all Git_jll releases prior to 2.40.1 (2.23.0+0 through 2.36.1+2) copied only mingw{32,64}/* from the archive and did not ship git-cmd.exe. Reviewed in #784."
+
+[CVE-2022-3563]
+packages = ["BlueZ_jll"]
+reason = "Affects the tools/mgmt-tester test program, built only with --enable-testing (and never installed); BlueZ_jll's recipe does not enable testing and ships no mgmt-tester. Its 5.54 source also predates the read_50_controller_cap_complete test. Reviewed in #830."
