@@ -3983,6 +3983,10 @@ aliases = ["GHSA-g7mw-cr59-r458", "EUVD-2019-12655"]
 packages = ["LinuxKernelHeaders_jll"]
 reason = "Affects the Linux kernel's KVM paravirtualized TLB flush implementation. LinuxKernelHeaders_jll ships only userspace API headers, not the kernel or its KVM implementation. Reviewed in #822."
 
+[CVE-2022-3563]
+packages = ["BlueZ_jll"]
+reason = "Affects the tools/mgmt-tester test program, built only with --enable-testing (and never installed); BlueZ_jll's recipe does not enable testing and ships no mgmt-tester. Its 5.54 source also predates the read_50_controller_cap_complete test. Reviewed in #830."
+
 [CVE-2026-144455]
 aliases = ["GHSA-2hwr-p742-hmhw", "EUVD-2026-143774"]
 packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
