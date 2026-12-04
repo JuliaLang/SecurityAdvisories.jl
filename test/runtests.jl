@@ -379,18 +379,21 @@ test_source(; kw...) = AdvisorySource(; id="CVE-2025-99999", imported=DateTime(2
     published=DateTime(2025,1,1), url="https://example.com", html_url="https://example.com", kw...)
 
 # Run `f()` with the component maps (normally computed from GeneralMetadata and Repology
-# data) replaced by fixtures, so component-to-package associations are under test control
-function with_component_maps(f; projects, packages)
+# data) replaced by fixtures, so component-to-package associations are under test control.
+# The optional `components` likewise replace the upstream versions that each package
+# version builds, as `package => package version => project => upstream versions`.
+function with_component_maps(f; projects, packages, components=nothing)
     # Ensure the real caches are populated so they can be restored afterwards
     SecurityAdvisories.upstream_projects_by_vendor_product("_", "_")
     SecurityAdvisories.packages_with_project("_")
-    ups, pwp = SecurityAdvisories.UPSTREAM_PROJECTS_BY_VENDOR_PRODUCT, SecurityAdvisories.PACKAGES_WITH_PROJECT
-    old = (ups[], pwp[])
+    ups, pwp, pc = SecurityAdvisories.UPSTREAM_PROJECTS_BY_VENDOR_PRODUCT, SecurityAdvisories.PACKAGES_WITH_PROJECT, SecurityAdvisories.PACKAGE_COMPONENTS
+    old = (ups[], pwp[], pc[])
     ups[], pwp[] = projects, packages
+    isnothing(components) || (pc[] = components)
     try
         return f()
     finally
-        ups[], pwp[] = old
+        ups[], pwp[], pc[] = old
     end
 end
 @testset "overridden upstream claims" begin
@@ -525,27 +528,38 @@ end
 end
 
 @testset "recipe update candidates" begin
+    using SecurityAdvisories: tracked_upstream_version, first_fixed_version
+    using DataStructures: OrderedDict
     unbounded = [VR{VersionNumber}(">= 1.0.0")]
     bounded = [VR{VersionNumber}(">= 1.0.0, < 2.0.0")]
     upstreams(versions...) = [test_source(affected=Dict("vendor:product" => collect(String, versions)))]
     jll(; kw...) = Advisory(; affected=[PackageVulnerability(pkg="Zstd_jll", ranges=unbounded)], kw...)
-    candidates(adv; pkgs=["Zstd_jll"]) =
+    # The upstream versions each package version builds, with the newest release last
+    builds(pkg, versions...) = Dict{String,Any}(pkg => OrderedDict{String,Any}(v => Dict{String,Any}(c) for (v, c) in versions))
+    zstd(upstream="1.5.6"; proj="testproj") = builds("Zstd_jll", "1.5.5+0" => Dict(proj => ["1.5.5"]), "1.5.6+0" => Dict(proj => [upstream]))
+    candidates(adv; pkgs=["Zstd_jll"], components=zstd()) =
         with_component_maps(projects=Dict(("vendor","product") => ["testproj"]),
-                            packages=Dict("testproj" => pkgs)) do
+                            packages=Dict("testproj" => pkgs); components) do
             recipe_update_candidates(adv)
         end
 
-    # An unbounded JLL whose upstream fix version is known (an exclusive upper bound) is actionable
+    # An unbounded JLL whose upstream fix version is known (an exclusive upper bound on a
+    # range that the version it builds is within) is actionable
     @test candidates(jll(jlsec_sources=upstreams("< 1.5.7"))) == ["Zstd" => VersionString("1.5.7", "testproj")]
-    # ... using the largest fixed version across ranges, even non-semver-ish ones
-    @test candidates(jll(jlsec_sources=upstreams(">= 1.0.0, < 1.4.0", "< 1.5.7"))) == ["Zstd" => VersionString("1.5.7", "testproj")]
-    @test candidates(jll(jlsec_sources=upstreams("< 4.3.2p2", "< 4.3.2p10"))) == ["Zstd" => VersionString("4.3.2p10", "testproj")]
+    @test candidates(jll(jlsec_sources=upstreams(">= 1.5.0, < 1.5.7"))) == ["Zstd" => VersionString("1.5.7", "testproj")]
+    # ... using the fix for the release series that the JLL builds, not the largest one
+    @test candidates(jll(jlsec_sources=upstreams(">= 1.0.0, < 1.5.7", ">= 2.0.0, < 2.4.1"))) == ["Zstd" => VersionString("1.5.7", "testproj")]
+    @test candidates(jll(jlsec_sources=upstreams("< 1.4.9", ">= 1.5.0, < 1.5.7", ">= 2.0.0, < 2.4.1"))) == ["Zstd" => VersionString("1.5.7", "testproj")]
+    # ... and one that satisfies every source, even with non-semver-ish versions
+    @test candidates(jll(jlsec_sources=upstreams("< 1.5.7", "< 1.5.8"))) == ["Zstd" => VersionString("1.5.8", "testproj")]
+    @test candidates(jll(jlsec_sources=upstreams("< 1.5.7", ">= 1.5.7, < 1.5.9"))) == ["Zstd" => VersionString("1.5.9", "testproj")]
+    @test candidates(jll(jlsec_sources=upstreams("< 1.5.6p2", "< 1.5.6p10"))) == ["Zstd" => VersionString("1.5.6p10", "testproj")]
 
     # Ranges that don't identify a fixed version (inclusively bounded, unbounded, exact,
     # or unparseable ones) are ignored...
     @test isempty(candidates(jll(jlsec_sources=upstreams("<= 1.5.7"))))
     @test isempty(candidates(jll(jlsec_sources=upstreams("*"))))
-    @test isempty(candidates(jll(jlsec_sources=upstreams("= 1.5.7"))))
+    @test isempty(candidates(jll(jlsec_sources=upstreams("= 1.5.6"))))
     @test isempty(candidates(jll(jlsec_sources=upstreams("who knows"))))
     # ... and don't veto ranges that do — such as when a second source reports a looser range
     @test candidates(jll(jlsec_sources=upstreams("< 1.5.7", "<= 1.5.7"))) == ["Zstd" => VersionString("1.5.7", "testproj")]
@@ -559,13 +573,42 @@ end
     # Nor when the upstream component belongs to some other package
     @test isempty(candidates(jll(jlsec_sources=upstreams("< 1.5.7")); pkgs=["Other_jll"]))
 
+    # A fix that the JLL already builds, or for a series it isn't in, is not an update
+    @test isempty(candidates(jll(jlsec_sources=upstreams("< 1.5.6"))))
+    @test isempty(candidates(jll(jlsec_sources=upstreams("< 1.5.2"))))
+    @test isempty(candidates(jll(jlsec_sources=upstreams(">= 2.0.0, < 2.4.1"))))
+    # Nor is one that isn't identified by a version
+    @test isempty(candidates(jll(jlsec_sources=upstreams("< b4c199c5906ff53368926c2a5839881f41957e7f"))))
+
+    # Only the upstream project whose versions the JLL's own follow can be updated: not
+    # a component that it merely bundles at some unrelated version
+    @test isempty(candidates(jll(jlsec_sources=upstreams("< 3.5.7")); components=zstd("3.5.6")))
+    @test isempty(candidates(jll(jlsec_sources=upstreams("< 2025-10-15")); components=zstd("2025-07-23")))
+    @test isempty(candidates(jll(jlsec_sources=upstreams("< 1.5.7")); components=builds("Zstd_jll", "1.5.6+0" => Dict("other" => ["1.5.6"]))))
+    @test isempty(candidates(jll(jlsec_sources=upstreams("< 1.5.7")); components=builds("Other_jll")))
+    with_component_maps(projects=Dict{Tuple{String,String},Vector{String}}(), packages=Dict{String,Vector{String}}(),
+                        components=merge(zstd("1.5.6.3"), builds("GCC_jll", "14.2.0+1" => Dict("binutils" => ["2.29.1", "2.43.1"], "gcc" => ["14.2"])),
+                                         builds("New_jll", "1.0.0+0" => Dict("p" => ["1.0"]), "1.1.0+0" => Dict{String,Any}()))) do
+        @test tracked_upstream_version("Zstd_jll", "testproj") == VersionString("1.5.6.3", "testproj")
+        @test tracked_upstream_version("GCC_jll", "gcc") == VersionString("14.2", "gcc")
+        @test tracked_upstream_version("GCC_jll", "binutils") === nothing
+        # The newest release with component tracking is what counts
+        @test tracked_upstream_version("New_jll", "p") == VersionString("1.0", "p")
+        @test tracked_upstream_version("Unknown_jll", "p") === nothing
+    end
+    ranges(strs...) = VR{VersionString}.(strs)
+    @test first_fixed_version(VersionString("20.12.2"), ranges(">= 18.0, < 18.20.6", ">= 20.0, < 20.18.2", ">= 22.0, < 22.13.1")) == VersionString("20.18.2")
+    @test first_fixed_version(VersionString("7.2.9"), ranges("< 7.1.0")) === nothing
+
     # Fixed versions follow the upstream project's versioning scheme...
     imagemagick = "repology.org/project/imagemagick"
-    @test with_component_maps(projects=Dict(("vendor","product") => [imagemagick]), packages=Dict(imagemagick => ["Zstd_jll"])) do
-        recipe_update_candidates(jll(jlsec_sources=upstreams("< 7.1.2-1", "< 7.1.2")))
-    end == ["Zstd" => VersionString("7.1.2-1", "imagemagick")]
+    @test with_component_maps(projects=Dict(("vendor","product") => [imagemagick]), packages=Dict(imagemagick => ["Zstd_jll"]),
+                              components=zstd("1.5.6-9"; proj=imagemagick)) do
+        recipe_update_candidates(jll(jlsec_sources=upstreams("< 1.5.7-1", "< 1.5.7")))
+    end == ["Zstd" => VersionString("1.5.7-1", "imagemagick")]
     # ... and each of a package's upstream projects gets its own candidate
-    @test with_component_maps(projects=Dict(("vendor","product") => ["a", "b"]), packages=Dict("a" => ["Zstd_jll"], "b" => ["Zstd_jll"])) do
+    @test with_component_maps(projects=Dict(("vendor","product") => ["a", "b"]), packages=Dict("a" => ["Zstd_jll"], "b" => ["Zstd_jll"]),
+                              components=builds("Zstd_jll", "1.5.6+0" => Dict("a" => ["1.5.6"], "b" => ["1.5.6"]))) do
         recipe_update_candidates(jll(jlsec_sources=upstreams("< 1.5.7")))
     end == ["Zstd" => VersionString("1.5.7", "a"), "Zstd" => VersionString("1.5.7", "b")]
 
