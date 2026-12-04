@@ -3996,3 +3996,8 @@ reason = "Affects the LoongArch LASX YUV420P-to-RGB converters in libswscale/loo
 aliases = ["GHSA-3x95-cmfc-3v58", "EUVD-2026-143775"]
 packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
 reason = "Affects get_fragment() in the DASH demuxer (libavformat/dashdec.c), which requires libxml2 (dash_demuxer_deps=libxml2). Neither FFMPEG_jll nor FFMPEG_nogpl_jll enables libxml2 or builds the DASH demuxer, and FFplay_jll ships only the ffplay binary and links libavformat from FFMPEG_jll. Reviewed in #837."
+
+[CVE-2026-105939]
+aliases = ["GHSA-hqq7-47x5-xf4x", "EUVD-2026-144074"]
+packages = ["Qt65Compat_jll", "Qt6Base_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Wayland_jll"]
+reason = "Affects QWebSocket and QWebSocketServer in the separate Qt WebSockets (qtwebsockets) module; none of these JLLs builds or ships that module. Reviewed in #839."
