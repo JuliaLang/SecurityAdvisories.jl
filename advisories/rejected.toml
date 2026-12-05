@@ -4028,6 +4028,16 @@ reason = "Affects Rust host functions that call Caller::get_module_export. The p
 packages = ["NodeJS_16_jll"]
 reason = "Affects the Node.js Windows installer. NodeJS_16_jll repackages the portable Windows ZIPs and ships node.exe, not the MSI installer. Reviewed in #832."
 
+[CVE-2026-21715]
+aliases = ["GHSA-8jgr-5cgv-g667", "EUVD-2026-17178"]
+packages = ["NodeJS_16_jll", "NodeJS_18_jll", "libnode_jll"]
+reason = "Affects enforcement of filesystem read restrictions in Node.js's Permission Model, which was introduced in Node.js 20. NodeJS_16_jll and NodeJS_18_jll ship Node.js 16 and 18 respectively, and libnode_jll ships Node.js 14, 16, and 18; none includes the Permission Model. Reviewed in #848."
+
+[CVE-2026-21716]
+aliases = ["GHSA-22vj-v4r3-878v", "EUVD-2026-17180"]
+packages = ["NodeJS_16_jll", "NodeJS_18_jll", "libnode_jll"]
+reason = "Affects enforcement of filesystem write restrictions in Node.js's Permission Model, which was introduced in Node.js 20. NodeJS_16_jll and NodeJS_18_jll ship Node.js 16 and 18 respectively, and libnode_jll ships Node.js 14, 16, and 18; none includes the Permission Model. Reviewed in #848."
+
 [CVE-2019-3016]
 aliases = ["GHSA-g7mw-cr59-r458", "EUVD-2019-12655"]
 packages = ["LinuxKernelHeaders_jll"]
