@@ -4014,6 +4014,16 @@ reason = "Affects handle_opt() in the built-in TCP/IP stack. The JLL uses OS soc
 packages = ["GCCBootstrap_jll", "Glibc_jll"]
 reason = "The if_nametoindex descriptor leak was introduced after glibc 2.19 and fixed in glibc 2.29. Neither JLL ships a glibc version in that interval."
 
+[CVE-2026-140414]
+aliases = ["GHSA-259g-9xc2-mpmv", "GHSA-2674-w29h-wqvj", "EUVD-2026-140229"]
+packages = ["Wasmtime_jll"]
+reason = "Affects the atomic wait/notify stubs built when the Wasmtime threads feature is disabled. The JLL builds the CLI with the Cargo default threads feature and libwasmtime with the C API's default threads feature on every shipped platform. Reviewed in #824."
+
+[CVE-2026-140417]
+aliases = ["GHSA-3788-4w6p-p89m", "GHSA-hj27-mpw9-ff4c", "EUVD-2026-140226"]
+packages = ["Wasmtime_jll"]
+reason = "Affects Rust host functions that call Caller::get_module_export. The packaged CLI has no caller of that method, libwasmtime exposes only the separate name-based Caller::get_export path through wasmtime_caller_export_get, and the JLL does not ship the Rust API. Reviewed in #824."
+
 [CVE-2021-22921]
 packages = ["NodeJS_16_jll"]
 reason = "Affects the Node.js Windows installer. NodeJS_16_jll repackages the portable Windows ZIPs and ships node.exe, not the MSI installer. Reviewed in #832."
@@ -4036,3 +4046,8 @@ reason = "Affects the LoongArch LASX YUV420P-to-RGB converters in libswscale/loo
 aliases = ["GHSA-3x95-cmfc-3v58", "EUVD-2026-143775"]
 packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
 reason = "Affects get_fragment() in the DASH demuxer (libavformat/dashdec.c), which requires libxml2 (dash_demuxer_deps=libxml2). Neither FFMPEG_jll nor FFMPEG_nogpl_jll enables libxml2 or builds the DASH demuxer, and FFplay_jll ships only the ffplay binary and links libavformat from FFMPEG_jll. Reviewed in #837."
+
+[CVE-2026-105939]
+aliases = ["GHSA-hqq7-47x5-xf4x", "EUVD-2026-144074"]
+packages = ["Qt65Compat_jll", "Qt6Base_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Wayland_jll"]
+reason = "Affects QWebSocket and QWebSocketServer in the separate Qt WebSockets (qtwebsockets) module; none of these JLLs builds or ships that module. Reviewed in #839."
