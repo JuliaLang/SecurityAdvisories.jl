@@ -2024,7 +2024,7 @@ reason = "The PostgreSQL vendor advisory limits affected versions to PostgreSQL 
 
 [CVE-2026-35093]
 packages = ["libinput_jll"]
-reason = "Affects libinput's Lua plugin system, which first appears in the libinput 1.30 series (`lua-plugins` meson option); libinput_jll's releases (1.18.0, 1.28.1) predate it and are built without Lua. Reviewed in #434."
+reason = "Affects libinput's Lua plugin system, which first appears in the libinput 1.30 series (`lua-plugins` meson option). libinput_jll 1.18.0 and 1.28.1 predate it; 1.30.4+0 is built with no Lua dependency, so the `auto` option disables it (no liblua in `libinput.so`). Reviewed in #434 and #847."
 
 [CVE-2026-28500]
 aliases = ["GHSA-hqmj-h5c6-369m"]
