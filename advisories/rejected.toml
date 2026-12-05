@@ -4011,3 +4011,8 @@ reason = "Affects get_fragment() in the DASH demuxer (libavformat/dashdec.c), wh
 aliases = ["GHSA-hqq7-47x5-xf4x", "EUVD-2026-144074"]
 packages = ["Qt65Compat_jll", "Qt6Base_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Wayland_jll"]
 reason = "Affects QWebSocket and QWebSocketServer in the separate Qt WebSockets (qtwebsockets) module; none of these JLLs builds or ships that module. Reviewed in #839."
+
+[CVE-2026-145314]
+aliases = ["EUVD-2026-144581"]
+packages = ["FFplay_jll"]
+reason = "Affects the MPEG-1/2 video decoder in libavcodec. FFplay_jll ships only the ffplay executable and uses libavcodec from its separate FFMPEG_jll dependency, which is covered by the advisory. Reviewed in #841."
