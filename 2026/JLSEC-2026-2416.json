@@ -1,15 +1,15 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-2416",
-    "modified": "2026-12-04T19:49:13.191Z",
+    "modified": "2026-12-07T14:50:26.368Z",
     "published": "2026-12-04T19:49:13.191Z",
+    "withdrawn": "2026-12-07T14:50:26.368Z",
     "upstream": [
         "CVE-2026-101003",
         "GHSA-g7gm-388f-77vf",
         "EUVD-2026-88089"
     ],
-    "summary": "A weakness has been identified in Cesanta Mongoose up to 7.21. Affected by this vulnerability is...",
-    "details": "A weakness has been identified in Cesanta Mongoose up to 7.21. Affected by this vulnerability is the function fn of the file `tutorials/mqtt/mqtt-server/main.c` of the component MQTT Broker. Executing a manipulation can lead to stack-based buffer overflow. The attack can be launched remotely. The exploit has been made available to the public and could be used for attacks. Upgrading to version 7.22 addresses this issue. This patch is called a9df523f76f43a38bd53b4232b9cfd4c16869e71. Upgrading the affected component is advised.",
+    "details": "Withdrawn because the affected code is in the standalone MQTT broker tutorial, which `Mongoose_jll` does not build or ship.\n\n# A weakness has been identified in Cesanta Mongoose up to 7.21. Affected by this vulnerability is...\n\nA weakness has been identified in Cesanta Mongoose up to 7.21. Affected by this vulnerability is the function fn of the file `tutorials/mqtt/mqtt-server/main.c` of the component MQTT Broker. Executing a manipulation can lead to stack-based buffer overflow. The attack can be launched remotely. The exploit has been made available to the public and could be used for attacks. Upgrading to version 7.22 addresses this issue. This patch is called a9df523f76f43a38bd53b4232b9cfd4c16869e71. Upgrading the affected component is advised.",
     "severity": [
         {
             "type": "CVSS_V2",
@@ -25,25 +25,6 @@
             "type": "CVSS_V4",
             "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N/E:P/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
             "source": "CNA"
-        }
-    ],
-    "affected": [
-        {
-            "ranges": [
-                {
-                    "type": "SEMVER",
-                    "events": [
-                        {
-                            "introduced": "0"
-                        }
-                    ]
-                }
-            ],
-            "package": {
-                "ecosystem": "Julia",
-                "name": "Mongoose_jll",
-                "purl": "pkg:julia/Mongoose_jll?uuid=0a8a3f5b-4c0e-5906-8e29-5b3fee15539c"
-            }
         }
     ],
     "references": [

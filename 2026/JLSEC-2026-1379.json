@@ -1,40 +1,19 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-1379",
-    "modified": "2026-12-04T19:49:13.191Z",
+    "modified": "2026-12-07T14:50:26.368Z",
     "published": "2026-08-24T13:43:17.899Z",
+    "withdrawn": "2026-12-07T14:50:26.368Z",
     "upstream": [
         "CVE-2026-73255",
         "EUVD-2026-63499"
     ],
-    "details": "Mongoose is an embedded web server and network library. Prior to 7.22, an attacker who can control an SSI-enabled file can place directory traversal sequences in an #include file or #include virtual directive. The `mg_ssi()` function in `src/ssi.c` concatenates the directive argument into a filesystem path without calling `mg_path_is_sane()`, allowing an `MG_ENABLE_SSI` deployment with `ssi_pattern` configured to disclose files readable by the Mongoose process. This issue is fixed in version 7.22.",
+    "details": "Withdrawn because `Mongoose_jll` does not enable `MG_ENABLE_SSI`: it ships a disabled SSI stub, not the affected server-side include parser.\n\nMongoose is an embedded web server and network library. Prior to 7.22, an attacker who can control an SSI-enabled file can place directory traversal sequences in an #include file or #include virtual directive. The `mg_ssi()` function in `src/ssi.c` concatenates the directive argument into a filesystem path without calling `mg_path_is_sane()`, allowing an `MG_ENABLE_SSI` deployment with `ssi_pattern` configured to disclose files readable by the Mongoose process. This issue is fixed in version 7.22.",
     "severity": [
         {
             "type": "CVSS_V3",
             "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
             "source": "CNA"
-        }
-    ],
-    "affected": [
-        {
-            "ranges": [
-                {
-                    "type": "SEMVER",
-                    "events": [
-                        {
-                            "introduced": "0"
-                        },
-                        {
-                            "fixed": "7.23.0+0"
-                        }
-                    ]
-                }
-            ],
-            "package": {
-                "ecosystem": "Julia",
-                "name": "Mongoose_jll",
-                "purl": "pkg:julia/Mongoose_jll?uuid=0a8a3f5b-4c0e-5906-8e29-5b3fee15539c"
-            }
         }
     ],
     "references": [

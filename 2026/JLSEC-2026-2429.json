@@ -1,40 +1,19 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-2429",
-    "modified": "2026-12-04T19:49:13.191Z",
+    "modified": "2026-12-07T14:50:26.368Z",
     "published": "2026-12-04T19:49:13.191Z",
+    "withdrawn": "2026-12-07T14:50:26.368Z",
     "upstream": [
         "CVE-2026-73261",
         "EUVD-2026-101598"
     ],
-    "details": "Mongoose is an embedded web server and network library. Prior to 7.23, the built-in TCP/IP stack enabled by `MG_ENABLE_TCPIP` in `src/net_builtin.c` does not reject a TCP option whose declared opts[1] length exceeds the remaining option bytes. In `handle_opt()`, a NOP followed by a truncated MSS option causes opts[3] to be read outside the declared options area and used as the low byte of dmss. An unauthenticated remote peer can corrupt the per-connection MSS value so later `mg_send()` calls transmit truncated or zero-length application payloads while the TCP connection otherwise appears healthy. This issue is fixed in version 7.23.",
+    "details": "Withdrawn because the affected TCP option parser is part of Mongoose’s built-in TCP/IP stack. `Mongoose_jll` uses OS sockets and does not enable that stack.\n\nMongoose is an embedded web server and network library. Prior to 7.23, the built-in TCP/IP stack enabled by `MG_ENABLE_TCPIP` in `src/net_builtin.c` does not reject a TCP option whose declared opts[1] length exceeds the remaining option bytes. In `handle_opt()`, a NOP followed by a truncated MSS option causes opts[3] to be read outside the declared options area and used as the low byte of dmss. An unauthenticated remote peer can corrupt the per-connection MSS value so later `mg_send()` calls transmit truncated or zero-length application payloads while the TCP connection otherwise appears healthy. This issue is fixed in version 7.23.",
     "severity": [
         {
             "type": "CVSS_V3",
             "score": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
             "source": "CNA"
-        }
-    ],
-    "affected": [
-        {
-            "ranges": [
-                {
-                    "type": "SEMVER",
-                    "events": [
-                        {
-                            "introduced": "0"
-                        },
-                        {
-                            "fixed": "7.23.0+0"
-                        }
-                    ]
-                }
-            ],
-            "package": {
-                "ecosystem": "Julia",
-                "name": "Mongoose_jll",
-                "purl": "pkg:julia/Mongoose_jll?uuid=0a8a3f5b-4c0e-5906-8e29-5b3fee15539c"
-            }
         }
     ],
     "references": [

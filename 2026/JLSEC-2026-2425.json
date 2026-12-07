@@ -1,13 +1,14 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-2425",
-    "modified": "2026-12-04T19:49:13.191Z",
+    "modified": "2026-12-07T14:50:26.368Z",
     "published": "2026-12-04T19:49:13.191Z",
+    "withdrawn": "2026-12-07T14:50:26.368Z",
     "upstream": [
         "CVE-2026-141511",
         "EUVD-2026-140721"
     ],
-    "details": "Mongoose is an embedded web server and network library. Prior to 7.22, the Mongoose MQTT broker tutorial's `mg_mqtt_next_topic()` function can read two bytes beyond msg->dgram.len when a malformed MQTT SUBSCRIBE packet supplies a topic position that does not leave enough bytes for the topic-length field. Because `tutorials/mqtt/mqtt-server/main.c` reads that field without validating the complete two-byte access against the datagram boundary, an unauthenticated remote MQTT client can trigger invalid memory access and crash the broker. This issue is fixed in 7.22.",
+    "details": "Withdrawn because the affected `mg_mqtt_next_topic()` function is private to the standalone MQTT broker tutorial, which `Mongoose_jll` does not build or ship.\n\nMongoose is an embedded web server and network library. Prior to 7.22, the Mongoose MQTT broker tutorial's `mg_mqtt_next_topic()` function can read two bytes beyond msg->dgram.len when a malformed MQTT SUBSCRIBE packet supplies a topic position that does not leave enough bytes for the topic-length field. Because `tutorials/mqtt/mqtt-server/main.c` reads that field without validating the complete two-byte access against the datagram boundary, an unauthenticated remote MQTT client can trigger invalid memory access and crash the broker. This issue is fixed in 7.22.",
     "severity": [
         {
             "type": "CVSS_V3",
@@ -18,28 +19,6 @@
             "type": "CVSS_V4",
             "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
             "source": "CNA"
-        }
-    ],
-    "affected": [
-        {
-            "ranges": [
-                {
-                    "type": "SEMVER",
-                    "events": [
-                        {
-                            "introduced": "0"
-                        },
-                        {
-                            "fixed": "7.23.0+0"
-                        }
-                    ]
-                }
-            ],
-            "package": {
-                "ecosystem": "Julia",
-                "name": "Mongoose_jll",
-                "purl": "pkg:julia/Mongoose_jll?uuid=0a8a3f5b-4c0e-5906-8e29-5b3fee15539c"
-            }
         }
     ],
     "references": [
