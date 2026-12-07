@@ -805,31 +805,6 @@ function packages_updated_since(since::Dates.DateTime)
 end
 
 """
-    packages_metadata_changed_since(since; repo, metadata)
-
-Return packages in the loaded metadata whose TOML files were added or modified on
-the checkout's first-parent history after `since`, using committer dates.
-"""
-function packages_metadata_changed_since(since::Dates.DateTime; repo=pkgdir(GeneralMetadata), metadata=GeneralMetadata.metadata())
-    git = `git -C $repo`
-    if !ispath(joinpath(repo, ".git")) || readchomp(`$git rev-parse --is-shallow-repository`) == "true"
-        @warn "GeneralMetadata has no full Git history; using package registration dates instead"
-        return sort!(packages_updated_since(since))
-    end
-    # Git's date filter includes the cutoff second; start at the next whole second.
-    cutoff = floor(Int, Dates.datetime2unix(since)) + 1
-    paths = read(`$git -c log.showRoot=true log --first-parent --diff-merges=first-parent --since-as-filter=@$cutoff --no-renames --diff-filter=AM --format= --name-only -z HEAD -- metadata/`, String)
-    packages = Set{String}()
-    for path in split(paths, '\0'; keepempty=false)
-        m = match(r"\Ametadata/[^/]/([^/]+)\.toml\z", path)
-        isnothing(m) && continue
-        pkg = only(m.captures)
-        haskey(metadata, pkg) && push!(packages, pkg)
-    end
-    return sort!(collect(packages))
-end
-
-"""
     search_targets(advisory) -> (; packages, projects)
     search_targets(advisories) -> (; packages, projects)
 

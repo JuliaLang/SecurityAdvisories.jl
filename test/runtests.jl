@@ -509,45 +509,6 @@ end
     end
 end
 
-@testset "package metadata changes" begin
-    using SecurityAdvisories: packages_metadata_changed_since
-    mktempdir() do repo
-        git = `git -C $repo`
-        run(`$git init -q -b main`)
-        run(`$git config user.name Test`)
-        run(`$git config user.email test@example.invalid`)
-        function dated(command, time)
-            run(addenv(command, "GIT_AUTHOR_DATE" => time, "GIT_COMMITTER_DATE" => time))
-        end
-        function commit(time, files)
-            for (file, contents) in files
-                path = joinpath(repo, file)
-                mkpath(dirname(path))
-                write(path, contents)
-            end
-            run(`$git add --all`)
-            dated(`$git commit -qm fixture`, time)
-        end
-        commit("2026-01-01T00:00:00Z", ["metadata/A/AddedLater.toml" => "", "metadata/D/Deleted.toml" => ""])
-        run(`$git switch -qc topic`)
-        commit("2026-01-01T12:00:00Z", ["metadata/M/Merged.toml" => ""])
-        run(`$git switch -q main`)
-        commit("2026-01-02T00:00:00Z", ["metadata/B/Boundary.toml" => ""])
-        commit("2026-01-02T12:00:00Z", ["metadata/A/AddedLater.toml" => "# updated",
-            "metadata/N/New.toml" => "", "metadata/S/Stale.toml" => "",
-            "README.md" => "", "src/Source.toml" => "", "metadata/O/subdir/Other.toml" => ""])
-        run(`$git rm -q metadata/D/Deleted.toml`)
-        commit("2026-01-02T13:00:00Z", [])
-        dated(`$git merge -q --no-ff -m merge topic`, "2026-01-03T00:00:00Z")
-
-        metadata = Dict(pkg => nothing for pkg in
-            ["AddedLater", "Boundary", "Deleted", "Merged", "New", "Other", "README", "Source"])
-        @test packages_metadata_changed_since(DateTime(2026, 1, 2); repo, metadata) == ["AddedLater", "Merged", "New"]
-        @test packages_metadata_changed_since(DateTime(2026, 1, 2, 12); repo, metadata) == ["Merged"]
-        @test isempty(packages_metadata_changed_since(DateTime(2026, 1, 3); repo, metadata))
-    end
-end
-
 @testset "search targets" begin
     using SecurityAdvisories: search_targets, owns
     with_component_maps(projects=Dict(("nasm", "netwide_assembler") => ["nasm"], ("example", "other") => ["other", "other2"]),

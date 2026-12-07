@@ -49,15 +49,6 @@ jobs:
         # The search branches are pushed to a fork, which needs the history they build on
         fetch-depth: 0
 
-    - name: Checkout GeneralMetadata
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      with:
-        repository: JuliaRegistries/GeneralMetadata.jl
-        ref: main
-        path: general-metadata
-        persist-credentials: false
-        fetch-depth: 0
-
     - uses: julia-actions/setup-julia@da908477b5db94c10ffce8cfea9f2b3b9d5db687 # v3.0.3
       id: julia
       with:
@@ -69,13 +60,9 @@ jobs:
         save-always: false
 
     - name: Install Julia dependencies
-      env:
-        PROJECT_BACKUP: ${{ runner.temp }}/search-Project.toml
+      # The newest registrations are among the packages searched, so update a cached registry
       run: |
-        # Keep the GeneralMetadata path in the ignored manifest, not in the tracked project.
-        cp Project.toml "$PROJECT_BACKUP"
-        trap 'cp "$PROJECT_BACKUP" Project.toml' EXIT
-        julia --project=. -e 'using Pkg; Pkg.develop(path=abspath("general-metadata")); Pkg.instantiate(); Pkg.Registry.update("General")'
+        julia --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.Registry.update("General")'
 
     - name: Search and commit the findings to branches
       id: search
