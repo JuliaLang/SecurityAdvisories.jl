@@ -10,7 +10,8 @@
 #     every upstream project it bundles
 #   * a datetime (like `2026-08-01` or `2026-08-01T12:00:00Z`) or a relative time (like
 #     `3 days ago`, or anything else GNU `date -d` accepts), after which the changed upstream
-#     advisories are considered, along with those of the packages registered since then (as above)
+#     advisories are considered, along with those of the packages registered since then (as above,
+#     and looking back an extra `GENERAL_METADATA_LAG` to cover GeneralMetadata's publication delay)
 # The considered advisories are grouped by the search that owns each and fleshes it out into a
 # complete pull request — a package search for the advisories against a Julia package itself,
 # or a component search for those against an upstream project, naming every package that
@@ -23,6 +24,11 @@ using SecurityAdvisories: SecurityAdvisories, Advisory
 using GeneralMetadata: GeneralMetadata
 using DataStructures: OrderedDict
 using Dates: Dates
+
+# GeneralMetadata publishes registrations in a batch once or twice a day, so a package can
+# appear there well after its registration date, outside the window its run searched; packages
+# are considered over a longer window to catch them, at the cost of searching some twice
+const GENERAL_METADATA_LAG = Dates.Hour(30)
 
 is_advisory_id(s) = startswith(s, "JLSEC") || startswith(s, "CVE") || startswith(s, "EUVD") || endswith(s, r"GHSA-\w{4}-\w{4}-\w{4}")
 is_project_id(s) = haskey(SecurityAdvisories.upstream_projects(), s)
@@ -100,9 +106,9 @@ function considered(haystack; components)
             isnothing(since) && error("unrecognized haystack item $(repr(item)): expected an advisory id, an upstream project id, a package name, or a time")
             # The changes since are what scheduled runs search, so failing to fetch them fails the run
             # (and the next one considers this window again)
-            @info "considering the advisories changed and the packages registered since $since"
+            @info "considering the advisories changed since $since and the packages registered since $(since - GENERAL_METADATA_LAG)"
             append!(advisories, SecurityAdvisories.fetch_recent_advisories(; since))
-            foreach(consider_package, sort!(SecurityAdvisories.packages_updated_since(since)))
+            foreach(consider_package, sort!(SecurityAdvisories.packages_updated_since(since - GENERAL_METADATA_LAG)))
         end
     end
     return (; named, advisories, explicit)
