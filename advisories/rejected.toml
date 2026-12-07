@@ -4055,7 +4055,7 @@ reason = "Affects QWebSocket and QWebSocketServer in the separate Qt WebSockets 
 [CVE-2026-47167]
 aliases = ["EUVD-2026-36280"]
 packages = ["Vim_jll"]
-reason = "Affects s:stepmatch() in runtime/ftplugin/cucumber.vim, which is gated on has('ruby'). Both registered Vim_jll releases (9.1.0+0 and 9.2.847+0) are built with -ruby on all platforms. Reviewed in #849."
+reason = "Affects s:stepmatch() in runtime/ftplugin/cucumber.vim, which is gated on has('ruby'). Both registered Vim_jll releases (9.1.0+0 and 9.2.847+0) are built without Ruby support on all platforms. Reviewed in #849."
 
 [CVE-2026-51400]
 packages = ["Vim_jll"]
@@ -4068,17 +4068,17 @@ reason = "Affects vms_fixfilename() in src/os_vms.c (OpenVMS only). Vim_jll only
 [CVE-2026-52858]
 aliases = ["EUVD-2026-36282"]
 packages = ["Vim_jll"]
-reason = "Affects Python omni-completion in python3complete.vim and pythoncomplete.vim, which require +python3 or +python (gated on has('python3') / has('python')). Both registered Vim_jll releases (9.1.0+0 and 9.2.847+0) are built with -python and -python3 on all platforms. Reviewed in #849."
+reason = "Affects Python omni-completion in python3complete.vim and pythoncomplete.vim, which require Python interpreter support (gated on has('python3') / has('python')). Both registered Vim_jll releases (9.1.0+0 and 9.2.847+0) are built without Python support on all platforms. Reviewed in #849."
 
 [CVE-2026-52860]
 aliases = ["EUVD-2026-36285"]
 packages = ["Vim_jll"]
-reason = "Affects Python omni-completion in python3complete.vim and pythoncomplete.vim, which require +python3 or +python (gated on has('python3') / has('python')). Both registered Vim_jll releases (9.1.0+0 and 9.2.847+0) are built with -python and -python3 on all platforms. Reviewed in #849."
+reason = "Affects Python omni-completion in python3complete.vim and pythoncomplete.vim, which require Python interpreter support (gated on has('python3') / has('python')). Both registered Vim_jll releases (9.1.0+0 and 9.2.847+0) are built without Python support on all platforms. Reviewed in #849."
 
 [CVE-2026-57456]
 aliases = ["EUVD-2026-39436"]
 packages = ["Vim_jll"]
-reason = "Affects Python omni-completion in python3complete.vim and pythoncomplete.vim, which require +python3 or +python (gated on has('python3') / has('python')). Both registered Vim_jll releases (9.1.0+0 and 9.2.847+0) are built with -python and -python3 on all platforms. Reviewed in #849."
+reason = "Affects Python omni-completion in python3complete.vim and pythoncomplete.vim, which require Python interpreter support (gated on has('python3') / has('python')). Both registered Vim_jll releases (9.1.0+0 and 9.2.847+0) are built without Python support on all platforms. Reviewed in #849."
 
 [CVE-2026-145314]
 aliases = ["EUVD-2026-144581"]
