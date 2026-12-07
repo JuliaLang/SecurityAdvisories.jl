@@ -1,0 +1,126 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2481",
+    "modified": "2026-12-07T16:13:25.945Z",
+    "published": "2026-12-07T16:13:25.945Z",
+    "upstream": [
+        "CVE-2026-145314",
+        "GHSA-mr39-wc6q-85gg",
+        "EUVD-2026-144581"
+    ],
+    "summary": "A heap out-of-bounds write exists in the MPEG-1/2 video decoder (libavcodec/mpeg12dec.c) in...",
+    "details": "A heap out-of-bounds write exists in the MPEG-1/2 video decoder (`libavcodec/mpeg12dec.c`) in FFmpeg before 6.1.7, 7.1.6, 8.0.4, 8.1.4, 9.0.3, and 9.1. When slice threading is enabled (the ffmpeg command-line default on multi-core hosts), a slice-decoding job queued while the decoder parses a codec's extradata is not flushed before the first packet is decoded, so it runs with mismatched field/frame picture geometry and writes inverse-DCT output -- with byte values controlled by the input -- past the end of the allocated luma and chroma planes. Processing a crafted MPEG-1/2 file (e.g. in an AVI, Matroska, or MP4 container) therefore corrupts heap memory.",
+    "severity": [
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:P/VC:N/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.1.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_jll",
+                "purl": "pkg:julia/FFMPEG_jll?uuid=b22a6f82-2f65-5046-a5b2-351ab43fb4e5"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.1.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "FFMPEG_nogpl_jll",
+                "purl": "pkg:julia/FFMPEG_nogpl_jll?uuid=a6892c6b-5768-548c-b024-ff8dabf482c5"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://ffmpeg.org/security.html"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/commit/9b7ca3b71d3e"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/FFmpeg/FFmpeg/commit/f1a000d41f3b5de2c305b5abb6e2718d070fedcc"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-mr39-wc6q-85gg"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145314"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-145314",
+                "imported": "2026-12-07T14:51:15.184Z",
+                "modified": "2026-12-04T20:19:40.420Z",
+                "published": "2026-12-04T20:19:40.307Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-145314",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-145314",
+                "database_specific": {
+                    "status": "Awaiting Analysis"
+                }
+            },
+            {
+                "id": "GHSA-mr39-wc6q-85gg",
+                "imported": "2026-12-07T14:50:46.351Z",
+                "modified": "2026-12-04T21:31:34Z",
+                "published": "2026-12-04T21:31:26Z",
+                "url": "https://api.github.com/advisories/GHSA-mr39-wc6q-85gg",
+                "html_url": "https://github.com/advisories/GHSA-mr39-wc6q-85gg"
+            },
+            {
+                "id": "EUVD-2026-144581",
+                "imported": "2026-12-07T14:49:38.788Z",
+                "modified": "2026-12-04T19:04:56Z",
+                "published": "2026-12-04T19:04:56Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-144581",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-144581",
+                "affected": {
+                    "FFMPEG:FFmpeg": [
+                        "0 <6.1.7",
+                        "7.0 <7.1",
+                        "7.1 <7.1.6",
+                        "8.0 <8.0.4",
+                        "8.1 <8.1.4",
+                        "9.0 <9.0.3"
+                    ]
+                }
+            }
+        ]
+    }
+}
