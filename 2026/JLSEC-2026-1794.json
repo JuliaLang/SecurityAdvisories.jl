@@ -1,7 +1,7 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-1794",
-    "modified": "2026-12-02T14:18:09.171Z",
+    "modified": "2026-12-07T14:36:26.733Z",
     "published": "2026-12-02T14:18:09.171Z",
     "upstream": [
         "CVE-2026-34766",
@@ -23,6 +23,9 @@
                     "events": [
                         {
                             "introduced": "0"
+                        },
+                        {
+                            "fixed": "43.4.1+0"
                         }
                     ]
                 }
@@ -45,7 +48,7 @@
         "sources": [
             {
                 "id": "CVE-2026-34766",
-                "imported": "2026-11-21T06:56:03.665Z",
+                "imported": "2026-12-05T16:55:21.293Z",
                 "modified": "2026-07-24T22:10:00.140Z",
                 "published": "2026-04-04T00:16:17.140Z",
                 "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-34766",

@@ -1,13 +1,13 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-1796",
-    "modified": "2026-12-02T14:18:09.171Z",
+    "modified": "2026-12-07T14:36:26.733Z",
     "published": "2026-12-02T14:18:09.171Z",
     "upstream": [
         "CVE-2026-34768",
         "GHSA-jfqx-fxh3-c62j"
     ],
-    "details": "Electron is a framework for writing cross-platform desktop applications using JavaScript, HTML and CSS. Prior to versions 38.8.6, 39.8.1, 40.8.0, and 41.0.0-beta.8, on Windows, app.setLoginItemSettings({openAtLogin: true}) wrote the executable path to the Run registry key without quoting. If the app is installed to a path containing spaces, an attacker with write access to an ancestor directory may be able to cause a different executable to run at login instead of the intended app. On a default Windows install, standard system directories are protected against writes by standard users, so exploitation typically requires a non-standard install location. This issue has been patched in versions 38.8.6, 39.8.1, 40.8.0, and 41.0.0-beta.8.",
+    "details": "**Affected platforms: Windows only.** Other `Electron_jll` builds are not affected.\n\nElectron is a framework for writing cross-platform desktop applications using JavaScript, HTML and CSS. Prior to versions 38.8.6, 39.8.1, 40.8.0, and 41.0.0-beta.8, on Windows, app.setLoginItemSettings({openAtLogin: true}) wrote the executable path to the Run registry key without quoting. If the app is installed to a path containing spaces, an attacker with write access to an ancestor directory may be able to cause a different executable to run at login instead of the intended app. On a default Windows install, standard system directories are protected against writes by standard users, so exploitation typically requires a non-standard install location. This issue has been patched in versions 38.8.6, 39.8.1, 40.8.0, and 41.0.0-beta.8.",
     "severity": [
         {
             "type": "CVSS_V3",
@@ -23,6 +23,9 @@
                     "events": [
                         {
                             "introduced": "0"
+                        },
+                        {
+                            "fixed": "43.4.1+0"
                         }
                     ]
                 }
@@ -45,7 +48,7 @@
         "sources": [
             {
                 "id": "CVE-2026-34768",
-                "imported": "2026-11-21T06:56:03.667Z",
+                "imported": "2026-12-05T16:55:21.295Z",
                 "modified": "2026-07-24T22:10:00.140Z",
                 "published": "2026-04-04T00:16:17.500Z",
                 "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-34768",

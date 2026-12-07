@@ -1,7 +1,7 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-2470",
-    "modified": "2026-12-04T22:09:44.156Z",
+    "modified": "2026-12-07T14:36:26.733Z",
     "published": "2026-12-04T22:09:44.156Z",
     "upstream": [
         "CVE-2025-55132",
@@ -42,6 +42,9 @@
                     "events": [
                         {
                             "introduced": "0"
+                        },
+                        {
+                            "fixed": "22.23.0+0"
                         }
                     ]
                 }
@@ -72,7 +75,7 @@
         "sources": [
             {
                 "id": "CVE-2025-55132",
-                "imported": "2026-12-04T20:13:54.399Z",
+                "imported": "2026-12-05T16:57:45.228Z",
                 "modified": "2026-06-17T09:41:19.600Z",
                 "published": "2026-01-20T21:16:03.430Z",
                 "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2025-55132",
@@ -91,7 +94,7 @@
             },
             {
                 "id": "GHSA-pm9v-wcw9-xgpv",
-                "imported": "2026-12-04T20:16:14.756Z",
+                "imported": "2026-12-05T17:00:01.884Z",
                 "modified": "2026-01-21T21:30:30Z",
                 "published": "2026-01-20T21:31:35Z",
                 "url": "https://api.github.com/advisories/GHSA-pm9v-wcw9-xgpv",
@@ -99,7 +102,7 @@
             },
             {
                 "id": "EUVD-2026-3325",
-                "imported": "2026-12-04T20:13:56.262Z",
+                "imported": "2026-12-05T16:57:45.743Z",
                 "modified": "2026-01-21T18:53:03Z",
                 "published": "2026-01-20T20:41:55Z",
                 "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-3325",
