@@ -1,0 +1,70 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2487",
+    "modified": "2026-12-08T22:49:45.402Z",
+    "published": "2026-12-08T22:49:45.402Z",
+    "upstream": [
+        "CVE-2026-116335"
+    ],
+    "details": "**Affected platforms: Linux, FreeBSD, and Windows only.** Starting at `16.0.0+0`, these `LibPQ_jll` artifacts unintentionally bundle a full PostgreSQL server installation (`bin/postgres`, `initdb`, `pg_ctl`, contrib modules such as dblink) alongside the client library. The JLL itself exposes only the `libpq` client library (`LIBPQ_HANDLE`) and provides no wrappers for the server executables, so packages that use `LibPQ_jll` as a client library (e.g. LibPQ.jl) never run the affected code. Only installations that launch the bundled server directly from the artifact directory are exposed. The macOS artifacts contain only the client library and are not affected. See JuliaPackaging/Yggdrasil#16021.\n\nType confusion in PostgreSQL operator commutator and negator links allows an object creator to execute arbitrary code as the operating system user running the database, via linking operators having different result types or creating inconsistent reciprocal links.  Versions before PostgreSQL 18.7, 17.12, 16.16, 15.20, and 14.25 are affected.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:H/A:H",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "16.0.0+0"
+                        },
+                        {
+                            "fixed": "16.16.0+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "LibPQ_jll",
+                "purl": "pkg:julia/LibPQ_jll?uuid=08be9ffa-1c94-5ee5-a977-46a84ec9b350"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://www.postgresql.org/support/security/CVE-2026-116335/"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-116335",
+                "imported": "2026-12-08T15:01:49.421Z",
+                "modified": "2026-12-07T17:19:31.867Z",
+                "published": "2026-11-12T15:17:42.043Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-116335",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-116335",
+                "database_specific": {
+                    "status": "Analyzed"
+                },
+                "affected": {
+                    "postgresql:postgresql": [
+                        ">= 14.0, < 14.25",
+                        ">= 15.0, < 15.20",
+                        ">= 16.0, < 16.16",
+                        ">= 17.0, < 17.12",
+                        ">= 18.0, < 18.7"
+                    ]
+                }
+            }
+        ]
+    }
+}
