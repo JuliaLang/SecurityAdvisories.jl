@@ -1,7 +1,7 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-2424",
-    "modified": "2026-12-04T19:49:13.191Z",
+    "modified": "2026-12-08T14:12:03.843Z",
     "published": "2026-12-04T19:49:13.191Z",
     "upstream": [
         "CVE-2026-141510",
@@ -23,6 +23,9 @@
                     "events": [
                         {
                             "introduced": "7.23.0+0"
+                        },
+                        {
+                            "fixed": "7.24.0+0"
                         }
                     ]
                 }
@@ -53,7 +56,7 @@
         "sources": [
             {
                 "id": "CVE-2026-141510",
-                "imported": "2026-12-03T21:20:36.288Z",
+                "imported": "2026-12-08T02:46:26.225Z",
                 "modified": "2026-12-03T20:05:28.987Z",
                 "published": "2026-12-01T21:17:11.330Z",
                 "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-141510",
@@ -69,7 +72,7 @@
             },
             {
                 "id": "EUVD-2026-140720",
-                "imported": "2026-12-03T21:20:36.288Z",
+                "imported": "2026-12-08T02:46:26.225Z",
                 "modified": "2026-12-02T16:43:08Z",
                 "published": "2026-12-01T20:32:27Z",
                 "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-140720",

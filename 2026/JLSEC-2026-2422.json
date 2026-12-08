@@ -1,7 +1,7 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-2422",
-    "modified": "2026-12-04T19:49:13.191Z",
+    "modified": "2026-12-08T14:12:03.843Z",
     "published": "2026-12-04T19:49:13.191Z",
     "upstream": [
         "CVE-2026-141471",
@@ -27,7 +27,10 @@
                     "type": "SEMVER",
                     "events": [
                         {
-                            "introduced": "0"
+                            "introduced": "7.21.0+0"
+                        },
+                        {
+                            "fixed": "7.24.0+0"
                         }
                     ]
                 }
@@ -58,13 +61,13 @@
         "sources": [
             {
                 "id": "CVE-2026-141471",
-                "imported": "2026-12-03T21:20:36.287Z",
-                "modified": "2026-12-03T01:17:54.060Z",
+                "imported": "2026-12-08T02:46:26.224Z",
+                "modified": "2026-12-05T03:19:47.133Z",
                 "published": "2026-12-01T21:17:11.010Z",
                 "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-141471",
                 "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-141471",
                 "database_specific": {
-                    "status": "Analyzed"
+                    "status": "Modified"
                 },
                 "affected": {
                     "cesanta:mongoose": [
@@ -74,8 +77,8 @@
             },
             {
                 "id": "EUVD-2026-140703",
-                "imported": "2026-12-03T21:20:36.289Z",
-                "modified": "2026-12-01T20:29:58Z",
+                "imported": "2026-12-08T02:46:26.225Z",
+                "modified": "2026-12-05T02:21:03Z",
                 "published": "2026-12-01T20:29:58Z",
                 "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-140703",
                 "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-140703",
