@@ -4066,3 +4066,15 @@ reason = "Affects QWebSocket and QWebSocketServer in the separate Qt WebSockets 
 aliases = ["EUVD-2026-144581"]
 packages = ["FFplay_jll"]
 reason = "Affects the MPEG-1/2 video decoder in libavcodec. FFplay_jll ships only the ffplay executable and uses libavcodec from its separate FFMPEG_jll dependency, which is covered by the advisory. Reviewed in #841."
+
+[CVE-2026-116309]
+packages = ["LibPQ_jll"]
+reason = "Affects type handling in PostgreSQL's PL/Perl server extension. LibPQ_jll's client-only builds do not build it, and its PostgreSQL 16 server builds explicitly disable PL/Perl. No LibPQ_jll artifact ships the extension. Reviewed in #857."
+
+[CVE-2026-116319]
+packages = ["LibPQ_jll"]
+reason = "Affects return_next() in PostgreSQL's PL/Perl server extension. LibPQ_jll's client-only builds do not build it, and its PostgreSQL 16 server builds explicitly disable PL/Perl. No LibPQ_jll artifact ships the extension. Reviewed in #857."
+
+[CVE-2026-14661]
+packages = ["LibPQ_jll"]
+reason = "Affects PostgreSQL's server-side dblink and logical replication subscriptions when the server uses libpq 18 or later. LibPQ_jll's server builds ship libpq 16, which lacks the sslkeylogfile connection option; the other builds ship no server or dblink. Reviewed in #857."
