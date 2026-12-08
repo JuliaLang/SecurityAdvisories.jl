@@ -4067,6 +4067,11 @@ aliases = ["EUVD-2026-144581"]
 packages = ["FFplay_jll"]
 reason = "Affects the MPEG-1/2 video decoder in libavcodec. FFplay_jll ships only the ffplay executable and uses libavcodec from its separate FFMPEG_jll dependency, which is covered by the advisory. Reviewed in #841."
 
+[CVE-2026-114645]
+aliases = ["GHSA-g9mw-2cwh-6hh9"]
+packages = ["MongoC_jll"]
+reason = "Affects the Windows-native Kerberos/SSPI authentication backend; MongoC_jll builds every version with ENABLE_SASL=OFF, so its Windows artifacts set MONGOC_ENABLE_SASL_SSPI 0 and do not ship SSPI. Reviewed in #855."
+
 [CVE-2026-116309]
 packages = ["LibPQ_jll"]
 reason = "Affects type handling in PostgreSQL's PL/Perl server extension. LibPQ_jll's client-only builds do not build it, and its PostgreSQL 16 server builds explicitly disable PL/Perl. No LibPQ_jll artifact ships the extension. Reviewed in #857."
