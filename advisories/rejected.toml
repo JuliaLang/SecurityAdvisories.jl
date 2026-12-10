@@ -4083,3 +4083,8 @@ reason = "Affects return_next() in PostgreSQL's PL/Perl server extension. LibPQ_
 [CVE-2026-14661]
 packages = ["LibPQ_jll"]
 reason = "Affects PostgreSQL's server-side dblink and logical replication subscriptions when the server uses libpq 18 or later. LibPQ_jll's server builds ship libpq 16, which lacks the sslkeylogfile connection option; the other builds ship no server or dblink. Reviewed in #857."
+
+[CVE-2026-147812]
+aliases = ["EUVD-2026-152270"]
+packages = ["OpenJpeg_jll"]
+reason = "Affects the optional OpenJPIP server. OpenJpeg_jll's Yggdrasil recipes leave BUILD_JPIP and BUILD_JPIP_SERVER disabled; its artifacts ship libopenjp2 and the codec utilities, not OpenJPIP or opj_server. Reviewed in #868."
