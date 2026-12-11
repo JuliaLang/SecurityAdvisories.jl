@@ -1,0 +1,114 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2493",
+    "modified": "2026-12-11T19:26:41.214Z",
+    "published": "2026-12-11T19:26:41.214Z",
+    "upstream": [
+        "CVE-2026-147322",
+        "GHSA-8c57-xf5c-g5x4",
+        "EUVD-2026-148012"
+    ],
+    "summary": "Pango 1.49.1 before 1.58.3 contains an out-of-bounds write in the attribute-based break tailoring...",
+    "details": "Pango 1.49.1 before 1.58.3 contains an out-of-bounds write in the attribute-based break tailoring functions `handle_sentences()`, `handle_words()`, `handle_allow_breaks()` and `handle_hyphens()` in `pango/break.c`, which convert an attribute's byte range into positions in the current text slice without checking that the range overlaps the slice. When an attribute starts beyond the end of the text, `g_utf8_pointer_to_offset()` reads past the text buffer and the resulting position is used to write past the end of the PangoLogAttr array. Attribute lists or serialized layouts with out-of-range sentence, word, allow-breaks or hyphen attributes, for example parsed with `pango_attr_list_from_string()` or `pango_layout_deserialize()`, can crash the application or corrupt memory when the text is laid out.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:H",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:N/AC:H/AT:P/PR:N/UI:P/VC:L/VI:L/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "1.50.3+0"
+                        },
+                        {
+                            "fixed": "1.58.3+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Pango_jll",
+                "purl": "pkg:julia/Pango_jll?uuid=36c8627f-9965-5494-a995-c6b170f724f3"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-8c57-xf5c-g5x4"
+        },
+        {
+            "type": "WEB",
+            "url": "https://gitlab.gnome.org/GNOME/pango/-/commit/25f693e31db033e7db3dc98206af016dfbafd383"
+        },
+        {
+            "type": "WEB",
+            "url": "https://gitlab.gnome.org/GNOME/pango/-/commit/7de234428b43478a817467768f29465e3050985e"
+        },
+        {
+            "type": "WEB",
+            "url": "https://gitlab.gnome.org/GNOME/pango/-/issues/901"
+        },
+        {
+            "type": "WEB",
+            "url": "https://gitlab.gnome.org/GNOME/pango/-/merge_requests/949"
+        },
+        {
+            "type": "WEB",
+            "url": "https://gitlab.gnome.org/GNOME/pango/-/tags/1.58.3"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147322"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-147322",
+                "imported": "2026-12-11T18:52:33.307Z",
+                "modified": "2026-12-08T13:19:14.257Z",
+                "published": "2026-12-08T13:19:14.257Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-147322",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-147322",
+                "database_specific": {
+                    "status": "Received"
+                }
+            },
+            {
+                "id": "GHSA-8c57-xf5c-g5x4",
+                "imported": "2026-12-11T18:52:30.664Z",
+                "modified": "2026-12-08T15:32:19Z",
+                "published": "2026-12-08T15:32:12Z",
+                "url": "https://api.github.com/advisories/GHSA-8c57-xf5c-g5x4",
+                "html_url": "https://github.com/advisories/GHSA-8c57-xf5c-g5x4"
+            },
+            {
+                "id": "EUVD-2026-148012",
+                "imported": "2026-12-11T18:52:28.157Z",
+                "modified": "2026-12-08T13:02:28Z",
+                "published": "2026-12-08T13:02:28Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-148012",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-148012",
+                "affected": {
+                    "Gnome:Pango": [
+                        "1.49.1 <1.58.3"
+                    ]
+                }
+            }
+        ]
+    }
+}
