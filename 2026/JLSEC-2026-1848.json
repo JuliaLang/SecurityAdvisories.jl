@@ -1,7 +1,7 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-1848",
-    "modified": "2026-12-02T14:32:56.182Z",
+    "modified": "2026-12-11T20:24:20.670Z",
     "published": "2026-12-02T14:32:56.182Z",
     "upstream": [
         "CVE-2025-9389"
@@ -32,6 +32,9 @@
                     "events": [
                         {
                             "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.2.847+0"
                         }
                     ]
                 }
@@ -54,14 +57,6 @@
         },
         {
             "type": "WEB",
-            "url": "https://github.com/vim/vim/issues/17940"
-        },
-        {
-            "type": "WEB",
-            "url": "https://github.com/vim/vim/issues/17940#issuecomment-3203415781"
-        },
-        {
-            "type": "WEB",
             "url": "https://github.com/vim/vim/issues/17940#issuecomment-3203415781"
         },
         {
@@ -75,10 +70,6 @@
         {
             "type": "WEB",
             "url": "https://vuldb.com/?submit.630898"
-        },
-        {
-            "type": "WEB",
-            "url": "https://vuldb.com/?submit.630898"
         }
     ],
     "database_specific": {
@@ -86,7 +77,7 @@
         "sources": [
             {
                 "id": "CVE-2025-9389",
-                "imported": "2026-12-02T14:11:18.553Z",
+                "imported": "2026-12-11T19:10:37.003Z",
                 "modified": "2026-06-17T10:08:51.963Z",
                 "published": "2025-08-24T13:15:29.680Z",
                 "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2025-9389",

@@ -1,13 +1,13 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-1850",
-    "modified": "2026-12-02T14:32:56.182Z",
+    "modified": "2026-12-11T20:24:20.670Z",
     "published": "2026-12-02T14:32:56.182Z",
     "upstream": [
         "CVE-2026-26269",
         "EUVD-2026-7369"
     ],
-    "details": "Vim is an open source, command line text editor. Prior to 9.1.2148, a stack buffer overflow vulnerability exists in Vim's NetBeans integration when processing the specialKeys command, affecting Vim builds that enable and use the NetBeans feature. The Stack buffer overflow exists in `special_keys()` (in `src/netbeans.c`). The while (*tok) loop writes two bytes per iteration into a 64-byte stack buffer (keybuf) with no bounds check. A malicious NetBeans server can overflow keybuf with a single specialKeys command. The issue has been fixed as of Vim patch v9.1.2148.",
+    "details": "**Platform note: Only Windows builds of Vim_jll are affected (Windows ships gvim.exe with NetBeans enabled; Linux, macOS, and FreeBSD builds are compiled with --disable-netbeans and are not affected).**\n\nVim is an open source, command line text editor. Prior to 9.1.2148, a stack buffer overflow vulnerability exists in Vim's NetBeans integration when processing the specialKeys command, affecting Vim builds that enable and use the NetBeans feature. The Stack buffer overflow exists in `special_keys()` (in `src/netbeans.c`). The while (*tok) loop writes two bytes per iteration into a 64-byte stack buffer (keybuf) with no bounds check. A malicious NetBeans server can overflow keybuf with a single specialKeys command. The issue has been fixed as of Vim patch v9.1.2148.",
     "severity": [
         {
             "type": "CVSS_V3",
@@ -23,6 +23,9 @@
                     "events": [
                         {
                             "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.2.847+0"
                         }
                     ]
                 }
@@ -57,7 +60,7 @@
         "sources": [
             {
                 "id": "CVE-2026-26269",
-                "imported": "2026-12-02T14:11:18.556Z",
+                "imported": "2026-12-11T19:10:37.008Z",
                 "modified": "2026-06-17T10:26:01.037Z",
                 "published": "2026-02-13T20:17:41.377Z",
                 "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-26269",
@@ -73,7 +76,7 @@
             },
             {
                 "id": "EUVD-2026-7369",
-                "imported": "2026-12-02T14:11:20.026Z",
+                "imported": "2026-12-11T19:10:38.290Z",
                 "modified": "2026-02-13T21:11:26Z",
                 "published": "2026-02-13T19:18:41Z",
                 "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-7369",

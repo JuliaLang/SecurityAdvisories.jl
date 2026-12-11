@@ -1,13 +1,13 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-1847",
-    "modified": "2026-12-02T14:32:56.182Z",
+    "modified": "2026-12-11T20:24:20.670Z",
     "published": "2026-12-02T14:32:56.182Z",
     "upstream": [
         "CVE-2025-66476",
         "EUVD-2025-200373"
     ],
-    "details": "Vim is an open source, command line text editor. Prior to version 9.1.1947, an uncontrolled search path vulnerability on Windows allows Vim to execute malicious executables placed in the current working directory for the current edited file. On Windows, when using cmd.exe as a shell, Vim resolves external commands by searching the current working directory before system paths. When Vim invokes tools such as findstr for :grep, external commands or filters via :!, or compiler/:make commands, it may inadvertently run a malicious executable present in the same directory as the file being edited. The issue affects Vim for Windows prior to version 9.1.1947.",
+    "details": "**Platform note: Only Windows builds of Vim_jll are affected. Linux, macOS, and FreeBSD builds are not affected.**\n\nVim is an open source, command line text editor. Prior to version 9.1.1947, an uncontrolled search path vulnerability on Windows allows Vim to execute malicious executables placed in the current working directory for the current edited file. On Windows, when using cmd.exe as a shell, Vim resolves external commands by searching the current working directory before system paths. When Vim invokes tools such as findstr for :grep, external commands or filters via :!, or compiler/:make commands, it may inadvertently run a malicious executable present in the same directory as the file being edited. The issue affects Vim for Windows prior to version 9.1.1947.",
     "severity": [
         {
             "type": "CVSS_V3",
@@ -23,6 +23,9 @@
                     "events": [
                         {
                             "introduced": "0"
+                        },
+                        {
+                            "fixed": "9.2.847+0"
                         }
                     ]
                 }
@@ -57,7 +60,7 @@
         "sources": [
             {
                 "id": "CVE-2025-66476",
-                "imported": "2026-12-02T14:11:18.555Z",
+                "imported": "2026-12-11T19:10:37.005Z",
                 "modified": "2026-10-18T18:10:00.100Z",
                 "published": "2025-12-02T22:16:09.940Z",
                 "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2025-66476",
@@ -73,7 +76,7 @@
             },
             {
                 "id": "EUVD-2025-200373",
-                "imported": "2026-12-02T14:11:20.026Z",
+                "imported": "2026-12-11T19:10:38.289Z",
                 "modified": "2026-02-26T16:57:37Z",
                 "published": "2025-12-02T21:49:24Z",
                 "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2025-200373",
