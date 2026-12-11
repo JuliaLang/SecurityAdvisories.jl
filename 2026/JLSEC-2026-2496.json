@@ -1,0 +1,135 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2496",
+    "modified": "2026-12-11T21:48:57.791Z",
+    "published": "2026-12-11T21:48:57.791Z",
+    "upstream": [
+        "CVE-2026-131915",
+        "EUVD-2026-151123"
+    ],
+    "details": "An improper state reset vulnerability in the Qt Framework QXmlStreamReader class of the QtCore module",
+    "severity": [
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:P/PR:N/UI:P/VC:L/VI:L/VA:H/SC:N/SI:N/SA:N/E:U/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qt5Base_jll",
+                "purl": "pkg:julia/Qt5Base_jll?uuid=ea2cea3b-5b76-57ae-a6ef-0a8af62496e1"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qt6Base_jll",
+                "purl": "pkg:julia/Qt6Base_jll?uuid=c0090381-4147-56d7-9ebc-da0b1113ec56"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qt_jll",
+                "purl": "pkg:julia/Qt_jll?uuid=ede63266-ebff-546c-83e0-1c6fb6d0efc8"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://codereview.qt-project.org/c/qt/qtbase/+/769977"
+        },
+        {
+            "type": "WEB",
+            "url": "https://codereview.qt-project.org/c/qt/qtbase/+/769985"
+        },
+        {
+            "type": "WEB",
+            "url": "https://codereview.qt-project.org/c/qt/qtbase/+/769986"
+        },
+        {
+            "type": "WEB",
+            "url": "https://codereview.qt-project.org/c/qt/qtbase/+/769987"
+        },
+        {
+            "type": "WEB",
+            "url": "https://codereview.qt-project.org/c/qt/qtbase/+/769988"
+        },
+        {
+            "type": "WEB",
+            "url": "https://codereview.qt-project.org/c/qt/qtbase/+/781996"
+        },
+        {
+            "type": "WEB",
+            "url": "https://codereview.qt-project.org/c/qt/qtbase/+/782258"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.qt.io/security-advisories?search=CVE-2026-131915"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-131915",
+                "imported": "2026-12-11T19:55:36.447Z",
+                "modified": "2026-12-09T09:18:12.123Z",
+                "published": "2026-12-09T09:18:12.123Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-131915",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-131915",
+                "database_specific": {
+                    "status": "Received"
+                }
+            },
+            {
+                "id": "EUVD-2026-151123",
+                "imported": "2026-12-11T19:53:05.043Z",
+                "modified": "2026-12-09T08:20:14Z",
+                "published": "2026-12-09T08:20:14Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-151123",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-151123",
+                "affected": {
+                    "Qt:Qt": [
+                        "4.3.0 ≤6.8.9",
+                        "6.9.0 ≤6.12.0"
+                    ]
+                }
+            }
+        ]
+    }
+}

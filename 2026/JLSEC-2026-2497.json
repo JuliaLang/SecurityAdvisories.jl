@@ -1,0 +1,95 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2497",
+    "modified": "2026-12-11T21:48:57.791Z",
+    "published": "2026-12-11T21:48:57.791Z",
+    "upstream": [
+        "CVE-2026-95611",
+        "GHSA-7jwj-v8m6-73wv",
+        "EUVD-2026-153722"
+    ],
+    "summary": "An uncontrolled resource consumption and integer overflow vulnerability in the Qt Framework SVG...",
+    "details": "An uncontrolled resource consumption and integer overflow vulnerability in the Qt Framework SVG Gaussian blur filter of the Qt SVG module.",
+    "severity": [
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:L/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N/E:U/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:N/R:U/V:X/RE:L/U:Green",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "6.7.1+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Qt6Svg_jll",
+                "purl": "pkg:julia/Qt6Svg_jll?uuid=6de9746b-f93d-5813-b365-ba18ad4a9cf3"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://codereview.qt-project.org/c/qt/qtsvg/+/772914"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-7jwj-v8m6-73wv"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-95611"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.qt.io/security-advisories?search=CVE-2026-95611"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-95611",
+                "imported": "2026-12-11T19:53:49.642Z",
+                "modified": "2026-12-11T07:17:19.573Z",
+                "published": "2026-12-11T07:17:19.573Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-95611",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-95611",
+                "database_specific": {
+                    "status": "Received"
+                }
+            },
+            {
+                "id": "GHSA-7jwj-v8m6-73wv",
+                "imported": "2026-12-11T19:54:59.009Z",
+                "modified": "2026-12-11T09:31:30Z",
+                "published": "2026-12-11T09:31:23Z",
+                "url": "https://api.github.com/advisories/GHSA-7jwj-v8m6-73wv",
+                "html_url": "https://github.com/advisories/GHSA-7jwj-v8m6-73wv"
+            },
+            {
+                "id": "EUVD-2026-153722",
+                "imported": "2026-12-11T19:53:04.932Z",
+                "modified": "2026-12-11T06:44:28Z",
+                "published": "2026-12-11T06:44:28Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-153722",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-153722",
+                "affected": {
+                    "Qt:Qt": [
+                        "6.12.0",
+                        "6.7.0 ≤6.11.2"
+                    ]
+                }
+            }
+        ]
+    }
+}
