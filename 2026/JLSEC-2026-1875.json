@@ -1,36 +1,18 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-1875",
-    "modified": "2026-12-02T14:32:56.182Z",
+    "modified": "2026-12-11T19:09:51.778Z",
     "published": "2026-12-02T14:32:56.182Z",
+    "withdrawn": "2026-12-05T21:12:00Z",
     "upstream": [
         "CVE-2026-51400"
     ],
-    "details": "An issue in Vim Project v9.2.0389 and earlier allows a local attacker to execute arbitrary code via the `vms_fixfilename()` function within file `vim/src/os_vms.c`",
+    "details": "Withdrawn because `vms_fixfilename()` in `src/os_vms.c` is OpenVMS-only code. `Vim_jll` only ships Linux, macOS, FreeBSD, and Windows builds and never compiles `src/os_vms.c`.\n\nAn issue in Vim Project v9.2.0389 and earlier allows a local attacker to execute arbitrary code via the `vms_fixfilename()` function within file `vim/src/os_vms.c`",
     "severity": [
         {
             "type": "CVSS_V3",
             "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
             "source": "CNA"
-        }
-    ],
-    "affected": [
-        {
-            "ranges": [
-                {
-                    "type": "SEMVER",
-                    "events": [
-                        {
-                            "introduced": "0"
-                        }
-                    ]
-                }
-            ],
-            "package": {
-                "ecosystem": "Julia",
-                "name": "Vim_jll",
-                "purl": "pkg:julia/Vim_jll?uuid=1e82aed4-b73c-514c-b6b0-721e3fbe9c02"
-            }
         }
     ],
     "references": [
