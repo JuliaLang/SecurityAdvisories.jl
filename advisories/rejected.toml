@@ -4126,3 +4126,8 @@ reason = "Affects PostgreSQL's server-side dblink and logical replication subscr
 aliases = ["EUVD-2026-152270"]
 packages = ["OpenJpeg_jll"]
 reason = "Affects the optional OpenJPIP server. OpenJpeg_jll's Yggdrasil recipes leave BUILD_JPIP and BUILD_JPIP_SERVER disabled; its artifacts ship libopenjp2 and the codec utilities, not OpenJPIP or opj_server. Reviewed in #868."
+
+[CVE-2026-124650]
+aliases = ["GHSA-r2p7-hrm2-8xrv", "EUVD-2026-155040"]
+packages = ["Qt65Compat_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects font loading in Qt GUI (qtbase). These add-on packages use Qt GUI from their Qt6Base_jll dependency rather than shipping the affected implementation. Reviewed in #880."
