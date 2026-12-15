@@ -1,0 +1,111 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2505",
+    "modified": "2026-12-15T19:56:29.608Z",
+    "published": "2026-12-15T19:56:29.608Z",
+    "upstream": [
+        "CVE-2026-151185",
+        "GHSA-3f7h-492j-vhv8",
+        "EUVD-2026-155010"
+    ],
+    "summary": "Vim 9.2.0839 before 9.2.1346 contains an OS command injection vulnerability in runtime/ftplugin...",
+    "details": "**Affected platforms: Linux, macOS, and FreeBSD.** The Windows `Vim_jll` artifacts do not ship the affected PowerShell filetype plugin. The bundled Vim runtime must be in use, with filetype plugins enabled and a supported PowerShell executable available.\n\nVim 9.2.0839 before 9.2.1346 contains an OS command injection vulnerability in `runtime/ftplugin/ps1.vim` that allows attackers to run PowerShell code because the :GetHelp keywordprg only escapes ASCII single quotes. Attackers can embed typographic quotes such as U+2019 in a crafted PowerShell script so that selecting the text and pressing K executes commands as the Vim user.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:A/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "9.2.847+0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "Vim_jll",
+                "purl": "pkg:julia/Vim_jll?uuid=1e82aed4-b73c-514c-b6b0-721e3fbe9c02"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-3f7h-492j-vhv8"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/vim/vim/blob/v9.2.1345/runtime/ftplugin/ps1.vim#L55-L61"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/vim/vim/commit/188a790b05a282926b311503245f5119a5f6f3ed"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/vim/vim/releases/tag/v9.2.1346"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/vim/vim/security/advisories/GHSA-cgcr-vx5v-wf6q"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151185"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/vim-9.2.0839-before-9.2.1346-os-command-injection-via-powershell-ftplugin-gethelp"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-151185",
+                "imported": "2026-12-14T14:59:42.725Z",
+                "modified": "2026-12-14T03:17:45.337Z",
+                "published": "2026-12-14T03:17:45.337Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-151185",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-151185",
+                "database_specific": {
+                    "status": "Received"
+                }
+            },
+            {
+                "id": "GHSA-3f7h-492j-vhv8",
+                "imported": "2026-12-14T14:59:45.851Z",
+                "modified": "2026-12-14T03:31:29Z",
+                "published": "2026-12-14T03:31:22Z",
+                "url": "https://api.github.com/advisories/GHSA-3f7h-492j-vhv8",
+                "html_url": "https://github.com/advisories/GHSA-3f7h-492j-vhv8"
+            },
+            {
+                "id": "EUVD-2026-155010",
+                "imported": "2026-12-14T14:58:46.976Z",
+                "modified": "2026-12-14T02:22:25Z",
+                "published": "2026-12-14T02:22:25Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-155010",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-155010",
+                "affected": {
+                    "vim:vim": [
+                        "9.2.0839 <9.2.1346"
+                    ]
+                }
+            }
+        ]
+    }
+}
