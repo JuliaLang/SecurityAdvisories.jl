@@ -4126,3 +4126,8 @@ reason = "Affects PostgreSQL's server-side dblink and logical replication subscr
 aliases = ["EUVD-2026-152270"]
 packages = ["OpenJpeg_jll"]
 reason = "Affects the optional OpenJPIP server. OpenJpeg_jll's Yggdrasil recipes leave BUILD_JPIP and BUILD_JPIP_SERVER disabled; its artifacts ship libopenjp2 and the codec utilities, not OpenJPIP or opj_server. Reviewed in #868."
+
+[CVE-2026-154462]
+aliases = ["GHSA-8fjx-67wr-hmf8", "EUVD-2026-158836"]
+packages = ["LibGit2_jll"]
+reason = "Affects commit-graph checksum parsing for repositories using experimental SHA-256 object IDs. LibGit2_jll's pinned Yggdrasil recipes leave EXPERIMENTAL_SHA256 at its OFF default, and the shipped headers confirm that GIT_EXPERIMENTAL_SHA256 is undefined. Reviewed in #886."
