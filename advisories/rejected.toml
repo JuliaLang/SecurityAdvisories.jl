@@ -4141,3 +4141,8 @@ reason = "Affects font loading in Qt GUI (qtbase). These add-on packages use Qt 
 aliases = ["GHSA-8fjx-67wr-hmf8", "EUVD-2026-158836"]
 packages = ["LibGit2_jll"]
 reason = "Affects commit-graph checksum parsing for repositories using experimental SHA-256 object IDs. LibGit2_jll's pinned Yggdrasil recipes leave EXPERIMENTAL_SHA256 at its OFF default, and the shipped headers confirm that GIT_EXPERIMENTAL_SHA256 is undefined. Reviewed in #886."
+
+[CVE-2025-71483]
+aliases = ["EUVD-2025-211444"]
+packages = ["Graphviz_jll"]
+reason = "The Cgraph agstrcanon_bytes sizing regression was introduced in Graphviz 13.0.1 (5feb593c) and fixed in 14.1.3 (f96faf64). Registered Graphviz_jll 2.x builds ship the older Cgraph buffer implementation, and 15.1.0+0 ships the fix. Reviewed in #891."
