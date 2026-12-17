@@ -168,12 +168,12 @@ packages = ["GCCBootstrap_jll"]
 reason = "The Binutils 2.29.1 objdump delegates debug section allocation to BFD and does not use the section-size-plus-one allocation implicated in PR24005. The other artifacts ship Binutils 2.38, which includes the fix. Reviewed in #456."
 
 [CVE-2018-12886]
-packages = ["GCC_crt_objects_jll", "GCC_support_libraries_jll", "LibStdCxx_jll"]
-reason = "Affects GCC's ARM target stack-protector code generation. The GCC CRT objects, support libraries and libstdc++ artifacts contain target runtime code or headers, not the compiler backend. Reviewed in #770."
+packages = ["GCC_crt_objects_jll", "GCC_support_libraries_jll", "LibStdCxx_jll", "LibGFortran_jll"]
+reason = "Affects GCC's ARM target stack-protector code generation. The GCC CRT objects, support libraries and libstdc++ artifacts contain target runtime code or headers, not the compiler backend. Reviewed in #770. LibGFortran_jll ships the target libgfortran, libcaf_single and Fortran modules, not a compiler or LTO backend. Reviewed in #865."
 
 [CVE-2019-15847]
-packages = ["GCC_crt_objects_jll", "GCC_support_libraries_jll", "LibStdCxx_jll"]
-reason = "Affects GCC's POWER9 target backend when generating code for the DARN intrinsics. The GCC CRT objects, support libraries and libstdc++ artifacts contain target runtime code or headers, not the compiler backend. Reviewed in #770."
+packages = ["GCC_crt_objects_jll", "GCC_support_libraries_jll", "LibStdCxx_jll", "LibGFortran_jll"]
+reason = "Affects GCC's POWER9 target backend when generating code for the DARN intrinsics. The GCC CRT objects, support libraries and libstdc++ artifacts contain target runtime code or headers, not the compiler backend. Reviewed in #770. LibGFortran_jll ships the target libgfortran, libcaf_single and Fortran modules, not a compiler or LTO backend. Reviewed in #865."
 
 [CVE-2021-37322]
 packages = ["GCCBootstrap_jll", "GCC_crt_objects_jll", "GCC_support_libraries_jll", "LibStdCxx_jll", "GCC_jll", "GCC_link_tools_jll", "GFortran_jll", "LibGFortran_jll"]
