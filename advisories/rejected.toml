@@ -4105,6 +4105,11 @@ aliases = ["EUVD-2026-144581"]
 packages = ["FFplay_jll"]
 reason = "Affects the MPEG-1/2 video decoder in libavcodec. FFplay_jll ships only the ffplay executable and uses libavcodec from its separate FFMPEG_jll dependency, which is covered by the advisory. Reviewed in #841."
 
+[CVE-2026-150003]
+aliases = ["GHSA-qvwm-23wq-g882", "EUVD-2026-153949"]
+packages = ["FFplay_jll"]
+reason = "Affects color management in libswscale. FFplay_jll ships only bin/ffplay, which dynamically links libswscale from its separate FFMPEG_jll dependency. Reviewed in #877."
+
 [CVE-2026-114645]
 aliases = ["GHSA-g9mw-2cwh-6hh9"]
 packages = ["MongoC_jll"]
