@@ -4141,3 +4141,38 @@ reason = "Affects font loading in Qt GUI (qtbase). These add-on packages use Qt 
 aliases = ["GHSA-8fjx-67wr-hmf8", "EUVD-2026-158836"]
 packages = ["LibGit2_jll"]
 reason = "Affects commit-graph checksum parsing for repositories using experimental SHA-256 object IDs. LibGit2_jll's pinned Yggdrasil recipes leave EXPERIMENTAL_SHA256 at its OFF default, and the shipped headers confirm that GIT_EXPERIMENTAL_SHA256 is undefined. Reviewed in #886."
+
+[CVE-2026-111480]
+aliases = ["EUVD-2026-161548"]
+packages = ["CURL_jll"]
+reason = "Affects libcurl, but upstream explicitly excludes the curl command-line tool. CURL_jll ships only that executable, not libcurl."
+
+[CVE-2026-111483]
+aliases = ["EUVD-2026-161551"]
+packages = ["CURL_jll", "LibCURL_jll"]
+reason = "Requires the GnuTLS backend, which neither JLL builds or redistributes."
+
+[CVE-2026-111953]
+aliases = ["EUVD-2026-161557"]
+packages = ["CURL_jll", "LibCURL_jll"]
+reason = "Requires GnuTLS with Apple SecTrust. Neither JLL builds or redistributes GnuTLS; their SecTrust-enabled macOS builds use OpenSSL."
+
+[CVE-2026-115528]
+aliases = ["EUVD-2026-161559"]
+packages = ["CURL_jll", "LibCURL_jll"]
+reason = "Requires the wolfSSL backend, which neither JLL builds or redistributes."
+
+[CVE-2026-124335]
+aliases = ["EUVD-2026-161563"]
+packages = ["CURL_jll"]
+reason = "Affects libcurl with Schannel, but upstream explicitly excludes the curl command-line tool. CURL_jll ships only that executable, not libcurl."
+
+[CVE-2026-125700]
+aliases = ["EUVD-2026-161564"]
+packages = ["CURL_jll"]
+reason = "Affects the libcurl handle duplication API, but upstream explicitly excludes the curl command-line tool. CURL_jll ships only that executable, not libcurl."
+
+[CVE-2026-125701]
+aliases = ["EUVD-2026-161565"]
+packages = ["CURL_jll", "LibCURL_jll"]
+reason = "Requires HTTP/3 as well as HTTP/2 proxy support. Neither JLL enables an HTTP/3 backend; their nghttp2 dependency provides HTTP/2 only."
