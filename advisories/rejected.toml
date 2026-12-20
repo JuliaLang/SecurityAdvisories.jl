@@ -4141,3 +4141,13 @@ reason = "Affects font loading in Qt GUI (qtbase). These add-on packages use Qt 
 aliases = ["GHSA-8fjx-67wr-hmf8", "EUVD-2026-158836"]
 packages = ["LibGit2_jll"]
 reason = "Affects commit-graph checksum parsing for repositories using experimental SHA-256 object IDs. LibGit2_jll's pinned Yggdrasil recipes leave EXPERIMENTAL_SHA256 at its OFF default, and the shipped headers confirm that GIT_EXPERIMENTAL_SHA256 is undefined. Reviewed in #886."
+
+[CVE-2024-47561]
+aliases = ["GHSA-r7pg-v2c8-mfg3", "EUVD-2024-3126"]
+packages = ["Avro_jll"]
+reason = "Affects schema parsing in the Avro Java SDK (lang/java); the fixes only touch lang/java/avro. Avro_jll builds only the C library from lang/c (libavro)."
+
+[CVE-2025-33042]
+aliases = ["GHSA-rp46-r563-jrc7", "EUVD-2025-206910", "PYSEC-2026-26"]
+packages = ["Avro_jll"]
+reason = "Affects code generation for specific records in the Avro Java SDK (lang/java); the fix only touches lang/java/compiler and lang/java/ipc. Avro_jll builds only the C library from lang/c (libavro)."
