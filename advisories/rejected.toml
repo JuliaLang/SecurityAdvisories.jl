@@ -4141,3 +4141,7 @@ reason = "Affects font loading in Qt GUI (qtbase). These add-on packages use Qt 
 aliases = ["GHSA-8fjx-67wr-hmf8", "EUVD-2026-158836"]
 packages = ["LibGit2_jll"]
 reason = "Affects commit-graph checksum parsing for repositories using experimental SHA-256 object IDs. LibGit2_jll's pinned Yggdrasil recipes leave EXPERIMENTAL_SHA256 at its OFF default, and the shipped headers confirm that GIT_EXPERIMENTAL_SHA256 is undefined. Reviewed in #886."
+
+[CVE-2025-32414]
+packages = ["XML2_jll"]
+reason = "Affects libxml2's Python bindings (xmlPythonFileRead/xmlPythonFileReadRaw in python/libxml.c). Every XML2_jll Yggdrasil recipe (2.9.9+0 through 2.15.4+0) configures libxml2 with --without-python, so the bindings are not shipped."
