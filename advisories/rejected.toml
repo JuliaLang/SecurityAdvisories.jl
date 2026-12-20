@@ -4141,3 +4141,18 @@ reason = "Affects font loading in Qt GUI (qtbase). These add-on packages use Qt 
 aliases = ["GHSA-8fjx-67wr-hmf8", "EUVD-2026-158836"]
 packages = ["LibGit2_jll"]
 reason = "Affects commit-graph checksum parsing for repositories using experimental SHA-256 object IDs. LibGit2_jll's pinned Yggdrasil recipes leave EXPERIMENTAL_SHA256 at its OFF default, and the shipped headers confirm that GIT_EXPERIMENTAL_SHA256 is undefined. Reviewed in #886."
+
+[CVE-2026-156164]
+aliases = ["GHSA-5465-gf7f-ghgp", "EUVD-2026-161944"]
+packages = ["Wasmtime_jll"]
+reason = "Affects direct Rust OwnedRooted/ManuallyRooted downcasts to struct or array references. The CLI does not perform those downcasts, and the shipped C API creates a scoped Rooted before downcasting. The JLL does not ship the Rust embedding libraries. Reviewed in #899."
+
+[CVE-2026-156165]
+aliases = ["GHSA-fc7q-w4mv-833p", "EUVD-2026-161943"]
+packages = ["Wasmtime_jll"]
+reason = "Affects the typed Rust component API when lifting lists of zero-sized Rust types. Upstream excludes the CLI and the dynamic Val API used by the shipped C API. The JLL does not ship the Rust embedding libraries. Reviewed in #899."
+
+[CVE-2026-156169]
+aliases = ["GHSA-m52w-cccm-qw7c", "EUVD-2026-161939"]
+packages = ["Wasmtime_jll"]
+reason = "Affects embedders that instantiate a component's non-exported core module obtained from a Rust backtrace, core-dump, or debugging API. The CLI does not do this, and the shipped C API does not return these private modules. The JLL does not ship the Rust embedding libraries. Reviewed in #899."
