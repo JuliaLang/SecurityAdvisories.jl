@@ -4141,3 +4141,33 @@ reason = "Affects font loading in Qt GUI (qtbase). These add-on packages use Qt 
 aliases = ["GHSA-8fjx-67wr-hmf8", "EUVD-2026-158836"]
 packages = ["LibGit2_jll"]
 reason = "Affects commit-graph checksum parsing for repositories using experimental SHA-256 object IDs. LibGit2_jll's pinned Yggdrasil recipes leave EXPERIMENTAL_SHA256 at its OFF default, and the shipped headers confirm that GIT_EXPERIMENTAL_SHA256 is undefined. Reviewed in #886."
+
+[CVE-2026-150191]
+aliases = ["EUVD-2026-162024"]
+packages = ["wolfSSL_jll"]
+reason = "Affects the optional OpenSSL-compatible X.509 verifier. The pinned Yggdrasil recipes do not enable OpenSSL compatibility extras; shipped options.h leaves OPENSSL_EXTRA undefined. The native TLS/DTLS verifier is not affected. Reviewed in #900."
+
+[CVE-2026-151701]
+aliases = ["EUVD-2026-162030"]
+packages = ["wolfSSL_jll"]
+reason = "Affects the optional wolfCrypt PKCS#7/CMS SignedData verifier. The pinned Yggdrasil recipes do not enable PKCS#7; shipped options.h leaves HAVE_PKCS7 undefined. Reviewed in #900."
+
+[CVE-2026-154324]
+aliases = ["EUVD-2026-162029"]
+packages = ["wolfSSL_jll"]
+reason = "Affects the optional wolfCrypt PKCS#7/CMS detached SignedData verifier. The pinned Yggdrasil recipes do not enable PKCS#7; shipped options.h leaves HAVE_PKCS7 undefined. Reviewed in #900."
+
+[CVE-2026-154341]
+aliases = ["EUVD-2026-162027"]
+packages = ["wolfSSL_jll"]
+reason = "Requires both OpenSSL compatibility extras and alternate certificate chains. The pinned Yggdrasil recipes enable neither, and shipped options.h leaves OPENSSL_EXTRA and WOLFSSL_ALT_CERT_CHAINS undefined. Reviewed in #900."
+
+[CVE-2026-154343]
+aliases = ["EUVD-2026-162031"]
+packages = ["wolfSSL_jll"]
+reason = "Affects server session-ticket resumption on reused connections. The pinned Yggdrasil recipes do not enable session tickets; shipped options.h leaves HAVE_SESSION_TICKET undefined. Reviewed in #900."
+
+[CVE-2026-155377]
+aliases = ["EUVD-2026-162026"]
+packages = ["wolfSSL_jll"]
+reason = "Affects RSA signing registered with the Linux kernel crypto API by the optional wolfSSL Linux kernel module. The pinned Yggdrasil recipes build the userspace library, not the kernel module or its LKCAPI registration; no artifact ships a kernel module. Reviewed in #900."
