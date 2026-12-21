@@ -163,6 +163,10 @@ aliases = ["GHSA-9ww6-c2m6-3277", "EUVD-2026-78325"]
 packages = ["Binutils_jll"]
 reason = "The reported Binutils 2.47 failure occurs when GNU ld attempts to translate ELF exception frame offsets during final linking. The corresponding Binutils_jll build disables GNU ld; the shipped utilities do not use that path. Reviewed in #455."
 
+[CVE-2023-1972]
+packages = ["Binutils_jll", "GCCBootstrap_jll"]
+reason = "The BFD ELF version-definition reader regression affects GNU Binutils 2.40 and is fixed in 2.41. The shipped Binutils_jll tools skip 2.40, and GCCBootstrap_jll ships only 2.29.1, 2.38, or 2.43.1. Neither package ships the affected reader; avr_binutils_jll does and remains affected. Reviewed in #905."
+
 [CVE-2018-20671]
 packages = ["GCCBootstrap_jll"]
 reason = "The Binutils 2.29.1 objdump delegates debug section allocation to BFD and does not use the section-size-plus-one allocation implicated in PR24005. The other artifacts ship Binutils 2.38, which includes the fix. Reviewed in #456."
