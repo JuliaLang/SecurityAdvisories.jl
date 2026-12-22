@@ -4141,3 +4141,7 @@ reason = "Affects font loading in Qt GUI (qtbase). These add-on packages use Qt 
 aliases = ["GHSA-8fjx-67wr-hmf8", "EUVD-2026-158836"]
 packages = ["LibGit2_jll"]
 reason = "Affects commit-graph checksum parsing for repositories using experimental SHA-256 object IDs. LibGit2_jll's pinned Yggdrasil recipes leave EXPERIMENTAL_SHA256 at its OFF default, and the shipped headers confirm that GIT_EXPERIMENTAL_SHA256 is undefined. Reviewed in #886."
+
+[CVE-2024-27507]
+packages = ["libLAS_jll"]
+reason = "Affects the ts2las utility. The pinned Yggdrasil recipe builds with WITH_UTILITIES=FALSE, and libLAS_jll ships only the liblas and liblas_c libraries. Reviewed in #907."
