@@ -4141,3 +4141,13 @@ reason = "Affects font loading in Qt GUI (qtbase). These add-on packages use Qt 
 aliases = ["GHSA-8fjx-67wr-hmf8", "EUVD-2026-158836"]
 packages = ["LibGit2_jll"]
 reason = "Affects commit-graph checksum parsing for repositories using experimental SHA-256 object IDs. LibGit2_jll's pinned Yggdrasil recipes leave EXPERIMENTAL_SHA256 at its OFF default, and the shipped headers confirm that GIT_EXPERIMENTAL_SHA256 is undefined. Reviewed in #886."
+
+[CVE-2026-157917]
+aliases = ["GHSA-5p4v-phpr-7jpw", "EUVD-2026-164738"]
+packages = ["OpenJpeg_jll"]
+reason = "Affects aux_streaming() in the optional OpenJPIP server (auxtrans_manager.c). BUILD_JPIP and BUILD_JPIP_SERVER default to OFF and OpenJpeg_jll's Yggdrasil recipes never enable them; its artifacts ship libopenjp2 and the codec utilities, not OpenJPIP or opj_server. Reviewed in #911."
+
+[CVE-2026-157918]
+aliases = ["GHSA-x4pr-p86c-353x", "EUVD-2026-164737"]
+packages = ["OpenJpeg_jll"]
+reason = "Affects recv_ack() in the optional OpenJPIP server (auxtrans_manager.c). BUILD_JPIP and BUILD_JPIP_SERVER default to OFF and OpenJpeg_jll's Yggdrasil recipes never enable them; its artifacts ship libopenjp2 and the codec utilities, not OpenJPIP or opj_server. Reviewed in #911."
