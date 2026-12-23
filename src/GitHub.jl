@@ -224,6 +224,33 @@ function fetch_branches(owner, repo)
     return [b["name"] for b in vec]
 end
 
+# The GitHub repositories of the registered packages, as lowercase "owner/repo"s
+const PACKAGE_REPOSITORIES = Ref{Set{String}}()
+function is_package_repository(owner_repo)
+    if !isassigned(PACKAGE_REPOSITORIES)
+        matches = match.(r"^https://github\.com/([^/]+/[^/]+?)(?:\.git)?/?$"i, values(SecurityAdvisories.registry_repositories()))
+        PACKAGE_REPOSITORIES[] = Set(lowercase(m[1]) for m in matches if !isnothing(m))
+    end
+    return lowercase(owner_repo) in PACKAGE_REPOSITORIES[]
+end
+
+"""
+    package_ecosystem(advisory, package)
+
+The ecosystem of one of the `advisory`'s affected `package`s. The ecosystem of a repository's own
+advisory is often left blank or as "other", as GitHub doesn't support Julia's. It's "julia" if the
+advisory is on a registered package's repository and names a registered package — which might not
+be the repository's own.
+"""
+function package_ecosystem(advisory, package)
+    ecosystem = something(get(package, :ecosystem, nothing), "")
+    strip(lowercase(ecosystem)) in ("", "other") || return ecosystem
+    m = match(r"^https://api\.github\.com/repos/([^/]+/[^/]+)/security-advisories/", something(get(advisory, :url, nothing), ""))
+    isnothing(m) && return ecosystem
+    SecurityAdvisories.registry_has_package(chopsuffix(package[:name], ".jl")) || return ecosystem
+    return is_package_repository(m[1]) ? "julia" : ecosystem
+end
+
 function vendor_product_versions(advisory)
     vpv = Tuple{String,String,String}[]
     for v in get(advisory, :vulnerabilities, [])
@@ -232,14 +259,15 @@ function vendor_product_versions(advisory)
         (exists(v, :vulnerable_version_range) || exists(v, :first_patched_version)) || continue
 
         # Use Semantic Version numbers if we are in a Julia ecosystem
-        T = strip(lowercase(get(v[:package], :ecosystem, ""))) == "julia" ? VersionNumber : VersionString
+        ecosystem = package_ecosystem(advisory, v[:package])
+        T = strip(lowercase(ecosystem)) == "julia" ? VersionNumber : VersionString
         # Start with the vulnerable version range (or all versions if it doesn't exist)
         r = something(tryparse(VersionRange{T}, get(v, :vulnerable_version_range, "")), VersionRange{T}("*"))
         # And then if there's patched versions, amend the upper bound to exclude it
         if exists(v, :first_patched_version)
             r = VersionRange{T}(r.lb, T(v[:first_patched_version]), r.lbinclusive, false)
         end
-        push!(vpv, (get(v[:package], :ecosystem, ""), v[:package][:name], isnothing(r) ? vulnerable_version_range : string(r)))
+        push!(vpv, (ecosystem, v[:package][:name], isnothing(r) ? vulnerable_version_range : string(r)))
     end
     return vpv
 end
