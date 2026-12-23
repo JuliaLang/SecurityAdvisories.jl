@@ -246,6 +246,12 @@ function registry_repositories(reg=get_registry())
     return repos
 end
 
+# Whether a registered package's repository is at `url`, on any host; registered URLs may end in `.git`
+function is_package_repository(url, reg=get_registry())
+    normalize(url) = lowercase(chopsuffix(rstrip(url, '/'), ".git"))
+    return any(repo -> normalize(repo) == normalize(url), values(registry_repositories(reg)))
+end
+
 function uuids_from_name(name, reg=get_registry())
     name == "julia" && return Base.UUID[]
     Registry.uuids_from_name(reg, string(name))

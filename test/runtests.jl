@@ -181,7 +181,7 @@ end
 
 @testset "repository advisories naming packages without a Julia ecosystem" begin
     vuln(name, ecosystem; repo="JuliaPluto/Pluto.jl", range="<= 1.1.1") = Dict(
-        :url => "https://api.github.com/repos/$repo/security-advisories/GHSA-w33j-7vcp-p2gj",
+        :html_url => "https://github.com/$repo/security/advisories/GHSA-w33j-7vcp-p2gj",
         :description => "`serve_asset` in `src/webserver/Router.jl` serves the files of the Pluto editor.",
         :vulnerabilities => [Dict(:package => Dict(:name => name, :ecosystem => ecosystem), :vulnerable_version_range => range, :patched_versions => "1.1.2")])
     affected(args...; kwargs...) = GitHub.affected_julia_packages(vuln(args...; kwargs...)).affected
@@ -199,6 +199,15 @@ end
     @test isempty(affected("pluto", "other"))
     @test isempty(affected("Pluto", "npm"))
     @test isempty(affected("Pluto", "other"; repo="example/Pluto"))
+
+    # Packages' repositories may be on any host
+    repos = collect(values(SecurityAdvisories.registry_repositories()))
+    for host in ("https://github.com/", "https://gitlab.com/")
+        repo = repos[findfirst(startswith(host), repos)]
+        @test SecurityAdvisories.is_package_repository(repo)
+        @test SecurityAdvisories.is_package_repository(chopsuffix(repo, ".git"))
+    end
+    @test !SecurityAdvisories.is_package_repository("https://gitlab.com/JuliaPluto/Pluto.jl")
 end
 
 @testset "purl" begin

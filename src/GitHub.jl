@@ -224,31 +224,12 @@ function fetch_branches(owner, repo)
     return [b["name"] for b in vec]
 end
 
-# The GitHub repositories of the registered packages, as lowercase "owner/repo"s
-const PACKAGE_REPOSITORIES = Ref{Set{String}}()
-function is_package_repository(owner_repo)
-    if !isassigned(PACKAGE_REPOSITORIES)
-        matches = match.(r"^https://github\.com/([^/]+/[^/]+?)(?:\.git)?/?$"i, values(SecurityAdvisories.registry_repositories()))
-        PACKAGE_REPOSITORIES[] = Set(lowercase(m[1]) for m in matches if !isnothing(m))
-    end
-    return lowercase(owner_repo) in PACKAGE_REPOSITORIES[]
-end
-
-"""
-    package_ecosystem(advisory, package)
-
-The ecosystem of one of the `advisory`'s affected `package`s. The ecosystem of a repository's own
-advisory is often left blank or as "other", as GitHub doesn't support Julia's. It's "julia" if the
-advisory is on a registered package's repository and names a registered package — which might not
-be the repository's own.
-"""
+# GitHub doesn't have a Julia ecosystem, so advisories on Julia packages' repositories tend to use "other" or leave it blank
 function package_ecosystem(advisory, package)
     ecosystem = something(get(package, :ecosystem, nothing), "")
     strip(lowercase(ecosystem)) in ("", "other") || return ecosystem
-    m = match(r"^https://api\.github\.com/repos/([^/]+/[^/]+)/security-advisories/", something(get(advisory, :url, nothing), ""))
-    isnothing(m) && return ecosystem
-    SecurityAdvisories.registry_has_package(chopsuffix(package[:name], ".jl")) || return ecosystem
-    return is_package_repository(m[1]) ? "julia" : ecosystem
+    repo = first(split(something(get(advisory, :html_url, nothing), ""), "/security/advisories/"))
+    return SecurityAdvisories.is_package_repository(repo) ? "julia" : ecosystem
 end
 
 function vendor_product_versions(advisory)
