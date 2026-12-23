@@ -224,6 +224,14 @@ function fetch_branches(owner, repo)
     return [b["name"] for b in vec]
 end
 
+# GitHub doesn't have a Julia ecosystem, so advisories on Julia packages' repositories tend to use "other" or leave it blank
+function package_ecosystem(advisory, package)
+    ecosystem = something(get(package, :ecosystem, nothing), "")
+    strip(lowercase(ecosystem)) in ("", "other") || return ecosystem
+    repo = first(split(something(get(advisory, :html_url, nothing), ""), "/security/advisories/"))
+    return SecurityAdvisories.is_package_repository(repo) ? "julia" : ecosystem
+end
+
 function vendor_product_versions(advisory)
     vpv = Tuple{String,String,String}[]
     for v in get(advisory, :vulnerabilities, [])
@@ -232,14 +240,15 @@ function vendor_product_versions(advisory)
         (exists(v, :vulnerable_version_range) || exists(v, :first_patched_version)) || continue
 
         # Use Semantic Version numbers if we are in a Julia ecosystem
-        T = strip(lowercase(get(v[:package], :ecosystem, ""))) == "julia" ? VersionNumber : VersionString
+        ecosystem = package_ecosystem(advisory, v[:package])
+        T = strip(lowercase(ecosystem)) == "julia" ? VersionNumber : VersionString
         # Start with the vulnerable version range (or all versions if it doesn't exist)
         r = something(tryparse(VersionRange{T}, get(v, :vulnerable_version_range, "")), VersionRange{T}("*"))
         # And then if there's patched versions, amend the upper bound to exclude it
         if exists(v, :first_patched_version)
             r = VersionRange{T}(r.lb, T(v[:first_patched_version]), r.lbinclusive, false)
         end
-        push!(vpv, (get(v[:package], :ecosystem, ""), v[:package][:name], isnothing(r) ? vulnerable_version_range : string(r)))
+        push!(vpv, (ecosystem, v[:package][:name], isnothing(r) ? vulnerable_version_range : string(r)))
     end
     return vpv
 end
