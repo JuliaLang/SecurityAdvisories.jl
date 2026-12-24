@@ -1,12 +1,12 @@
 {
     "schema_version": "1.8.0",
     "id": "JLSEC-2026-2376",
-    "modified": "2026-12-03T20:53:07.766Z",
+    "modified": "2026-12-24T01:56:32.427Z",
     "published": "2026-12-03T20:53:07.766Z",
     "upstream": [
         "CVE-2019-15847"
     ],
-    "details": "The POWER9 backend in GNU Compiler Collection (GCC) before version 10 could optimize multiple calls of the `__builtin_darn` intrinsic into a single call, thus reducing the entropy of the random number generator. This occurred because a volatile operation was not specified. For example, within a single execution of a program, the output of every `__builtin_darn()` call may be the same.",
+    "details": "**Platform note:** Only code generation using DARN intrinsics for POWER9 targets (`powerpc64le`) is affected, regardless of the compiler host. For `GCC_link_tools_jll`, this applies to link-time optimization (LTO).\n\nThe POWER9 backend in GNU Compiler Collection (GCC) before version 10 could optimize multiple calls of the `__builtin_darn` intrinsic into a single call, thus reducing the entropy of the random number generator. This occurred because a volatile operation was not specified. For example, within a single execution of a program, the output of every `__builtin_darn()` call may be the same.",
     "severity": [
         {
             "type": "CVSS_V2",
@@ -39,6 +39,46 @@
                 "name": "GCC_jll",
                 "purl": "pkg:julia/GCC_jll?uuid=ec15993a-68c6-5861-8652-ef539d7ffb0b"
             }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "7.5.0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "GCC_link_tools_jll",
+                "purl": "pkg:julia/GCC_link_tools_jll?uuid=945d6cbe-18fe-53fc-b812-7fca3079953b"
+            }
+        },
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        },
+                        {
+                            "fixed": "7.5.0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "GFortran_jll",
+                "purl": "pkg:julia/GFortran_jll?uuid=b3194422-466b-5d24-9364-7e770adc8712"
+            }
         }
     ],
     "references": [
@@ -48,19 +88,7 @@
         },
         {
             "type": "WEB",
-            "url": "http://lists.opensuse.org/opensuse-security-announce/2019-10/msg00056.html"
-        },
-        {
-            "type": "WEB",
             "url": "http://lists.opensuse.org/opensuse-security-announce/2019-10/msg00057.html"
-        },
-        {
-            "type": "WEB",
-            "url": "http://lists.opensuse.org/opensuse-security-announce/2019-10/msg00057.html"
-        },
-        {
-            "type": "WEB",
-            "url": "http://lists.opensuse.org/opensuse-security-announce/2020-05/msg00058.html"
         },
         {
             "type": "WEB",
@@ -73,10 +101,6 @@
         {
             "type": "WEB",
             "url": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=91481"
-        },
-        {
-            "type": "WEB",
-            "url": "https://gcc.gnu.org/bugzilla/show_bug.cgi?id=91481"
         }
     ],
     "database_specific": {
@@ -84,7 +108,7 @@
         "sources": [
             {
                 "id": "CVE-2019-15847",
-                "imported": "2026-12-03T19:33:56.568Z",
+                "imported": "2026-12-24T00:59:03.482Z",
                 "modified": "2026-10-14T07:16:46.907Z",
                 "published": "2019-09-02T23:15:10.837Z",
                 "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2019-15847",
