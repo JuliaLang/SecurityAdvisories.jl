@@ -2405,6 +2405,10 @@ aliases = ["EUVD-2025-7261", "GHSA-hc3c-6xqp-r265"]
 packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Declarative_jll", "Qt6Positioning_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
 reason = "Affects Qt XML's QDom serializer; these packages do not ship the affected component in the affected upstream versions."
 
+[CVE-2025-32414]
+packages = ["XML2_jll"]
+reason = "Affects libxml2's Python bindings (xmlPythonFileRead/xmlPythonFileReadRaw in python/libxml.c). Every XML2_jll Yggdrasil recipe (2.9.9+0 through 2.15.4+0) configures libxml2 with --without-python, so the bindings are not shipped."
+
 [CVE-2025-3512]
 aliases = ["EUVD-2025-10735", "GHSA-794f-v4rm-x7r5"]
 packages = ["Qt65Compat_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
