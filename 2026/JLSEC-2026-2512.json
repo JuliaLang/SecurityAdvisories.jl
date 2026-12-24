@@ -1,0 +1,111 @@
+{
+    "schema_version": "1.8.0",
+    "id": "JLSEC-2026-2512",
+    "modified": "2026-12-24T20:21:48.122Z",
+    "published": "2026-12-24T20:21:48.122Z",
+    "upstream": [
+        "CVE-2026-155674",
+        "GHSA-pghf-ch3m-rjjq",
+        "EUVD-2026-161071"
+    ],
+    "summary": "Assimp 4.0.0 through 6.0.6 contains an incomplete cleanup vulnerability in PLYImporter:...",
+    "details": "Assimp 4.0.0 through 6.0.6 contains an incomplete cleanup vulnerability in PLYImporter::InternReadFile that leaves mGeneratedMesh allocated when PLY element parsing throws an exception. Attackers can supply a malformed PLY file to a reused Assimp::Importer, causing later valid files to be rejected or returned with stale vertex counts and colors.",
+    "severity": [
+        {
+            "type": "CVSS_V3",
+            "score": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:L/I:L/A:L",
+            "source": "CNA"
+        },
+        {
+            "type": "CVSS_V4",
+            "score": "CVSS:4.0/AV:L/AC:H/AT:P/PR:N/UI:P/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N/E:X/CR:X/IR:X/AR:X/MAV:X/MAC:X/MAT:X/MPR:X/MUI:X/MVC:X/MVI:X/MVA:X/MSC:X/MSI:X/MSA:X/S:X/AU:X/R:X/V:X/RE:X/U:X",
+            "source": "CNA"
+        }
+    ],
+    "affected": [
+        {
+            "ranges": [
+                {
+                    "type": "SEMVER",
+                    "events": [
+                        {
+                            "introduced": "0"
+                        }
+                    ]
+                }
+            ],
+            "package": {
+                "ecosystem": "Julia",
+                "name": "assimp_jll",
+                "purl": "pkg:julia/assimp_jll?uuid=54ae6823-98c6-5a7c-8365-5a43b909f91f"
+            }
+        }
+    ],
+    "references": [
+        {
+            "type": "WEB",
+            "url": "https://github.com/advisories/GHSA-pghf-ch3m-rjjq"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/assimp/assimp/blob/v6.0.6/code/AssetLib/Ply/PlyLoader.cpp#L230-L241"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/assimp/assimp/blob/v6.0.6/code/AssetLib/Ply/PlyLoader.cpp#L493-L503"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/assimp/assimp/issues/6940"
+        },
+        {
+            "type": "WEB",
+            "url": "https://github.com/assimp/assimp/pull/7074"
+        },
+        {
+            "type": "WEB",
+            "url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155674"
+        },
+        {
+            "type": "WEB",
+            "url": "https://www.vulncheck.com/advisories/assimp-4.0.0-through-6.0.6-incomplete-cleanup-via-ply-importer-state-reuse"
+        }
+    ],
+    "database_specific": {
+        "license": "CC-BY-4.0",
+        "sources": [
+            {
+                "id": "CVE-2026-155674",
+                "imported": "2026-12-19T02:56:49.104Z",
+                "modified": "2026-12-18T16:18:23.307Z",
+                "published": "2026-12-18T13:18:08.397Z",
+                "url": "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2026-155674",
+                "html_url": "https://nvd.nist.gov/vuln/detail/CVE-2026-155674",
+                "database_specific": {
+                    "status": "Awaiting Analysis"
+                }
+            },
+            {
+                "id": "GHSA-pghf-ch3m-rjjq",
+                "imported": "2026-12-19T02:55:45.740Z",
+                "modified": "2026-12-18T15:32:05Z",
+                "published": "2026-12-18T15:31:56Z",
+                "url": "https://api.github.com/advisories/GHSA-pghf-ch3m-rjjq",
+                "html_url": "https://github.com/advisories/GHSA-pghf-ch3m-rjjq"
+            },
+            {
+                "id": "EUVD-2026-161071",
+                "imported": "2026-12-19T02:55:26.851Z",
+                "modified": "2026-12-18T15:29:27Z",
+                "published": "2026-12-18T13:09:49Z",
+                "url": "https://euvdservices.enisa.europa.eu/api/enisaid?id=EUVD-2026-161071",
+                "html_url": "https://euvd.enisa.europa.eu/vulnerability/EUVD-2026-161071",
+                "affected": {
+                    "assimp:Assimp": [
+                        "4.0.0 ≤6.0.6"
+                    ]
+                }
+            }
+        ]
+    }
+}
