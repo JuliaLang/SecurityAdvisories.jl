@@ -247,6 +247,11 @@ function vendor_product_versions(advisory)
         # And then if there's patched versions, amend the upper bound to exclude it
         if exists(v, :first_patched_version)
             r = VersionRange{T}(r.lb, T(v[:first_patched_version]), r.lbinclusive, false)
+        elseif exists(v, :patched_versions) && r.ubinclusive
+            # Repository advisories instead have a free-form `patched_versions`; only use it if it's a single version
+            m = match(r"^(?:>=\s*)?v?(\d+\.[\w.+-]+)$", strip(v[:patched_versions]))
+            patched = isnothing(m) ? nothing : tryparse(T, m[1])
+            isnothing(patched) || (r = VersionRange{T}(r.lb, patched, r.lbinclusive, false))
         end
         push!(vpv, (ecosystem, v[:package][:name], isnothing(r) ? vulnerable_version_range : string(r)))
     end
