@@ -11,7 +11,7 @@ source = "GHSA"
 
 [[affected]]
 pkg = "Pluto"
-ranges = ["<= 1.1.1"]
+ranges = ["< 1.1.2"]
 
 [[jlsec_sources]]
 id = "GHSA-w33j-7vcp-p2gj"

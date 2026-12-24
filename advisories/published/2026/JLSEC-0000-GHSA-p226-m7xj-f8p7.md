@@ -11,7 +11,7 @@ source = "GHSA"
 
 [[affected]]
 pkg = "Pluto"
-ranges = [">= 0.19.26, <= 1.1.1"]
+ranges = [">= 0.19.26, < 1.1.2"]
 
 [[credits]]
 name = "fizzbeom"
