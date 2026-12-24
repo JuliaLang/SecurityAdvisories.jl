@@ -177,6 +177,22 @@ end
     @test length(vpv) == 2
     @test vpv[1] == ("Julia", "ActiveInference", ">= 4.1.0, < 4.1.15")
     @test vpv[2] == ("Julia", "ActiveInference", "< 4.2.6")
+
+    # Repository advisories have a free-form patched_versions instead
+    repo_range(range, patched; ecosystem="other") = only(GitHub.vendor_product_versions(Dict(:vulnerabilities => [
+        Dict(:package => Dict(:name => "Pluto", :ecosystem => ecosystem), :vulnerable_version_range => range, :patched_versions => patched)])))[3]
+    # From GHSA-p226-m7xj-f8p7 and GHSA-w33j-7vcp-p2gj
+    @test repo_range(">= 0.19.26, <= 1.1.1", "1.1.2"; ecosystem="") == ">= 0.19.26, < 1.1.2"
+    @test repo_range("<= 1.1.1", "1.1.2") == "< 1.1.2"
+    @test repo_range("<= 1.1.1", "1.1.2"; ecosystem="julia") == "< 1.1.2"
+    @test repo_range(">= 1.0.0", ">= v1.1.2") == ">= 1.0.0, < 1.1.2"
+    # An exclusive upper bound is already precise
+    @test repo_range("< 1.1.0", "1.2.0") == "< 1.1.0"
+    # Anything but a single version is ignored
+    for patched in ("", "None", "1.0.5, 1.1.2", "1.8.0 (trunk)", "c86e4cb9ce7546324970ceb6e85ad7001df4318c")
+        @test repo_range("<= 1.1.1", patched) == "<= 1.1.1"
+    end
+    @test repo_range("<= 1.1.1", "1.1.1.1"; ecosystem="julia") == "<= 1.1.1"
 end
 
 @testset "repository advisories naming packages without a Julia ecosystem" begin
@@ -187,8 +203,8 @@ end
     affected(args...; kwargs...) = GitHub.affected_julia_packages(vuln(args...; kwargs...)).affected
 
     # From GHSA-w33j-7vcp-p2gj and GHSA-p226-m7xj-f8p7
-    @test only(affected("Pluto", "other")).ranges == [VR{VersionNumber}("<= 1.1.1")]
-    @test only(affected("Pluto", ""; range=">= 0.19.26, <= 1.1.1")).ranges == [VR{VersionNumber}(">= 0.19.26, <= 1.1.1")]
+    @test only(affected("Pluto", "other")).ranges == [VR{VersionNumber}("< 1.1.2")]
+    @test only(affected("Pluto", ""; range=">= 0.19.26, <= 1.1.1")).ranges == [VR{VersionNumber}(">= 0.19.26, < 1.1.2")]
     @test only(affected("Pluto", nothing)).pkg == "Pluto"
     @test only(affected("Pluto.jl", "other")).pkg == "Pluto"
     @test only(affected("Pluto", "other"; repo="juliapluto/pluto.jl")).pkg == "Pluto"
