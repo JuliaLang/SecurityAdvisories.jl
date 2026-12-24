@@ -4434,8 +4434,8 @@ reason = "Affects the nlmeans_opencl in libavfilter. The nlmeans_opencl filter r
 
 [CVE-2026-156393]
 aliases = ["GHSA-2rgh-56ww-7m3f", "EUVD-2026-162422"]
-packages = ["FFplay_jll"]
-reason = "Affects the yadif_cuda in libavfilter. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+packages = ["FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "Affects the yadif_cuda filter in libavfilter. FFMPEG_nogpl_jll does not build that filter. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
 
 [CVE-2026-156394]
 aliases = ["GHSA-4c4r-v4p5-xh83", "EUVD-2026-162423"]
@@ -4454,8 +4454,8 @@ reason = "Affects the deshake_opencl in libavfilter. The deshake_opencl filter r
 
 [CVE-2026-156397]
 aliases = ["GHSA-3gj2-rx2h-3cgr", "EUVD-2026-162426"]
-packages = ["FFplay_jll"]
-reason = "Affects the bwdif_cuda in libavfilter. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "Affects the bwdif_cuda filter in libavfilter. Neither FFmpeg JLL ships that filter: it requires ffnvcodec and CUDA compilation, and no shipped artifact enables the filter. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
 
 [CVE-2026-156398]
 aliases = ["GHSA-33x9-3j45-6238", "EUVD-2026-162427"]
@@ -4464,18 +4464,18 @@ reason = "Affects the deshake_opencl in libavfilter. The deshake_opencl filter r
 
 [CVE-2026-156399]
 aliases = ["GHSA-mw8q-385r-6xmr", "EUVD-2026-162428"]
-packages = ["FFplay_jll"]
-reason = "Affects the bilateral_cuda in libavfilter. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "Affects the bilateral_cuda filter in libavfilter. Neither FFmpeg JLL ships that filter: it requires ffnvcodec and CUDA compilation, and no shipped artifact enables the filter. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
 
 [CVE-2026-156400]
 aliases = ["GHSA-wpx9-p4w6-qv92", "EUVD-2026-162429"]
-packages = ["FFplay_jll"]
-reason = "Affects the colorspace_cuda in libavfilter. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "Affects the colorspace_cuda filter in libavfilter. Neither FFmpeg JLL ships that filter: it requires ffnvcodec and CUDA compilation, and no shipped artifact enables the filter. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
 
 [CVE-2026-156401]
 aliases = ["GHSA-44g9-hqr9-5qgw", "EUVD-2026-162430"]
-packages = ["FFplay_jll"]
-reason = "Affects the chromakey_cuda in libavfilter. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "Affects the chromakey_cuda filter in libavfilter. Neither FFmpeg JLL ships that filter: it requires ffnvcodec and CUDA compilation, and no shipped artifact enables the filter. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
 
 [CVE-2026-156402]
 aliases = ["GHSA-jxv4-qmq4-7629", "EUVD-2026-162431"]
