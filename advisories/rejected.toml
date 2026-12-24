@@ -4422,6 +4422,146 @@ aliases = ["EUVD-2026-159169"]
 packages = ["FFplay_jll"]
 reason = "Affects the ffprobe executable. FFplay_jll ships only bin/ffplay, not ffprobe. Reviewed in #877."
 
+[CVE-2026-155675]
+aliases = ["GHSA-56h7-f3jq-pwxv", "EUVD-2026-161070"]
+packages = ["FFplay_jll"]
+reason = "Affects the setts bitstream filter in libavcodec. FFplay_jll ships only bin/ffplay and dynamically links libavcodec from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2026-156392]
+aliases = ["GHSA-jfwr-qpcv-4fq6", "EUVD-2026-162421"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "Affects the nlmeans_opencl in libavfilter. The nlmeans_opencl filter requires OpenCL; neither FFmpeg JLL enables OpenCL. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2026-156393]
+aliases = ["GHSA-2rgh-56ww-7m3f", "EUVD-2026-162422"]
+packages = ["FFplay_jll"]
+reason = "Affects the yadif_cuda in libavfilter. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2026-156394]
+aliases = ["GHSA-4c4r-v4p5-xh83", "EUVD-2026-162423"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "Affects the remap_opencl in libavfilter. The remap_opencl filter requires OpenCL; neither FFmpeg JLL enables OpenCL. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2026-156395]
+aliases = ["GHSA-3597-8qpj-r52p", "EUVD-2026-162424"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "Affects the scale_vulkan debayer shader in libavfilter. The debayer shader is built by scale_vulkan, which requires Vulkan headers and a SPIR-V shader compiler; neither FFmpeg JLL recipe supplies those build prerequisites. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2026-156396]
+aliases = ["GHSA-pjxq-w8wg-62g7", "EUVD-2026-162425"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "Affects the deshake_opencl in libavfilter. The deshake_opencl filter requires OpenCL; neither FFmpeg JLL enables OpenCL. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2026-156397]
+aliases = ["GHSA-3gj2-rx2h-3cgr", "EUVD-2026-162426"]
+packages = ["FFplay_jll"]
+reason = "Affects the bwdif_cuda in libavfilter. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2026-156398]
+aliases = ["GHSA-33x9-3j45-6238", "EUVD-2026-162427"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "Affects the deshake_opencl in libavfilter. The deshake_opencl filter requires OpenCL; neither FFmpeg JLL enables OpenCL. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2026-156399]
+aliases = ["GHSA-mw8q-385r-6xmr", "EUVD-2026-162428"]
+packages = ["FFplay_jll"]
+reason = "Affects the bilateral_cuda in libavfilter. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2026-156400]
+aliases = ["GHSA-wpx9-p4w6-qv92", "EUVD-2026-162429"]
+packages = ["FFplay_jll"]
+reason = "Affects the colorspace_cuda in libavfilter. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2026-156401]
+aliases = ["GHSA-44g9-hqr9-5qgw", "EUVD-2026-162430"]
+packages = ["FFplay_jll"]
+reason = "Affects the chromakey_cuda in libavfilter. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2026-156402]
+aliases = ["GHSA-jxv4-qmq4-7629", "EUVD-2026-162431"]
+packages = ["FFplay_jll"]
+reason = "Affects the avsynctest in libavfilter. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2026-156403]
+aliases = ["GHSA-rg8f-4mg3-prmq", "EUVD-2026-162432"]
+packages = ["FFplay_jll"]
+reason = "Affects the crossfeed in libavfilter. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2026-156404]
+aliases = ["GHSA-2h36-9jw2-qrp6", "EUVD-2026-162433"]
+packages = ["FFplay_jll"]
+reason = "Affects the siti in libavfilter. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2026-156405]
+aliases = ["GHSA-q3hp-mj5p-mggf", "EUVD-2026-162434"]
+packages = ["FFplay_jll"]
+reason = "Affects the afir in libavfilter. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2026-156406]
+aliases = ["GHSA-vrrg-f39j-vq5c", "EUVD-2026-162435"]
+packages = ["FFplay_jll"]
+reason = "Affects the anlmdn in libavfilter. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2026-156407]
+aliases = ["GHSA-3h33-hx9j-774g", "EUVD-2026-162436"]
+packages = ["FFplay_jll"]
+reason = "Affects the varblur in libavfilter. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2026-156408]
+aliases = ["GHSA-g936-cf7r-hg95", "EUVD-2026-162437"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "Affects the lensfun in libavfilter. The lensfun filter requires liblensfun; neither FFmpeg JLL enables or supplies it. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2026-156409]
+aliases = ["GHSA-rgm7-85w8-pcvq", "EUVD-2026-162438"]
+packages = ["FFplay_jll"]
+reason = "Affects the blackdetect AVX2 in libavfilter. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2026-156410]
+aliases = ["GHSA-52jx-2262-vw5c", "EUVD-2026-162439"]
+packages = ["FFplay_jll"]
+reason = "Affects the asoftclip in libavfilter. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2026-156411]
+aliases = ["GHSA-v62g-x6pg-82p7", "EUVD-2026-162440"]
+packages = ["FFplay_jll"]
+reason = "Affects the deshake in libavfilter. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2026-156412]
+aliases = ["GHSA-phpx-7hmr-64v3", "EUVD-2026-162441"]
+packages = ["FFplay_jll"]
+reason = "Affects the deshake in libavfilter. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2026-156413]
+aliases = ["GHSA-w7g4-4p57-6r6f", "EUVD-2026-162442"]
+packages = ["FFplay_jll"]
+reason = "Affects the segment/asegment in libavfilter. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2026-156414]
+aliases = ["GHSA-r63q-7m3w-p47p", "EUVD-2026-162443"]
+packages = ["FFplay_jll"]
+reason = "Affects the morpho in libavfilter. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2026-156415]
+aliases = ["GHSA-2866-44wj-mqh8", "EUVD-2026-162444"]
+packages = ["FFplay_jll"]
+reason = "Affects the paletteuse in libavfilter. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2026-156416]
+aliases = ["GHSA-wvfx-vg9x-9hqq", "EUVD-2026-162445"]
+packages = ["FFplay_jll"]
+reason = "Affects the blurdetect in libavfilter. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2026-156417]
+aliases = ["GHSA-v88j-5vwq-w67m", "EUVD-2026-162447"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "Affects the whisper in libavfilter. The whisper filter requires whisper.cpp; neither FFmpeg JLL enables or supplies it. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2026-156418]
+aliases = ["GHSA-5ff5-4vvv-m7f5", "EUVD-2026-162446"]
+packages = ["FFMPEG_jll", "FFMPEG_nogpl_jll", "FFplay_jll"]
+reason = "Affects the whisper in libavfilter. The whisper filter requires whisper.cpp; neither FFmpeg JLL enables or supplies it. FFplay_jll ships only bin/ffplay and dynamically links libavfilter from its separate FFMPEG_jll dependency. Reviewed in #877."
+
 [CVE-2026-73681]
 aliases = ["GHSA-vpjw-9579-3967", "EUVD-2026-157297"]
 packages = ["FFplay_jll"]
