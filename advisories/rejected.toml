@@ -4426,3 +4426,13 @@ reason = "Affects the ffprobe executable. FFplay_jll ships only bin/ffplay, not 
 aliases = ["GHSA-vpjw-9579-3967", "EUVD-2026-157297"]
 packages = ["FFplay_jll"]
 reason = "Affects the LCL/ZLIB decoder in libavcodec. FFplay_jll ships only bin/ffplay and dynamically links libavcodec from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2026-124632]
+aliases = ["GHSA-c355-q9f8-7wv6", "EUVD-2026-168717"]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt GUI's FreeType font engine in qtbase. These add-on JLLs build separate Qt submodules and do not ship Qt GUI, which is provided by Qt_jll, Qt5Base_jll, or Qt6Base_jll. Reviewed in #919."
+
+[CVE-2026-124670]
+aliases = ["GHSA-f7xx-gfgq-7c52", "EUVD-2026-168707"]
+packages = ["Qt5Charts_jll", "Qt5Declarative_jll", "Qt5QuickControls2_jll", "Qt5QuickControls_jll", "Qt5Svg_jll", "Qt5Tools_jll", "Qt65Compat_jll", "Qt6Charts_jll", "Qt6Declarative_jll", "Qt6Graphs_jll", "Qt6Positioning_jll", "Qt6Quick3D_jll", "Qt6QuickTimeline_jll", "Qt6ShaderTools_jll", "Qt6Svg_jll", "Qt6Tools_jll", "Qt6Wayland_jll", "Qt6WebChannel_jll", "Qt6WebSockets_jll"]
+reason = "Affects Qt GUI's Windows GDI font engine in qtbase. These add-on JLLs build separate Qt submodules and do not ship Qt GUI, which is provided by Qt_jll, Qt5Base_jll, or Qt6Base_jll. Reviewed in #919."
