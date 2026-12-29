@@ -4426,3 +4426,123 @@ reason = "Affects the ffprobe executable. FFplay_jll ships only bin/ffplay, not 
 aliases = ["GHSA-vpjw-9579-3967", "EUVD-2026-157297"]
 packages = ["FFplay_jll"]
 reason = "Affects the LCL/ZLIB decoder in libavcodec. FFplay_jll ships only bin/ffplay and dynamically links libavcodec from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2026-161184]
+aliases = ["GHSA-v9fw-gjjp-f653", "EUVD-2026-168921"]
+packages = ["OpenSSH_jll"]
+reason = "Affects Kerberos ticket handling in sshd; OpenSSH_jll does not ship sshd. Reviewed in #921."
+
+[CVE-2026-161186]
+aliases = ["GHSA-4g52-f87q-6fwg", "EUVD-2026-168922"]
+packages = ["OpenSSH_jll"]
+reason = "Affects SSHFP verification in ssh when built with LDNS; OpenSSH_jll does not enable LDNS. Reviewed in #921."
+
+[CVE-2026-161187]
+aliases = ["GHSA-v97x-fp6v-v2rq", "EUVD-2026-168923"]
+packages = ["OpenSSH_jll"]
+reason = "Affects Kerberos authentication in sshd; OpenSSH_jll does not ship sshd. Reviewed in #921."
+
+[CVE-2026-161191]
+aliases = ["GHSA-qq7g-p38c-3qp3", "EUVD-2026-168925"]
+packages = ["OpenSSH_jll"]
+reason = "Affects public-key algorithm restrictions in sshd; OpenSSH_jll does not ship sshd. Reviewed in #921."
+
+[CVE-2026-161195]
+aliases = ["GHSA-3gvq-38jw-2xh3", "EUVD-2026-168931"]
+packages = ["OpenSSH_jll"]
+reason = "Affects account-lock checks in sshd; OpenSSH_jll does not ship sshd. Reviewed in #921."
+
+[CVE-2026-161197]
+aliases = ["GHSA-xqpq-pwqx-2r7f", "EUVD-2026-168933"]
+packages = ["OpenSSH_jll"]
+reason = "Affects authorization expiry in sshd; OpenSSH_jll does not ship sshd. Reviewed in #921."
+
+[CVE-2026-161199]
+aliases = ["GHSA-ffw2-7f3g-j6pf", "EUVD-2026-168934"]
+packages = ["OpenSSH_jll"]
+reason = "Affects subsystem session state in sshd; OpenSSH_jll does not ship sshd. Reviewed in #921."
+
+[CVE-2026-161200]
+aliases = ["GHSA-5f3j-5xwc-8x38", "EUVD-2026-168936"]
+packages = ["OpenSSH_jll"]
+reason = "Affects Kerberos credential cleanup in sshd; OpenSSH_jll does not ship sshd. Reviewed in #921."
+
+[CVE-2026-161202]
+aliases = ["GHSA-x34r-q42j-r6g2", "EUVD-2026-168938"]
+packages = ["OpenSSH_jll"]
+reason = "Affects reverse DNS handling in sshd; OpenSSH_jll does not ship sshd. Reviewed in #921."
+
+[CVE-2026-161204]
+aliases = ["GHSA-rmrv-vrqw-4cp2", "EUVD-2026-168939"]
+packages = ["OpenSSH_jll"]
+reason = "Affects host-key revocation checks for host-based authentication in sshd; OpenSSH_jll does not ship sshd. Reviewed in #921."
+
+[CVE-2026-161206]
+aliases = ["GHSA-rr68-hmc4-pgf9", "EUVD-2026-168967"]
+packages = ["OpenSSH_jll"]
+reason = "Affects host-based authentication in sshd; OpenSSH_jll does not ship sshd. Reviewed in #921."
+
+[CVE-2026-161208]
+aliases = ["GHSA-gjmw-xph9-6w87", "EUVD-2026-168968"]
+packages = ["OpenSSH_jll"]
+reason = "Affects BSD authentication response logging in sshd; OpenSSH_jll does not ship sshd. Reviewed in #921."
+
+[CVE-2026-161209]
+aliases = ["GHSA-q26x-fr5m-5xjh", "EUVD-2026-168969"]
+packages = ["OpenSSH_jll"]
+reason = "Affects password authentication without PAM in sshd; OpenSSH_jll does not ship sshd. Reviewed in #921."
+
+[CVE-2026-161210]
+aliases = ["GHSA-q6g4-x5fx-3q88", "EUVD-2026-168970"]
+packages = ["OpenSSH_jll"]
+reason = "Affects source penalties in sshd; OpenSSH_jll does not ship sshd. Reviewed in #921."
+
+[CVE-2026-161212]
+aliases = ["GHSA-m79r-v24p-m9wg", "EUVD-2026-168952"]
+packages = ["OpenSSH_jll"]
+reason = "Affects penalty accounting in sshd; OpenSSH_jll does not ship sshd. Reviewed in #921."
+
+[CVE-2026-161213]
+aliases = ["GHSA-6p87-vv5v-h7h9", "EUVD-2026-168954"]
+packages = ["OpenSSH_jll"]
+reason = "Affects login grace time in sshd; OpenSSH_jll does not ship sshd. Reviewed in #921."
+
+[CVE-2026-161241]
+aliases = ["GHSA-r29g-8phw-43xh", "EUVD-2026-168992"]
+packages = ["OpenSSH_jll"]
+reason = "Affects filename handling in the Cygwin build of scp; OpenSSH_jll ships native Windows, Linux, macOS, and FreeBSD builds, not Cygwin. Reviewed in #921."
+
+[CVE-2026-161242]
+aliases = ["GHSA-wwmx-8mm6-gq39", "EUVD-2026-168993"]
+packages = ["OpenSSH_jll"]
+reason = "Affects libedit-backed tab completion in sftp; OpenSSH_jll does not enable libedit. Reviewed in #921."
+
+[CVE-2026-161258]
+aliases = ["GHSA-cc3j-6mpx-f3v3", "EUVD-2026-169038"]
+packages = ["OpenSSH_jll"]
+reason = "Affects socket address validation in ssh-keysign; OpenSSH_jll does not ship ssh-keysign. Reviewed in #921."
+
+[CVE-2026-161260]
+aliases = ["GHSA-c365-x39m-gjrr", "EUVD-2026-169039"]
+packages = ["OpenSSH_jll"]
+reason = "Affects FIDO host keys in ssh-keysign; OpenSSH_jll does not ship ssh-keysign. Reviewed in #921."
+
+[CVE-2026-161261]
+aliases = ["GHSA-g6w6-wc6c-rpjm", "EUVD-2026-169042"]
+packages = ["OpenSSH_jll"]
+reason = "Affects host-based authentication in ssh-keysign; OpenSSH_jll does not ship ssh-keysign. Reviewed in #921."
+
+[CVE-2026-161263]
+aliases = ["GHSA-mrgp-2xvw-6rjj", "EUVD-2026-169043"]
+packages = ["OpenSSH_jll"]
+reason = "Affects authentication attempt limits in sshd; OpenSSH_jll does not ship sshd. Reviewed in #921."
+
+[CVE-2026-161266]
+aliases = ["GHSA-4pxc-jh9q-g7gv", "EUVD-2026-169046"]
+packages = ["OpenSSH_jll"]
+reason = "Affects MaxAuthTries handling in sshd; OpenSSH_jll does not ship sshd. Reviewed in #921."
+
+[CVE-2026-161271]
+aliases = ["GHSA-7wjr-j6hx-q3c5", "EUVD-2026-169053"]
+packages = ["OpenSSH_jll"]
+reason = "Affects connection rate limiting in sshd; OpenSSH_jll does not ship sshd. Reviewed in #921."
