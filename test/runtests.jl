@@ -179,6 +179,37 @@ end
     @test vpv[2] == ("Julia", "ActiveInference", "< 4.2.6")
 end
 
+@testset "repository advisories naming packages without a Julia ecosystem" begin
+    vuln(name, ecosystem; repo="JuliaPluto/Pluto.jl", range="<= 1.1.1") = Dict(
+        :html_url => "https://github.com/$repo/security/advisories/GHSA-w33j-7vcp-p2gj",
+        :description => "`serve_asset` in `src/webserver/Router.jl` serves the files of the Pluto editor.",
+        :vulnerabilities => [Dict(:package => Dict(:name => name, :ecosystem => ecosystem), :vulnerable_version_range => range, :patched_versions => "1.1.2")])
+    affected(args...; kwargs...) = GitHub.affected_julia_packages(vuln(args...; kwargs...)).affected
+
+    # From GHSA-w33j-7vcp-p2gj and GHSA-p226-m7xj-f8p7
+    @test only(affected("Pluto", "other")).ranges == [VR{VersionNumber}("<= 1.1.1")]
+    @test only(affected("Pluto", ""; range=">= 0.19.26, <= 1.1.1")).ranges == [VR{VersionNumber}(">= 0.19.26, <= 1.1.1")]
+    @test only(affected("Pluto", nothing)).pkg == "Pluto"
+    @test only(affected("Pluto.jl", "other")).pkg == "Pluto"
+    @test only(affected("Pluto", "other"; repo="juliapluto/pluto.jl")).pkg == "Pluto"
+    # Another package may be named, too, like GHSA-4g68-4pxg-mw93 on HTTP.jl does for URIs
+    @test only(affected("URIs", "other"; repo="JuliaWeb/HTTP.jl")).pkg == "URIs"
+
+    # But not things that aren't packages, are in other ecosystems, or are on other repositories
+    @test isempty(affected("pluto", "other"))
+    @test isempty(affected("Pluto", "npm"))
+    @test isempty(affected("Pluto", "other"; repo="example/Pluto"))
+
+    # Packages' repositories may be on any host
+    repos = collect(values(SecurityAdvisories.registry_repositories()))
+    for host in ("https://github.com/", "https://gitlab.com/")
+        repo = repos[findfirst(startswith(host), repos)]
+        @test SecurityAdvisories.is_package_repository(repo)
+        @test SecurityAdvisories.is_package_repository(chopsuffix(repo, ".git"))
+    end
+    @test !SecurityAdvisories.is_package_repository("https://gitlab.com/JuliaPluto/Pluto.jl")
+end
+
 @testset "purl" begin
     packages = ["HTTP", "TimeZones", "TOML"] # Use some of the general and stdlib packages we depend on
     project_toml = TOML.parsefile(joinpath(@__DIR__, "..", "Project.toml"))
