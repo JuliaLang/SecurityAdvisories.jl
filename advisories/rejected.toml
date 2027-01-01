@@ -4426,3 +4426,13 @@ reason = "Affects the ffprobe executable. FFplay_jll ships only bin/ffplay, not 
 aliases = ["GHSA-vpjw-9579-3967", "EUVD-2026-157297"]
 packages = ["FFplay_jll"]
 reason = "Affects the LCL/ZLIB decoder in libavcodec. FFplay_jll ships only bin/ffplay and dynamically links libavcodec from its separate FFMPEG_jll dependency. Reviewed in #877."
+
+[CVE-2024-47561]
+aliases = ["GHSA-r7pg-v2c8-mfg3", "EUVD-2024-3126"]
+packages = ["Avro_jll"]
+reason = "Affects schema parsing in the Avro Java SDK (lang/java); the fixes only touch lang/java/avro. Avro_jll builds only the C library from lang/c (libavro)."
+
+[CVE-2025-33042]
+aliases = ["GHSA-rp46-r563-jrc7", "EUVD-2025-206910", "PYSEC-2026-26"]
+packages = ["Avro_jll"]
+reason = "Affects code generation for specific records in the Avro Java SDK (lang/java); the fix only touches lang/java/compiler and lang/java/ipc. Avro_jll builds only the C library from lang/c (libavro)."
