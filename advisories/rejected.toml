@@ -4020,6 +4020,26 @@ aliases = ["EUVD-2026-101598"]
 packages = ["Mongoose_jll"]
 reason = "Affects handle_opt() in the built-in TCP/IP stack. The JLL uses OS sockets and does not build MG_ENABLE_TCPIP. Reviewed in #823."
 
+[CVE-2026-52047]
+aliases = ["EUVD-2026-172692"]
+packages = ["Mongoose_jll"]
+reason = "Affects the W5100 receive driver, which requires MG_ENABLE_TCPIP and MG_ENABLE_DRIVER_W5100. The JLL uses OS sockets and enables neither flag. Reviewed in #924."
+
+[CVE-2026-52053]
+aliases = ["EUVD-2026-172703"]
+packages = ["Mongoose_jll"]
+reason = "Affects IPv6 extension-header parsing in the built-in TCP/IP stack. The JLL uses OS sockets and does not enable MG_ENABLE_TCPIP. Its MG_ENABLE_IPV6=1 flag enables IPv6 on OS sockets, not the built-in stack. Reviewed in #924."
+
+[CVE-2026-52054]
+aliases = ["EUVD-2026-172704"]
+packages = ["Mongoose_jll"]
+reason = "Affects PPP option parsing in the built-in TCP/IP stack. The JLL uses OS sockets and does not build the MG_ENABLE_TCPIP-gated PPP code. Reviewed in #924."
+
+[CVE-2026-52062]
+aliases = ["EUVD-2026-172712"]
+packages = ["Mongoose_jll"]
+reason = "Affects IPv6 Router Advertisement MTU handling in the built-in TCP/IP stack. The JLL uses OS sockets and does not enable MG_ENABLE_TCPIP. Reviewed in #924."
+
 [CVE-2018-19591]
 packages = ["GCCBootstrap_jll", "Glibc_jll"]
 reason = "The if_nametoindex descriptor leak was introduced after glibc 2.19 and fixed in glibc 2.29. Neither JLL ships a glibc version in that interval."
